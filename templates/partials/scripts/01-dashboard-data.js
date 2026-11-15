@@ -194,22 +194,34 @@
       }
 
       async function loadData() {
-        const [cropsRes, demandRes, weatherRes, marketsRes] = await Promise.all([
+        fetch('/api/weather')
+          .then(async (response) => {
+            if (!response.ok) throw new Error('Weather service returned an error');
+            return response.json();
+          })
+          .then(renderWeather)
+          .catch((error) => {
+            console.error('Weather data could not be loaded:', error);
+            document.querySelector('#weatherCondition').textContent = 'Unavailable';
+            document.querySelector('#weatherHumidity').textContent = '—';
+            document.querySelector('#weatherWind').textContent = '—';
+            document.querySelector('#weatherState').textContent = 'Weather service unavailable';
+            document.querySelector('#forecast').textContent = 'Forecast unavailable';
+          });
+
+        const [cropsRes, demandRes, marketsRes] = await Promise.all([
           fetch('/api/crops'),
           fetch('/api/demand'),
-          fetch('/api/weather'),
           fetch('/api/markets')
         ]);
 
         state.crops = await cropsRes.json();
         state.demand = await demandRes.json();
-        const weather = await weatherRes.json();
         const marketData = await marketsRes.json();
 
         renderTicker();
         renderCrops();
         renderDemand();
-        renderWeather(weather);
         renderMapMarkets(marketData);
         await loadUserContext();
       }
@@ -405,12 +417,6 @@
           toast('Inquiry sent successfully');
           loadUserContext().catch((error) => toast(error.message));
         }).catch((error) => toast(error.message));
-      });
-
-      fetch('/api/me').then((res) => res.json()).then((data) => {
-        if (data.logged_in) {
-          loadUserContext().catch((error) => toast(error.message));
-        }
       });
 
       document.querySelector('#refreshInsights').addEventListener('click', () => {
