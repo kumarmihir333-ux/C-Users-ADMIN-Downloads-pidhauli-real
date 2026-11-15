@@ -299,6 +299,17 @@ h1 { font: 500 clamp(48px, 6.1vw, 84px)/.98 Georgia, serif; letter-spacing: -0.0
 .ndvi-point { fill: var(--gold); stroke: #17251f; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .ndvi-legend { display: flex; flex: 1 1 100%; flex-wrap: wrap; gap: 6px 16px; color: #aeb8aa; font: 8px 'DM Mono', monospace; }
 .ndvi-legend:empty { display: none; }
+.analysis-export-tools {
+  display: flex; align-items: center; flex: 1 1 100%; flex-wrap: wrap; gap: 8px;
+  padding: 10px 12px; background: #18251f; border: 1px solid rgba(255,255,255,.08);
+}
+.analysis-export-tools strong { flex-basis: 100%; color: #aeb8aa; }
+.analysis-export-tools button {
+  background: #233128; color: #c9d1c0; border: 1px solid #586657;
+  padding: 8px 10px; font: 9px 'DM Mono', monospace;
+}
+.analysis-export-tools button:disabled { opacity: .45; cursor: not-allowed; }
+.analysis-export-tools span { color: #aeb8aa; }
 .field-save-tools {
   display: flex; align-items: center; flex: 1 1 100%; flex-wrap: wrap; gap: 8px;
   padding: 12px; background: #18251f; border: 1px solid rgba(255,255,255,.08);

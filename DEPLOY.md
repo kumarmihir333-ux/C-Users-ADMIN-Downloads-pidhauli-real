@@ -70,3 +70,12 @@ Audio recognition and its permissions are handled by the visitor's browser
 speech service. Audio is not sent to this app's Gemini endpoint; the transcript
 is sent only after the visitor reviews and submits it.
 
+## Download seasonal satellite analysis
+
+After running a seasonal comparison, visitors can download the analysis as CSV
+or as a multi-sheet Excel workbook. The CSV is assembled in the browser. Excel
+workbooks are generated in memory by the app and returned as a download; export
+data is not saved to the database or server disk. The workbook includes the
+summary, seasonal averages, comparisons, scene observations, unavailable
+seasons, usable NDVI pixels, and field boundary coordinates.
+

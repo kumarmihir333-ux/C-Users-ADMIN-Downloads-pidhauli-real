@@ -3,4 +3,5 @@ requests==2.32.3
 planetary-computer==1.0.0
 pystac-client==0.9.1
 rasterio==1.5.2
+openpyxl==3.1.5
 gunicorn==23.0.0

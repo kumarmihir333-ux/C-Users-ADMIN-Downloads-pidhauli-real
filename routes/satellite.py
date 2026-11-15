@@ -1,6 +1,11 @@
+import math
+from io import BytesIO
+
 import planetary_computer
 
-from flask import jsonify, request
+from flask import jsonify, request, send_file
+from openpyxl import Workbook
+from openpyxl.styles import Font, PatternFill
 
 from app import app
 from routes.satellite_services import (
@@ -245,3 +250,79 @@ def api_satellite_seasonal():
     except Exception:
         app.logger.exception('Planetary Computer seasonal NDVI comparison failed')
         return jsonify({'error': 'Seasonal satellite comparison failed. Please try again later.'}), 502
+
+
+@app.route('/api/satellite/export.xlsx', methods=['POST'])
+def api_satellite_export_xlsx():
+    if request.content_length is not None and request.content_length > 5_000_000:
+        return jsonify({'error': 'Export data is too large.'}), 413
+
+    payload = request.get_json(silent=True)
+    sheets = payload.get('sheets') if isinstance(payload, dict) else None
+    if not isinstance(sheets, list) or not 1 <= len(sheets) <= 8:
+        return jsonify({'error': 'A workbook must contain between 1 and 8 sheets.'}), 400
+
+    workbook = Workbook()
+    total_cells = 0
+    used_names = set()
+    for sheet_index, sheet_data in enumerate(sheets):
+        if not isinstance(sheet_data, dict):
+            return jsonify({'error': 'Each workbook sheet must have a name and rows.'}), 400
+        name = sheet_data.get('name')
+        rows = sheet_data.get('rows')
+        if (
+            not isinstance(name, str)
+            or not name
+            or len(name) > 31
+            or any(character in name for character in '[]:*?/\\')
+            or name in used_names
+            or not isinstance(rows, list)
+            or len(rows) > 5001
+        ):
+            return jsonify({'error': 'A workbook sheet has an invalid name or row count.'}), 400
+
+        worksheet = workbook.active if sheet_index == 0 else workbook.create_sheet()
+        worksheet.title = name
+        used_names.add(name)
+        for row in rows:
+            if not isinstance(row, list) or len(row) > 40:
+                return jsonify({'error': 'Workbook rows must contain no more than 40 cells.'}), 400
+            total_cells += len(row)
+            if total_cells > 150_000:
+                return jsonify({'error': 'Workbook contains too many cells.'}), 413
+            safe_row = []
+            for value in row:
+                if isinstance(value, str):
+                    if len(value) > 32_767:
+                        return jsonify({'error': 'A workbook cell contains too much text.'}), 400
+                    if value.lstrip(' \t\r\n').startswith(('=', '+', '-', '@')):
+                        value = "'" + value
+                elif value is not None and not isinstance(value, (bool, int, float)):
+                    return jsonify({'error': 'Workbook cells must contain simple text or numbers.'}), 400
+                if isinstance(value, float) and not math.isfinite(value):
+                    return jsonify({'error': 'Workbook numbers must be finite.'}), 400
+                safe_row.append(value)
+            worksheet.append(safe_row)
+
+        if worksheet.max_row:
+            for cell in worksheet[1]:
+                cell.font = Font(bold=True, color='FFFFFF')
+                cell.fill = PatternFill(fill_type='solid', fgColor='233128')
+            worksheet.freeze_panes = 'A2'
+            worksheet.auto_filter.ref = worksheet.dimensions
+            for column in worksheet.columns:
+                width = min(max(len(str(cell.value or '')) for cell in column) + 2, 48)
+                worksheet.column_dimensions[column[0].column_letter].width = max(width, 12)
+
+    output = BytesIO()
+    workbook.save(output)
+    output.seek(0)
+    response = send_file(
+        output,
+        mimetype='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        as_attachment=True,
+        download_name='pidhauli-seasonal-analysis.xlsx',
+        max_age=0,
+    )
+    response.headers['Cache-Control'] = 'no-store'
+    return response

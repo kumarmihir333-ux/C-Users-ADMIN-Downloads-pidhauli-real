@@ -17,6 +17,9 @@
         const ndviChart = document.querySelector('#ndviChart');
         const ndviLegend = document.querySelector('#ndviLegend');
         const saveFieldAnalysis = document.querySelector('#saveFieldAnalysis');
+        const downloadAnalysisCsv = document.querySelector('#downloadAnalysisCsv');
+        const downloadAnalysisXlsx = document.querySelector('#downloadAnalysisXlsx');
+        const analysisExportStatus = document.querySelector('#analysisExportStatus');
         const savedFieldSelect = document.querySelector('#savedFieldSelect');
         const loadSavedFieldButton = document.querySelector('#loadSavedField');
         const fieldSaveStatus = document.querySelector('#fieldSaveStatus');
@@ -65,6 +68,9 @@
           clearNdviMap();
           state.latestSeasonalResult = null;
           saveFieldAnalysis.disabled = true;
+          downloadAnalysisCsv.disabled = true;
+          downloadAnalysisXlsx.disabled = true;
+          analysisExportStatus.textContent = '';
           checkSatellite.disabled = true;
           checkSatellite.textContent = 'Compare seasons';
           measureInstructions.textContent = 'Start measuring, then click corners or press and drag along the field edge.';

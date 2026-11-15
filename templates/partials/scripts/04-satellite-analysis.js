@@ -13,9 +13,175 @@
           return '#4e9a50';
         };
 
+        const buildExportSheets = (data) => {
+          const numberFromText = (selector) => {
+            const value = Number(document.querySelector(selector).textContent.replaceAll(',', '').trim());
+            return Number.isFinite(value) ? value : null;
+          };
+          const pixelHeaders = ['Scene', 'Pixel', 'NDVI'];
+          for (let corner = 1; corner <= 5; corner += 1) {
+            pixelHeaders.push(`Corner ${corner} longitude`, `Corner ${corner} latitude`);
+          }
+          const pixelRows = (data.ndvi_map || []).map((pixel, index) => {
+            const coordinates = Array.isArray(pixel.coordinates) ? pixel.coordinates : [];
+            return [
+              data.ndvi_map_scene || '',
+              index + 1,
+              pixel.value ?? null,
+              ...Array.from({ length: 5 }, (_, corner) => [
+                coordinates[corner]?.[0] ?? null,
+                coordinates[corner]?.[1] ?? null
+              ]).flat()
+            ];
+          });
+          return [
+            {
+              name: 'Summary',
+              rows: [
+                ['Metric', 'Value'],
+                ['Exported at (UTC)', new Date().toISOString()],
+                ['Field name', document.querySelector('#fieldName').value.trim()],
+                ['Area (acres)', numberFromText('#areaAcres')],
+                ['Area (hectares)', numberFromText('#areaHectares')],
+                ['Area (square metres)', numberFromText('#areaSqm')],
+                ['Analysis available', data.available ? 'Yes' : 'No'],
+                ['Observation count', (data.observations || []).length],
+                ['Season summary count', (data.season_summaries || []).length],
+                ['Source', 'Sentinel-2 L2A · Microsoft Planetary Computer'],
+                ['Analysis note', data.message || ''],
+                ['Weather context', data.weather_context || ''],
+                ['Weather note', data.weather_error || ''],
+                ['NDVI limitation', 'NDVI measures observed greenness; it does not identify crop type, diagnose crop health, or estimate yield.'],
+                ['Resolution note', 'Sentinel-2 pixels are about 10 m; field-edge pixels may include neighboring land.']
+              ]
+            },
+            {
+              name: 'Season summaries',
+              rows: [
+                ['Season', 'In progress', 'Mean NDVI', 'Samples', 'Coverage (%)'],
+                ...(data.season_summaries || []).map((item) => [
+                  item.label, Boolean(item.in_progress), item.mean_ndvi, item.samples, item.coverage_pct
+                ])
+              ]
+            },
+            {
+              name: 'Comparisons',
+              rows: [
+                ['Season', 'Previous period', 'Current period', 'Previous mean NDVI', 'Current mean NDVI', 'Change NDVI'],
+                ...(data.comparisons || []).map((item) => [
+                  item.season, item.previous_label, item.current_label,
+                  item.previous_mean_ndvi, item.current_mean_ndvi, item.change
+                ])
+              ]
+            },
+            {
+              name: 'Observations',
+              rows: [
+                [
+                  'Season', 'Period', 'In progress', 'Acquired at (UTC)', 'Scene ID',
+                  'Cloud cover (%)', 'Mean NDVI', 'Median NDVI', 'Green pixels (%)',
+                  'Usable pixels', 'Field pixels', 'Coverage (%)', 'Quality',
+                  'Rainfall previous 14 days (mm)', 'Mean temperature previous 14 days (C)',
+                  'Weather days'
+                ],
+                ...(data.observations || []).map((item) => [
+                  item.season, item.label, Boolean(item.in_progress), item.acquired_at, item.item_id,
+                  item.cloud_cover_pct, item.mean_ndvi, item.median_ndvi, item.green_pixels_pct,
+                  item.valid_pixels, item.field_pixels, item.coverage_pct, item.quality,
+                  item.rainfall_14d_mm, item.mean_temp_14d_c, item.weather_days
+                ])
+              ]
+            },
+            {
+              name: 'Unavailable seasons',
+              rows: [
+                ['Season', 'Reason'],
+                ...(data.unavailable_seasons || []).map((item) => [item.season, item.reason])
+              ]
+            },
+            {
+              name: 'NDVI pixels',
+              rows: [pixelHeaders, ...pixelRows]
+            },
+            {
+              name: 'Boundary coordinates',
+              rows: [
+                ['Point', 'Longitude', 'Latitude'],
+                ...boundaryPoints.map((point, index) => [index + 1, point.lng, point.lat])
+              ]
+            }
+          ];
+        };
+
+        const exportFilename = (extension) =>
+          `pidhauli-seasonal-analysis-${new Date().toISOString().slice(0, 16).replaceAll(':', '-')}.${extension}`;
+
+        const downloadFile = (blob, filename) => {
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = filename;
+          document.body.append(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        };
+
+        const csvCell = (value) => {
+          let text = value === null || value === undefined ? '' : String(value);
+          if (typeof value === 'string' && /^[\s]*[=+\-@]/.test(value)) text = `'${text}`;
+          return `"${text.replaceAll('"', '""')}"`;
+        };
+
+        downloadAnalysisCsv.addEventListener('click', () => {
+          if (!state.latestSeasonalResult) return;
+          try {
+            const csv = buildExportSheets(state.latestSeasonalResult)
+              .map(({ name, rows }) => [
+                [name],
+                ...rows
+              ].map((row) => row.map(csvCell).join(',')).join('\r\n'))
+              .join('\r\n\r\n');
+            downloadFile(
+              new Blob(['\ufeff', csv], { type: 'text/csv;charset=utf-8' }),
+              exportFilename('csv')
+            );
+            analysisExportStatus.textContent = 'CSV downloaded to your device.';
+          } catch (error) {
+            analysisExportStatus.textContent = `CSV download failed: ${error.message}`;
+          }
+        });
+
+        downloadAnalysisXlsx.addEventListener('click', async () => {
+          if (!state.latestSeasonalResult) return;
+          downloadAnalysisXlsx.disabled = true;
+          analysisExportStatus.textContent = 'Preparing Excel workbook…';
+          try {
+            const response = await fetch('/api/satellite/export.xlsx', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ sheets: buildExportSheets(state.latestSeasonalResult) })
+            });
+            if (!response.ok) {
+              const contentType = response.headers.get('Content-Type') || '';
+              const data = contentType.includes('application/json') ? await response.json() : {};
+              throw new Error(data.error || `Excel export failed (HTTP ${response.status}).`);
+            }
+            downloadFile(await response.blob(), exportFilename('xlsx'));
+            analysisExportStatus.textContent = 'Excel workbook downloaded to your device.';
+          } catch (error) {
+            analysisExportStatus.textContent = `Excel download failed: ${error.message}`;
+          } finally {
+            downloadAnalysisXlsx.disabled = !state.latestSeasonalResult;
+          }
+        });
+
         const renderSeasonalResults = (data, options = {}) => {
           state.latestSeasonalResult = data;
           saveFieldAnalysis.disabled = !state.user || !data.available;
+          downloadAnalysisCsv.disabled = false;
+          downloadAnalysisXlsx.disabled = false;
+          analysisExportStatus.textContent = '';
           satelliteTitle.textContent = data.available
             ? `Seasonal NDVI snapshots · ${data.observations.length} dates`
             : 'No suitable seasonal scenes found';
@@ -254,6 +420,9 @@
           checkSatellite.textContent = 'Comparing…';
           state.latestSeasonalResult = null;
           saveFieldAnalysis.disabled = true;
+          downloadAnalysisCsv.disabled = true;
+          downloadAnalysisXlsx.disabled = true;
+          analysisExportStatus.textContent = '';
           satelliteResult.hidden = false;
           satellitePreview.hidden = true;
           ndviChart.hidden = true;

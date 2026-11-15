@@ -32,6 +32,12 @@
             <span id="satelliteDetails"></span>
             <svg id="ndviChart" class="ndvi-chart" role="img" aria-label="Sentinel-2 NDVI timeline" hidden></svg>
             <div id="ndviLegend" class="ndvi-legend"></div>
+            <div class="analysis-export-tools" aria-label="Download seasonal analysis">
+              <strong>Download results to this device</strong>
+              <button id="downloadAnalysisCsv" type="button" disabled>Download CSV</button>
+              <button id="downloadAnalysisXlsx" type="button" disabled>Download Excel (.xlsx)</button>
+              <span id="analysisExportStatus" role="status" aria-live="polite"></span>
+            </div>
             <div class="field-save-tools">
               <label for="fieldName">Save field and this analysis</label>
               <input id="fieldName" maxlength="80" placeholder="Field name (e.g. North plot)" />
