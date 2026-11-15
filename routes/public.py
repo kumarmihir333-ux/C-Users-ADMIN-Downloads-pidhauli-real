@@ -1,6 +1,6 @@
 from flask import jsonify, render_template
 
-from app import app, get_demand, get_latest_prices, get_markets, get_weather
+from app import app, get_db_connection, get_demand, get_latest_prices, get_markets, get_weather
 
 
 @app.route('/healthz')
@@ -10,7 +10,16 @@ def health_check():
 
 @app.route('/')
 def index():
-    return render_template('index.html')
+    conn = get_db_connection()
+    setting = conn.execute(
+        'SELECT setting_value FROM site_settings WHERE setting_key = ?',
+        ('hero_greeting',),
+    ).fetchone()
+    conn.close()
+    return render_template(
+        'index.html',
+        hero_greeting=setting['setting_value'] if setting else 'किसान शक्ति',
+    )
 
 
 @app.route('/api/crops')

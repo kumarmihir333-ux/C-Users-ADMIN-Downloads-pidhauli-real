@@ -71,6 +71,16 @@
         <div class="stats" id="summaryCards"></div>
 
         <div class="panel">
+          <h3>Visitor occasion greeting</h3>
+          <p class="muted">Change the Hindi message shown beside “Market clarity” on the homepage. Leave it empty to hide it.</p>
+          <form id="siteGreetingForm" class="management-form">
+            <label>Homepage message<input id="siteGreeting" name="greeting" maxlength="80" /></label>
+            <button class="admin-btn" type="submit">Save greeting</button>
+          </form>
+          <div id="siteGreetingResult" class="notice" role="status"></div>
+        </div>
+
+        <div class="panel">
           <h3>Import price CSV</h3>
           <form id="importForm" class="upload-form" enctype="multipart/form-data">
             <input type="file" name="file" accept=".csv" required />
@@ -194,6 +204,7 @@
       const importResult = document.querySelector('#importResult');
       const cropResult = document.querySelector('#cropResult');
       const marketResult = document.querySelector('#marketResult');
+      const siteGreetingResult = document.querySelector('#siteGreetingResult');
       const inquiryStatuses = ['pending', 'approved', 'rejected', 'closed'];
       let markets = [];
 
@@ -306,14 +317,16 @@
         Promise.all([
           fetch('/api/admin/dashboard'),
           fetch('/api/admin/crops'),
-          fetch('/api/admin/markets')
-        ]).then(async ([dashboardResponse, cropsResponse, marketsResponse]) => {
-          for (const response of [dashboardResponse, cropsResponse, marketsResponse]) {
+          fetch('/api/admin/markets'),
+          fetch('/api/admin/site-greeting')
+        ]).then(async ([dashboardResponse, cropsResponse, marketsResponse, greetingResponse]) => {
+          for (const response of [dashboardResponse, cropsResponse, marketsResponse, greetingResponse]) {
             if (!response.ok) throw new Error((await response.json()).error || 'Unable to load admin data');
           }
-          const [data, crops, marketRows] = await Promise.all([
-            dashboardResponse.json(), cropsResponse.json(), marketsResponse.json()
+          const [data, crops, marketRows, greeting] = await Promise.all([
+            dashboardResponse.json(), cropsResponse.json(), marketsResponse.json(), greetingResponse.json()
           ]);
+          document.querySelector('#siteGreeting').value = greeting.greeting;
           renderMarkets(marketRows);
             renderSummary(data.summary);
             renderInquiries(data.inquiries || []);
@@ -345,6 +358,17 @@
         if (!response.ok) throw new Error(data.error || 'Request failed');
         return data;
       }
+
+      document.querySelector('#siteGreetingForm').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const greeting = document.querySelector('#siteGreeting').value;
+        try {
+          await sendJson('/api/admin/site-greeting', 'PUT', { greeting });
+          showNotice(siteGreetingResult, 'Homepage greeting saved.');
+        } catch (error) {
+          showNotice(siteGreetingResult, error.message, true);
+        }
+      });
 
       function getRowValues(row) {
         return Object.fromEntries([...row.querySelectorAll('[data-field]')].map((input) => [

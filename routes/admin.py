@@ -59,6 +59,40 @@ def api_admin_dashboard():
     return jsonify(get_admin_dashboard())
 
 
+@app.route('/api/admin/site-greeting', methods=['GET', 'PUT'])
+def api_admin_site_greeting():
+    auth_error = admin_required()
+    if auth_error:
+        return auth_error
+
+    conn = get_db_connection()
+    if request.method == 'GET':
+        setting = conn.execute(
+            'SELECT setting_value FROM site_settings WHERE setting_key = ?',
+            ('hero_greeting',),
+        ).fetchone()
+        conn.close()
+        return jsonify({'greeting': setting['setting_value'] if setting else ''})
+
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict) or not isinstance(payload.get('greeting'), str):
+        conn.close()
+        return jsonify({'error': 'greeting must be text'}), 400
+    greeting = payload['greeting'].strip()
+    if len(greeting) > 80:
+        conn.close()
+        return jsonify({'error': 'greeting must be 80 characters or fewer'}), 400
+
+    conn.execute(
+        'INSERT INTO site_settings (setting_key, setting_value) VALUES (?, ?) '
+        'ON CONFLICT(setting_key) DO UPDATE SET setting_value = excluded.setting_value',
+        ('hero_greeting', greeting),
+    )
+    conn.commit()
+    conn.close()
+    return jsonify({'ok': True, 'greeting': greeting})
+
+
 @app.route('/api/admin/inquiries')
 def api_admin_inquiries():
     auth_error = admin_required()

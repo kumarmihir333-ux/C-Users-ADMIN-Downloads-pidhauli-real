@@ -108,6 +108,14 @@ CREATE TABLE IF NOT EXISTS price_import_jobs (
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE IF NOT EXISTS site_settings (
+    setting_key TEXT PRIMARY KEY,
+    setting_value TEXT NOT NULL
+);
+
+INSERT OR IGNORE INTO site_settings (setting_key, setting_value)
+VALUES ('hero_greeting', 'किसान शक्ति');
+
 INSERT OR IGNORE INTO markets (id, name, location, state, latitude, longitude, market_type) VALUES
     (1, 'Begusarai APMC', 'Teghra', 'Bihar', 25.5253, 85.9081, 'APMC'),
     (2, 'Barauni Market', 'Barauni', 'Bihar', 25.4636, 85.9963, 'Market Yard'),
