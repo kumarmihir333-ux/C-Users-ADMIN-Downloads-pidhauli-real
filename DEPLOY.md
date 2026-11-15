@@ -28,5 +28,19 @@ startup creates the schema and the admin account from the environment settings.
 That admin account is created only if its email is not already in the database;
 changing the environment password later will not reset an existing account.
 
+## Reset a forgotten admin password without Shell
+
+1. Deploy the password-reset code from this repository with
+   `ADMIN_PASSWORD_RESET_TOKEN` unset.
+2. In the Render service's **Environment** settings, add
+   `ADMIN_PASSWORD_RESET_TOKEN` and use **Generate** to create its value.
+   Wait for Render to finish restarting the service.
+3. Open `https://YOUR-SERVICE.onrender.com/admin/reset-password`. Enter the
+   generated token, the existing admin email, and a new password of 12 or more
+   characters. The token can be used successfully only once.
+4. Immediately remove `ADMIN_PASSWORD_RESET_TOKEN` from Render and let the
+   service restart. The reset page and endpoint are disabled when the variable
+   is absent. Never share the token or new password.
+
 The local `database/pidhauli.db` is not uploaded or copied. The hosted app starts
 with the sample market data in `schema.sql` and a new, empty user database.

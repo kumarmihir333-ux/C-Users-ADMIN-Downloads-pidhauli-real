@@ -1,9 +1,12 @@
 import csv
+import hashlib
 import io
+import os
+import secrets
 import sqlite3
 
 from flask import jsonify, render_template, request, session
-from werkzeug.security import check_password_hash
+from werkzeug.security import check_password_hash, generate_password_hash
 
 from app import (
     admin_required, app, get_admin_dashboard, get_admin_session, get_db_connection,
@@ -14,6 +17,76 @@ from app import (
 @app.route('/admin')
 def admin_page():
     return render_template('admin.html')
+
+
+@app.route('/admin/reset-password')
+def admin_password_reset_page():
+    if not os.getenv('ADMIN_PASSWORD_RESET_TOKEN'):
+        return '', 404
+    response = app.make_response(render_template('admin_reset.html'))
+    response.headers['Cache-Control'] = 'no-store'
+    response.headers['Referrer-Policy'] = 'no-referrer'
+    return response
+
+
+@app.route('/api/admin/reset-password', methods=['POST'])
+def api_admin_password_reset():
+    reset_token = os.getenv('ADMIN_PASSWORD_RESET_TOKEN')
+    if not reset_token:
+        return jsonify({'error': 'Password reset is not enabled'}), 404
+    if len(reset_token) < 32:
+        return jsonify({'error': 'Generate a reset token of at least 32 characters in Render'}), 503
+
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        return jsonify({'error': 'A JSON object is required'}), 400
+    token = payload.get('token')
+    email = payload.get('email')
+    password = payload.get('password')
+    if not all(isinstance(value, str) for value in (token, email, password)):
+        return jsonify({'error': 'Token, email, and password are required'}), 400
+    if not secrets.compare_digest(token, reset_token):
+        return jsonify({'error': 'Invalid or already used reset token'}), 403
+    if len(password) < 12 or len(password) > 256:
+        return jsonify({'error': 'Password must be between 12 and 256 characters'}), 400
+
+    email = email.strip().lower()
+    token_hash = hashlib.sha256(reset_token.encode('utf-8')).hexdigest()
+    conn = get_db_connection()
+    try:
+        conn.execute('BEGIN IMMEDIATE')
+        previous_reset = conn.execute(
+            'SELECT setting_value FROM site_settings WHERE setting_key = ?',
+            ('admin_password_reset_token_hash',),
+        ).fetchone()
+        if previous_reset and secrets.compare_digest(previous_reset['setting_value'], token_hash):
+            conn.rollback()
+            return jsonify({'error': 'This reset token has already been used'}), 403
+
+        admin = conn.execute(
+            'SELECT email FROM admin_users WHERE lower(email) = ?',
+            (email,),
+        ).fetchone()
+        if not admin:
+            conn.rollback()
+            return jsonify({'error': 'No admin account found for that email'}), 404
+
+        conn.execute(
+            'UPDATE admin_users SET password_hash = ? WHERE email = ?',
+            (generate_password_hash(password), admin['email']),
+        )
+        conn.execute(
+            'INSERT INTO site_settings (setting_key, setting_value) VALUES (?, ?) '
+            'ON CONFLICT(setting_key) DO UPDATE SET setting_value = excluded.setting_value',
+            ('admin_password_reset_token_hash', token_hash),
+        )
+        conn.commit()
+    except sqlite3.Error:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+    return jsonify({'ok': True})
 
 
 @app.route('/api/admin/login', methods=['POST'])
