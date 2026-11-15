@@ -1,0 +1,22 @@
+      <aside class="pidhauli-chat" id="pidhauliChat">
+        <section class="chat-panel" id="chatPanel" aria-label="Pidhauli chat" hidden>
+          <header class="chat-header">
+            <div>
+              <strong>Pidhauli</strong>
+              <span>Farming assistant · Gemini</span>
+            </div>
+            <button class="chat-close" id="chatClose" type="button" aria-label="Close chat">×</button>
+          </header>
+          <div class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-relevant="additions">
+            <p class="chat-message assistant">Namaste! I’m Pidhauli. Ask me about using the site or general farming questions.</p>
+          </div>
+          <p class="chat-disclaimer">AI can make mistakes. Don’t share passwords or private information.</p>
+          <form class="chat-form" id="chatForm">
+            <textarea id="chatInput" name="message" rows="1" maxlength="1500" placeholder="Ask Pidhauli…" aria-label="Message to Pidhauli" required></textarea>
+            <button id="chatSend" type="submit">Send</button>
+          </form>
+        </section>
+        <button class="chat-toggle" id="chatToggle" type="button" aria-expanded="false" aria-controls="chatPanel">
+          <span aria-hidden="true">✦</span> Chat with Pidhauli
+        </button>
+      </aside>

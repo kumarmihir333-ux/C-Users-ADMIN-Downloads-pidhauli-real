@@ -113,6 +113,14 @@ CREATE TABLE IF NOT EXISTS site_settings (
     setting_value TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS chat_requests (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    client_key TEXT NOT NULL,
+    requested_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_chat_requests_client_time
+    ON chat_requests (client_key, requested_at);
+
 INSERT OR IGNORE INTO site_settings (setting_key, setting_value)
 VALUES ('hero_greeting', 'किसान शक्ति');
 

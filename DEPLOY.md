@@ -17,8 +17,10 @@ restarts. The persistent disk requires Render's paid Starter service.
    select `render.yaml`.
 5. When Render asks for secret values, set `ADMIN_EMAIL` and a new,
    unique `ADMIN_PASSWORD` of at least 12 characters. Optionally set
-   `ADMIN_NAME` and your OpenWeather key. Never reuse a password from this
-   project or send secrets in chat.
+   `ADMIN_NAME`, your OpenWeather key, and `GEMINI_API_KEY`. Create the Gemini
+   key in [Google AI Studio](https://aistudio.google.com/apikey), then enter it
+   only in Render's environment settings. Never put API keys or passwords in
+   GitHub or send them in chat.
 6. Deploy. Wait for `/healthz` to report healthy, then open the HTTPS URL
    Render displays.
 
@@ -44,3 +46,18 @@ changing the environment password later will not reset an existing account.
 
 The local `database/pidhauli.db` is not uploaded or copied. The hosted app starts
 with the sample market data in `schema.sql` and a new, empty user database.
+
+## Enable the Pidhauli Gemini chat
+
+The homepage chat sends visitor messages to this Flask app, which calls the
+Gemini API server-side. The API key is never sent to the browser. Add
+`GEMINI_API_KEY` in Render's **Environment** settings using a key created in
+[Google AI Studio](https://aistudio.google.com/apikey), then redeploy. The
+default model is `gemini-3.5-flash-lite`; set `GEMINI_MODEL` only if you want to
+choose another model supported by your Gemini API account. Without the key,
+the chat remains visible but explains that it is not configured.
+
+Gemini usage is subject to Google's availability, quotas, and pricing. Set
+usage limits in Google AI Studio/Google Cloud as appropriate. The app limits
+each IP hash to 10 messages per minute and 100 per day; it stores only a keyed
+hash of the client address and removes rate-limit records after 24 hours.
