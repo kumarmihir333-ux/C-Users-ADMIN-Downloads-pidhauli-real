@@ -7,13 +7,27 @@
             </div>
             <button class="chat-close" id="chatClose" type="button" aria-label="Close chat">×</button>
           </header>
+          <section class="sico-agent" aria-label="Sico live voice assistant">
+            <div class="sico-agent-heading">
+              <div>
+                <strong>Sico</strong>
+                <span>Live voice assistant · English / हिन्दी</span>
+              </div>
+              <div class="sico-agent-controls">
+                <button id="sicoStart" class="sico-start" type="button">🎙 Talk to Sico</button>
+                <button id="sicoStop" class="sico-stop" type="button" hidden>End</button>
+              </div>
+            </div>
+            <p id="sicoStatus" class="sico-status" role="status" aria-live="polite">Tap to start a voice session.</p>
+            <div id="sicoTranscript" class="sico-transcript" role="log" aria-live="polite" aria-relevant="additions"></div>
+          </section>
           <div class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-relevant="additions">
             <div class="chat-assistant-reply">
               <p class="chat-message assistant">Namaste! I’m Pidhauli. Ask me about using the site or general farming questions.</p>
               <button class="chat-speak" type="button" aria-label="Listen to reply" title="Listen to reply">🔊</button>
             </div>
           </div>
-          <p class="chat-disclaimer">AI can make mistakes. Don’t share passwords or private information. Voice input uses your browser’s speech service; review the transcript before sending. / AI की बातें गलत हो सकती हैं। पासवर्ड या निजी जानकारी न दें। आवाज़ इनपुट आपके ब्राउज़र की सेवा से काम करता है; भेजने से पहले लिखे हुए शब्द जाँचें।</p>
+          <p class="chat-disclaimer">AI can make mistakes. Don’t share passwords or private information. Sico sends live microphone audio to Deepgram for processing. / AI की बातें गलत हो सकती हैं। पासवर्ड या निजी जानकारी न दें। Sico आवाज़ को प्रोसेस करने के लिए Deepgram को भेजता है।</p>
           <label class="chat-voice-language">
             <span id="chatVoiceLanguageLabel">Voice input</span>
             <select id="chatVoiceLanguage" aria-label="Voice input language">
