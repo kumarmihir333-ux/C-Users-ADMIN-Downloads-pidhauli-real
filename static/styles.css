@@ -387,23 +387,6 @@ h1 { font: 500 clamp(48px, 6.1vw, 84px)/.98 Georgia, serif; letter-spacing: -0.0
 .chat-header > div { display: grid; gap: 4px; }
 .chat-header strong { color: var(--paper); font: 600 17px 'Manrope', sans-serif; }
 .chat-header span, .chat-disclaimer { color: #9aa39b; font: 9px 'DM Mono', monospace; }
-.sico-agent { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.1); background: #19271f; }
-.sico-agent-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.sico-agent-heading > div:first-child { display: grid; gap: 3px; }
-.sico-agent-heading strong { color: var(--lime); font: 700 14px 'Manrope', sans-serif; }
-.sico-agent-heading span { color: #9aa39b; font: 9px 'DM Mono', monospace; }
-.sico-agent-controls { display: flex; gap: 6px; }
-.sico-start, .sico-stop {
-   min-height: 34px; padding: 0 10px; border: 1px solid #d5e89c;
-   background: var(--lime); color: #172019; font-size: 11px; font-weight: 700;
-}
-.sico-stop { border-color: #8d5b48; background: #442a22; color: #f0b29a; }
-.sico-start:disabled, .sico-stop:disabled { opacity: .6; cursor: wait; }
-.sico-status { margin: 7px 0 0; color: #b7c1b6; font-size: 10px; line-height: 1.4; }
-.sico-transcript { max-height: 100px; overflow-y: auto; margin-top: 6px; }
-.sico-transcript:empty { display: none; }
-.sico-transcript p { margin: 4px 0; color: #dce5d8; font-size: 11px; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
-.sico-transcript p[data-role="user"] { color: #c9db9b; }
 .chat-close {
   width: 34px; height: 34px; border: 1px solid #586657; background: transparent;
   color: var(--paper); font-size: 23px; line-height: 1;

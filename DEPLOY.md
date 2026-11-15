@@ -70,26 +70,3 @@ Audio recognition and its permissions are handled by the visitor's browser
 speech service. Audio is not sent to this app's Gemini endpoint; the transcript
 is sent only after the visitor reviews and submits it.
 
-## Enable the Sico Deepgram voice agent
-
-In the Render service's **Environment** settings, add `DEEPGRAM_API_KEY` and
-paste a newly generated Deepgram API key. The key must have Member (or higher)
-permissions for Deepgram's token grant endpoint. If a key has been shared in
-chat, email, source control, or another public place, revoke it and use a new
-one. Never put the key in browser code or GitHub.
-
-Sico exchanges the server-only key for a 30-second Deepgram access token. The
-token endpoint accepts same-origin requests only, returns `Cache-Control:
-no-store`, and limits each client to 6 token requests per minute and 50 per
-day. The browser then streams live microphone audio to Deepgram for the voice
-agent; audio does not pass through this Flask app. Hindi and English speech are
-recognized with Deepgram Flux, responses use Deepgram's managed Gemini 2.5
-Flash voice-agent integration, and Hindi/English speech voices are selected per
-turn. This service is separate from the existing Pidhauli text chat and its
-`GEMINI_API_KEY`. Deepgram voice and managed LLM usage may incur charges under
-your Deepgram account; review its current pricing and usage limits before
-enabling Sico publicly. Microphone permission is requested only when a visitor
-starts a Sico session.
-
-The local browser SDK bundle is pinned to `@deepgram/agents` 0.2.0 and includes
-its MIT license at `static/vendor/DEEPGRAM_AGENTS_LICENSE.txt`.

@@ -5,8 +5,6 @@ import os
 import re
 import sqlite3
 import time
-from urllib.parse import urlsplit
-
 import requests
 from flask import jsonify, render_template, request
 
@@ -204,69 +202,3 @@ def api_chat():
     return jsonify({'reply': answer[:8000]})
 
 
-@app.route('/api/deepgram-token', methods=['POST'])
-def api_deepgram_token():
-    origin = request.headers.get('Origin', '')
-    parsed_origin = urlsplit(origin)
-    if (
-        parsed_origin.scheme not in ('http', 'https')
-        or parsed_origin.netloc.lower() != request.host.lower()
-        or parsed_origin.username
-        or parsed_origin.password
-    ):
-        return jsonify({'error': 'A same-origin browser request is required.'}), 403
-
-    api_key = os.getenv('DEEPGRAM_API_KEY')
-    if not api_key:
-        return jsonify({'error': 'Sico voice is not configured yet.'}), 503
-
-    client_key = hmac.new(
-        app.secret_key.encode('utf-8'),
-        f'sico:{_client_address()}'.encode('utf-8'),
-        hashlib.sha256,
-    ).hexdigest()
-    try:
-        if _consume_request_limit(client_key, int(time.time()), 6, 50):
-            return jsonify({'error': 'Sico has reached its connection limit. Try again later.'}), 429
-    except sqlite3.Error:
-        app.logger.exception('Sico voice token limit could not be checked')
-        return jsonify({'error': 'Sico voice is temporarily unavailable.'}), 503
-
-    try:
-        response = requests.post(
-            'https://api.deepgram.com/v1/auth/grant',
-            headers={
-                'Authorization': f'Token {api_key}',
-                'Content-Type': 'application/json',
-            },
-            json={'ttl_seconds': 30},
-            timeout=(5, 15),
-        )
-        response.raise_for_status()
-        result = response.json()
-    except requests.Timeout:
-        app.logger.warning('Deepgram token request timed out')
-        return jsonify({'error': 'Sico could not connect right now. Please try again.'}), 504
-    except requests.RequestException as exc:
-        status_code = exc.response.status_code if exc.response is not None else 'unavailable'
-        app.logger.error('Deepgram token request failed (upstream status: %s)', status_code)
-        return jsonify({'error': 'Sico could not connect right now. Please try again.'}), 502
-    except ValueError:
-        app.logger.exception('Deepgram returned an invalid token response')
-        return jsonify({'error': 'Sico could not start a secure voice session.'}), 502
-
-    if (
-        not isinstance(result, dict)
-        or not isinstance(result.get('access_token'), str)
-        or not result['access_token']
-        or not isinstance(result.get('expires_in'), (int, float))
-    ):
-        app.logger.error('Deepgram token response did not contain an access token')
-        return jsonify({'error': 'Sico could not start a secure voice session.'}), 502
-
-    token_response = jsonify({
-        'access_token': result['access_token'],
-        'expires_in': result['expires_in'],
-    })
-    token_response.headers['Cache-Control'] = 'no-store'
-    return token_response
