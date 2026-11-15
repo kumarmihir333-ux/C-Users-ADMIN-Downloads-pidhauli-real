@@ -8,3 +8,12 @@ __pycache__/
 database/*.db
 database/*.db-*
 *.log
+
+# Android build output and local signing material
+android/.gradle/
+android/.idea/
+android/local.properties
+android/**/build/
+*.jks
+*.keystore
+signing.properties

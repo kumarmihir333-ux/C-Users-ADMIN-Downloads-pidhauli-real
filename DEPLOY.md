@@ -61,3 +61,11 @@ Gemini usage is subject to Google's availability, quotas, and pricing. Set
 usage limits in Google AI Studio/Google Cloud as appropriate. The app limits
 each IP hash to 10 messages per minute and 100 per day; it stores only a keyed
 hash of the client address and removes rate-limit records after 24 hours.
+
+The chat also supports voice input in English and Hindi in browsers that provide
+the Web Speech API. Visitors choose the recognition language, review the
+transcribed text, and send it themselves. Assistant replies can be read aloud;
+Hindi replies use Hindi speech when the device has a Hindi voice installed.
+Audio recognition and its permissions are handled by the visitor's browser
+speech service. Audio is not sent to this app's Gemini endpoint; the transcript
+is sent only after the visitor reviews and submits it.

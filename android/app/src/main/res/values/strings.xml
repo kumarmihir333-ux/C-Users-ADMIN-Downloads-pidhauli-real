@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Pidhauli</string>
+    <string name="no_app_for_link">No app is available to open this link.</string>
+</resources>
