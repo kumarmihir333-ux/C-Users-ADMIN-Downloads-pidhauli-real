@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1100" viewBox="0 0 1920 1100">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#b5a27f"/>
+      <stop offset=".48" stop-color="#d89c65"/>
+      <stop offset="1" stop-color="#6e8176"/>
+    </linearGradient>
+    <linearGradient id="river" x2="0" y2="1">
+      <stop stop-color="#647f79"/>
+      <stop offset="1" stop-color="#273f39"/>
+    </linearGradient>
+    <linearGradient id="temple" x2="0" y2="1">
+      <stop stop-color="#d3a66f"/>
+      <stop offset="1" stop-color="#765b43"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1920v650H0z"/>
+  <circle cx="1425" cy="325" r="118" fill="#edc58e" opacity=".8"/>
+  <path fill="#d0aa7d" opacity=".23" d="M0 390c230-95 370-58 560-15s357 29 527-47 342-38 833 40v282H0z"/>
+  <path fill="#6c7768" opacity=".75" d="M0 593h251l60-82 60 82h200l57-66 61 66h197l52-92 58 92h183l70-74 65 74h222l72-91 73 91h279v88H0z"/>
+  <path fill="#344b41" d="M0 620h1920v84H0z"/>
+  <g fill="url(#temple)">
+    <path d="M1087 626h411v-20h-26v-68h-18v-29h-29v-58l-20-26-20 26v58h-28v29h-18v68h-23v-49h-22v-54h-20v-30h-24v-52l-17-23-18 23v52h-21v30h-19v54h-21v49h-27z"/>
+    <path d="M1180 492h25v-43l-12-17-13 17zM1375 480h24v-47l-12-17-12 17zM1488 607h125v-16h-11v-32h-12v-18h-14v-35l-15-19-15 19v35h-15v18h-12v32h-11z"/>
+    <path d="M1095 626h494v28h-494z"/>
+  </g>
+  <g fill="none" stroke="#eed5ae" stroke-width="4" opacity=".55">
+    <path d="M1154 556h42v68m120-70h53v70m105-100v100m-204-30h83m88 0h72"/>
+    <path d="M1170 520h50m159 17h51m-323 66h347"/>
+  </g>
+  <path fill="url(#river)" d="M0 704h1920v396H0z"/>
+  <path fill="#c99562" opacity=".44" d="M1168 707h307l-94 393h-159z"/>
+  <g fill="none" stroke="#d4b28a" stroke-linecap="round" opacity=".35">
+    <path stroke-width="6" d="M93 784h335m-167 45h539m687-57h297M357 964h388m620-31h362M79 1042h286m1087-54h259"/>
+    <path stroke-width="3" d="M551 754h126m-321 125h227m861-81h186m-884 185h252m-567 70h139m780-128h120"/>
+  </g>
+  <g fill="#283f35">
+    <path d="M0 696h155l-31-68 23-66-34 25-2-75-22 70-35-32 19 75-36 71zm1710 0h210v-63l-31-72 23-70-34 27-4-78-23 74-35-33 20 79-32 73z"/>
+    <path d="M0 687h1920v413H0z" opacity=".13"/>
+  </g>
+  <g fill="#d7a35a" opacity=".7">
+    <circle cx="272" cy="672" r="5"/><circle cx="298" cy="672" r="5"/><circle cx="1710" cy="669" r="5"/><circle cx="1736" cy="669" r="5"/>
+  </g>
+</svg>
