@@ -37,7 +37,36 @@
     </main>
   </div>
 
-  <dialog id="adminDialog"><form method="dialog" id="adminForm"><div class="dialog-head"><span class="section-id">OPERATOR ACCESS</span><button class="close" value="cancel" aria-label="Close">×</button></div><h2>Admin key</h2><p>Enter the server’s ADMIN_API_KEY for ingestion, harvesting, scans, and outcome logging. Stored for this tab only.</p><input id="adminKey" type="password" autocomplete="off" placeholder="X-Admin-Key"><div class="dialog-actions"><button class="quiet-button" type="button" id="clearAdmin">Clear key</button><button class="primary-button" value="save">Save for this tab <span>↗</span></button></div></form></dialog>
+  <dialog id="operationsDialog" class="operations-dialog">
+    <div class="dialog-head"><span class="section-id">DEAL OPERATIONS · ADMIN ONLY</span><button class="close" id="operationsClose" type="button" aria-label="Close">×</button></div>
+    <h2 id="operationsTitle">Deal operations</h2>
+    <p id="operationsSummary">Record field checks, agreed terms, and payment progress.</p>
+    <form id="operationsForm">
+      <div class="operations-fields">
+        <label>Event type<select id="operationEventType" required><option value="call">Call / contact</option><option value="stock_check">Physical stock check</option><option value="quality_check">Quality / moisture check</option><option value="terms_confirmation">Written terms confirmation</option><option value="loading_check">Loading / dispatch check</option><option value="payment_update">Payment update</option><option value="note">General note</option></select></label>
+        <label>Operator name<input id="operationOperator" required minlength="2" maxlength="80" autocomplete="off"></label>
+        <label>Contacted party<select id="operationParty"><option value="">Not applicable</option><option value="seller">Seller</option><option value="buyer">Buyer</option><option value="carrier">Carrier</option><option value="other">Other</option></select></label>
+        <label>Call / check result<input id="operationResult" maxlength="300" placeholder="Reached · callback · inspected"></label>
+        <label>Current stage<select id="operationStage"><option value="">No stage change</option><option value="lead">Lead</option><option value="supplier_contacted">Supplier contacted</option><option value="buyer_contacted">Buyer contacted</option><option value="stock_verified">Stock verified</option><option value="quality_checked">Quality checked</option><option value="terms_confirmed">Terms confirmed</option><option value="loading">Loading</option><option value="in_transit">In transit</option><option value="payment_pending">Payment pending</option><option value="paid">Paid</option><option value="closed">Closed</option><option value="blocked">Blocked</option></select></label>
+        <label>Verified stock (tonnes)<input id="operationStock" type="number" min="0" max="10000000" step="0.01"></label>
+        <label>Observed moisture (%)<input id="operationMoisture" type="number" min="0" max="100" step="0.01"></label>
+        <label>Observed grade / quality<input id="operationGrade" maxlength="120"></label>
+        <label>Agreed buy price (₹/tonne)<input id="operationBuyPrice" type="number" min="0" max="100000000" step="0.01"></label>
+        <label>Agreed sale price (₹/tonne)<input id="operationSalePrice" type="number" min="0" max="100000000" step="0.01"></label>
+        <label>Confirmed freight (₹/tonne)<input id="operationFreight" type="number" min="0" max="10000000" step="0.01"></label>
+        <label>Broker fee rate (%)<input id="operationFeePercent" type="number" min="0" max="5" step="0.01"></label>
+        <label>Fee payer<select id="operationFeePayer"><option value="">Not recorded</option><option value="seller">Seller</option><option value="buyer">Buyer</option><option value="split">Split</option></select></label>
+        <label>Payment status<select id="operationPaymentStatus"><option value="">No payment update</option><option value="unknown">Unknown</option><option value="pending">Pending</option><option value="partial">Partial</option><option value="paid">Paid</option><option value="overdue">Overdue</option><option value="disputed">Disputed</option></select></label>
+        <label>Amount received (₹)<input id="operationPaymentReceived" type="number" min="0" max="1000000000000" step="0.01"></label>
+      </div>
+      <label for="operationNote">Notes <span class="muted">Required · avoid sensitive personal/contact details</span></label>
+      <textarea id="operationNote" required minlength="3" maxlength="2000" placeholder="What was checked or agreed? Record references to signed documents without storing private details here."></textarea>
+      <button class="primary-button full" type="submit">Save operation record <span>↗</span></button>
+    </form>
+    <section class="operation-history"><h3>Recent audit history</h3><div id="operationHistory" class="operation-history-list"></div></section>
+  </dialog>
+
+  <dialog id="adminDialog"><form method="dialog" id="adminForm"><div class="dialog-head"><span class="section-id">OPERATOR ACCESS</span><button class="close" value="cancel" aria-label="Close">×</button></div><h2>Admin key</h2><p>Enter the server’s ADMIN_API_KEY for ingestion, harvesting, scans, outcome logging, and deal operations. Stored for this tab only.</p><input id="adminKey" type="password" autocomplete="off" placeholder="X-Admin-Key"><div class="dialog-actions"><button class="quiet-button" type="button" id="clearAdmin">Clear key</button><button class="primary-button" value="save">Save for this tab <span>↗</span></button></div></form></dialog>
   <script src="{{ url_for('static', filename='arbitrage-dashboard.js') }}" defer></script>
 </body>
 </html>

@@ -4,7 +4,7 @@ import asyncio
 import json
 import re
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import httpx
 
@@ -30,6 +30,36 @@ def _guess_domain(text: str) -> str:
     return "general"
 
 
+def _source_observed_at(record: dict) -> datetime | None:
+    india_timezone = timezone(timedelta(hours=5, minutes=30))
+    for key in ("observed_at", "quote_date", "arrival_date", "date", "timestamp", "updated_at", "created_at"):
+        value = record.get(key)
+        if isinstance(value, datetime):
+            parsed = value
+        elif isinstance(value, str) and value.strip():
+            try:
+                parsed = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+            except ValueError:
+                try:
+                    timestamp = float(value.strip())
+                    if abs(timestamp) > 1_000_000_000_000:
+                        timestamp /= 1000
+                    parsed = datetime.fromtimestamp(timestamp, tz=timezone.utc)
+                except (OverflowError, OSError, ValueError):
+                    continue
+        elif isinstance(value, (int, float)) and not isinstance(value, bool):
+            try:
+                parsed = datetime.fromtimestamp(value, tz=timezone.utc)
+            except (OverflowError, OSError, ValueError):
+                continue
+        else:
+            continue
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=india_timezone)
+        return parsed.astimezone(timezone.utc)
+    return None
+
+
 def _parse_feed(payload: bytes, source: str, url: str) -> list[dict]:
     events = []
     try:
@@ -45,15 +75,50 @@ def _parse_feed(payload: bytes, source: str, url: str) -> list[dict]:
                 continue
             title = str(record.get("title") or record.get("name") or record.get("subject") or record.get("commodity") or "Public market record")[:300]
             source_key = source.casefold()
-            signal_type = "policy_tailwind" if "dgft" in source_key else (
-                "auction_asset" if any(word in source_key for word in ("baanknet", "mstc", "auction")) else (
-                "rail_tariff" if "fois" in source_key or "rail" in source_key else (
-                "toll_disruption" if "nhai" in source_key or "highway" in source_key else (
-                "logistics_vehicle_trend" if "vahan" in source_key else "market_update"))))
+            allowed_types = {
+                "market_update", "market_price", "surplus_supply", "supply_offer",
+                "deficit_buyer", "buyer_demand", "demand_offer", "backhaul_capacity",
+                "policy_tailwind", "weather_tailwind", "auction_asset", "rail_tariff",
+                "toll_disruption", "logistics_vehicle_trend",
+            }
+            raw_type = str(record.get("signal_type") or record.get("side") or record.get("type") or "").casefold()
+            normalized_type = re.sub(r"[^a-z0-9]+", "_", raw_type).strip("_")
+            aliases = {
+                "supply": "surplus_supply", "surplus": "surplus_supply", "seller": "surplus_supply",
+                "seller_offer": "surplus_supply", "sell": "surplus_supply", "ask": "surplus_supply",
+                "demand": "deficit_buyer", "buyer": "deficit_buyer", "buyer_offer": "deficit_buyer",
+                "buy": "deficit_buyer", "bid": "deficit_buyer",
+                "carrier": "backhaul_capacity", "backhaul": "backhaul_capacity",
+                "return_truck": "backhaul_capacity",
+            }
+            explicit_type = aliases.get(normalized_type, normalized_type)
+            if explicit_type in allowed_types:
+                signal_type = explicit_type
+            elif "dgft" in source_key:
+                signal_type = "policy_tailwind"
+            elif any(word in source_key for word in ("baanknet", "mstc", "auction")):
+                signal_type = "auction_asset"
+            elif "fois" in source_key or "rail" in source_key:
+                signal_type = "rail_tariff"
+            elif "nhai" in source_key or "highway" in source_key:
+                signal_type = "toll_disruption"
+            elif "vahan" in source_key:
+                signal_type = "logistics_vehicle_trend"
+            else:
+                signal_type = "market_update"
             price = record.get("price_inr_per_tonne")
-            quantity = record.get("quantity_tonnes")
+            quoted_quintal_price = record.get("price_inr_per_quintal", record.get("price_inr_per_qtl"))
+            quantity = next((
+                record.get(key) for key in ("quantity_tonnes", "available_tonnes", "volume_tonnes")
+                if record.get(key) is not None
+            ), None)
             try:
                 price = float(price) if price is not None else None
+            except (TypeError, ValueError):
+                price = None
+            try:
+                if price is None and quoted_quintal_price is not None:
+                    price = float(quoted_quintal_price) * 10
             except (TypeError, ValueError):
                 price = None
             try:
@@ -61,6 +126,28 @@ def _parse_feed(payload: bytes, source: str, url: str) -> list[dict]:
             except (TypeError, ValueError):
                 quantity = None
             excerpt = json.dumps(record, ensure_ascii=False, default=str)[:3000]
+            observed_at = _source_observed_at(record)
+            extra_data = {
+                "harvest_type": "configured_json_feed",
+                "notice": "Public feed record; independently verify before trade.",
+                "observation_time_inferred": observed_at is None,
+            }
+            if quoted_quintal_price is not None and record.get("price_inr_per_tonne") is None:
+                extra_data.update({
+                    "quoted_unit": "INR/quintal",
+                    "normalized_unit": "INR/tonne",
+                    "conversion": "x10",
+                })
+            if signal_type == "backhaul_capacity":
+                origin = record.get("origin") or record.get("from_location")
+                destination = record.get("destination") or record.get("to_location")
+                if isinstance(origin, str) and isinstance(destination, str):
+                    extra_data.update({
+                        "origin": origin[:160],
+                        "destination": destination[:160],
+                    })
+                if record.get("discount_fraction") is not None:
+                    extra_data["discount_fraction"] = record["discount_fraction"]
             events.append({
                 "title": title, "signal_type": signal_type, "domain": _guess_domain(f"{source} {excerpt}"),
                 "commodity": str(record.get("commodity"))[:120] if record.get("commodity") else None,
@@ -69,8 +156,8 @@ def _parse_feed(payload: bytes, source: str, url: str) -> list[dict]:
                 "price_inr_per_tonne": price, "quantity_tonnes": quantity,
                 "source_name": source, "source_url": str(record.get("url") or record.get("link") or url)[:2000],
                 "source_trust_score": 0.7, "verified": False, "is_demo": False,
-                "raw_excerpt": excerpt, "extra_data": {"harvest_type": "configured_json_feed", "notice": "Public feed record; independently verify before trade."},
-                "observed_at": datetime.now(timezone.utc),
+                "raw_excerpt": excerpt, "extra_data": extra_data,
+                "observed_at": observed_at or datetime.now(timezone.utc),
             })
         if events or decoded is not None:
             return events
@@ -150,6 +237,7 @@ async def _collect_mandi(client: httpx.AsyncClient) -> list[dict]:
             modal = None
         commodity = str(record.get("commodity", "Unknown"))[:120]
         market = str(record.get("market", record.get("district", "Unknown")))[:160]
+        observed_at = _source_observed_at(record)
         signals.append({
             "title": f"Agmarknet/data.gov.in mandi quote: {commodity} at {market}",
             "signal_type": "market_price", "domain": "agriculture", "commodity": commodity,
@@ -158,8 +246,12 @@ async def _collect_mandi(client: httpx.AsyncClient) -> list[dict]:
             "source_name": "data.gov.in Agmarknet", "source_url": f"{DATA_GOV_BASE}/{config.DATA_GOV_MANDI_RESOURCE_ID}",
             "source_trust_score": 0.85, "verified": False, "is_demo": False,
             "raw_excerpt": json.dumps(record, ensure_ascii=False)[:2500],
-            "extra_data": {"quoted_unit": "INR/quintal", "normalized_unit": "INR/tonne", "conversion": "x10", "notice": "Official mandi observation; verify freshness, grade and executable volume."},
-            "observed_at": datetime.now(timezone.utc),
+            "extra_data": {
+                "quoted_unit": "INR/quintal", "normalized_unit": "INR/tonne",
+                "conversion": "x10", "observation_time_inferred": observed_at is None,
+                "notice": "Official mandi observation; verify freshness, grade and executable volume.",
+            },
+            "observed_at": observed_at or datetime.now(timezone.utc),
         })
     return signals
 

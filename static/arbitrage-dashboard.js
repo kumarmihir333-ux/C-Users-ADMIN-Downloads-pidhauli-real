@@ -30,7 +30,7 @@
   function drawOpportunities(items) {
     const root = $('opportunities'); root.replaceChildren();
     if (!items.length) {
-      const blank = safe('div', 'empty-board', 'No saved spreads yet. Sample signals are loaded on first startup; click “Run friction scan” with an admin key to calculate the initial scenario.');
+      const blank = safe('div', 'empty-board', 'No current opportunities. Ingest fresh seller-supply and buyer-demand quotes, then run a friction scan. First-run demo examples expire with the quote window.');
       root.appendChild(blank); return;
     }
     for (const item of items) {
@@ -43,20 +43,20 @@
       const badge = safe('span', `badge ${item.verification_status}`, item.verification_status === 'demo' ? 'DEMO ONLY' : item.verification_status.toUpperCase());
       head.appendChild(badge); card.appendChild(head);
       const figures = safe('div', 'op-figures');
-      for (const [label, value, cl] of [['GROSS SPREAD', percent(item.gross_margin_pct), ''], ['NET MARGIN', percent(item.net_margin_pct), ''], ['EST. NET PROFIT', currency(item.net_profit_inr), 'profit']]) {
+      for (const [label, value, cl] of [['TRADE SURPLUS', currency(item.trade_surplus_after_fee_inr ?? item.net_profit_inr), 'profit'], ['NET MARGIN', percent(item.net_margin_pct), ''], ['BROKER FEE EST.', currency(item.broker_fee_estimate_inr), '']]) {
         const fig = safe('div', `figure ${cl}`); fig.appendChild(safe('span', '', label)); fig.appendChild(safe('strong', '', value)); figures.appendChild(fig);
       }
       card.appendChild(figures);
       const toggle = safe('button', 'calc-toggle', 'Show friction breakdown +'); toggle.type = 'button';
       const details = safe('div', 'calc-details'); details.hidden = true;
       const calculation = item.calculation || {};
-      const rows = [['buy_price_inr_per_tonne', 'Buy price / tonne', currency(calculation.buy_price_inr_per_tonne)], ['haircut_sale_price_inr_per_tonne', 'Haircut sale price / tonne', currency(calculation.haircut_sale_price_inr_per_tonne)], ['distance_km', 'Estimated road distance', `${calculation.distance_km || 0} km · ${calculation.distance_source || 'n/a'}`], ['purchase_cost_inr', 'Purchase cost', currency(calculation.purchase_cost_inr)], ['transport_cost_inr', 'Freight + toll', currency(calculation.transport_cost_inr)], ['shrinkage_cost_inr', 'Shrinkage', currency(calculation.shrinkage_cost_inr)], ['mandi_cess_inr', 'Mandi cess', currency(calculation.mandi_cess_inr)], ['gst_inr', 'GST allowance', currency(calculation.gst_inr)], ['broker_commission_inr', 'Broker commission', currency(calculation.broker_commission_inr)], ['total_cost_inr', 'Total estimated cost', currency(calculation.total_cost_inr)]];
+      const rows = [['buy_price_inr_per_tonne', 'Buy price / tonne', currency(calculation.buy_price_inr_per_tonne)], ['haircut_sale_price_inr_per_tonne', 'Haircut sale price / tonne', currency(calculation.haircut_sale_price_inr_per_tonne)], ['distance_km', 'Estimated road distance', `${calculation.distance_km || 0} km · ${calculation.distance_source || 'n/a'}`], ['purchase_cost_inr', 'Purchase cost', currency(calculation.purchase_cost_inr)], ['transport_cost_inr', 'Freight + toll', currency(calculation.transport_cost_inr)], ['shrinkage_cost_inr', 'Shrinkage', currency(calculation.shrinkage_cost_inr)], ['mandi_cess_inr', 'Mandi cess', currency(calculation.mandi_cess_inr)], ['gst_inr', 'GST allowance', currency(calculation.gst_inr)], ['broker_fee_income_inr', 'Estimated broker fee', currency(calculation.broker_fee_income_inr)], ['broker_fee_inr_per_quintal', 'Broker fee / quintal', currency(calculation.broker_fee_inr_per_quintal)], ['total_cost_inr', 'Total estimated landed cost + fee', currency(calculation.total_cost_inr)]];
       for (const [, label, value] of rows) { const row = safe('div', 'calc-row'); row.appendChild(safe('span', '', label)); row.appendChild(safe('b', '', value)); details.appendChild(row); }
       toggle.addEventListener('click', () => { details.hidden = !details.hidden; toggle.textContent = details.hidden ? 'Show friction breakdown +' : 'Hide friction breakdown −'; });
       card.appendChild(toggle); card.appendChild(details);
       card.appendChild(safe('p', 'card-note', item.explanation));
       const actions = safe('div', 'card-actions');
-      const wa = safe('a', '', 'Share deal card ↗'); wa.href = `https://wa.me/?text=${encodeURIComponent(`${item.title}\n${item.origin} → ${item.destination}\nEstimated net margin ${percent(item.net_margin_pct)} · ${currency(item.net_profit_inr)}\nPlanning estimate only; verify all inputs.`)}`; wa.target = '_blank'; wa.rel = 'noopener noreferrer'; actions.appendChild(wa);
+      const wa = safe('a', '', 'Share deal card ↗'); wa.href = `https://wa.me/?text=${encodeURIComponent(`${item.title}\n${item.origin} → ${item.destination}\nEstimated trade surplus ${currency(item.trade_surplus_after_fee_inr ?? item.net_profit_inr)} · broker fee ${currency(item.broker_fee_estimate_inr)}\nPlanning estimate only; verify all inputs.`)}`; wa.target = '_blank'; wa.rel = 'noopener noreferrer'; actions.appendChild(wa);
       const feedback = safe('button', 'feedback', 'Report outcome'); feedback.type = 'button';
       feedback.addEventListener('click', async () => {
         if (!token()) return openAdmin();
@@ -65,7 +65,15 @@
         const note = window.prompt('Optional note or actual price/freight details (up to 3000 characters):') || '';
         try { await api('/log-outcome', { method: 'POST', headers: headers(true), body: JSON.stringify({ opportunity_id: item.id, outcome: choice, note }) }); toast('Outcome recorded; calibration has been updated.'); await refresh(); }
         catch (error) { toast(error.message); }
-      }); actions.appendChild(feedback); card.appendChild(actions);
+      }); actions.appendChild(feedback);
+      if (item.verification_status !== 'demo') {
+        const operations = safe('button', 'feedback', 'Deal operations'); operations.type = 'button';
+        operations.addEventListener('click', () => openDealOperations(item));
+        actions.appendChild(operations);
+      } else {
+        actions.appendChild(safe('span', 'demo-operations', 'Demo only · no operations record'));
+      }
+      card.appendChild(actions);
       root.appendChild(card);
     }
   }
@@ -73,16 +81,18 @@
   function drawSignals(items) {
     const root = $('signalList'); root.replaceChildren();
     if (!items.length) { root.appendChild(safe('div', 'empty-board', 'No signals in the cache yet. Use the seeded demo signal set or harvest public feeds.')); return; }
+    const quoteTypes = new Set(['surplus_supply', 'supply_offer', 'deficit_buyer', 'buyer_demand', 'demand_offer', 'backhaul_capacity', 'market_price']);
     for (const item of items.slice(0, 30)) {
+      const staleQuote = quoteTypes.has(item.signal_type) && !item.is_fresh;
       const row = safe('article', 'signal-row');
       const title = safe('div', ''); title.appendChild(safe('div', 'signal-title', item.title));
-      title.appendChild(safe('div', 'signal-foot', `${item.location || 'Region not parsed'} · ${item.domain} · ${item.is_demo ? 'illustrative sample' : (item.observed_at || 'time unknown')}`)); row.appendChild(title);
+      title.appendChild(safe('div', 'signal-foot', `${item.location || 'Region not parsed'} · ${item.domain} · ${item.is_demo ? 'illustrative sample' : (staleQuote ? 'stale quote; ingest a current offer' : (item.observed_at || 'time unknown'))}`)); row.appendChild(title);
       row.appendChild(safe('div', 'signal-type', item.signal_type.replaceAll('_', ' ')));
       row.appendChild(safe('div', 'signal-source', item.source_name));
       const end = safe('div', '');
-      end.appendChild(safe('span', `signal-status ${item.verified ? 'verified' : ''}`, item.is_demo ? 'DEMO' : (item.verified ? 'VERIFIED' : 'REVIEW')));
+      end.appendChild(safe('span', `signal-status ${item.is_demo ? '' : (staleQuote ? 'stale' : (item.verified ? 'verified' : ''))}`, item.is_demo ? 'DEMO' : (staleQuote ? 'STALE' : (item.verified ? 'VERIFIED' : 'REVIEW'))));
       if (item.price_inr_per_tonne) end.appendChild(safe('div', 'signal-price', `${currency(item.price_inr_per_tonne)}/t`));
-      if (!item.verified && !item.is_demo) {
+      if (!item.verified && !item.is_demo && !staleQuote) {
         const verify = safe('button', 'feedback', 'Verify'); verify.type = 'button'; verify.title = 'Requires admin key and HTTPS evidence';
         verify.addEventListener('click', async () => {
           if (!token()) return openAdmin();
@@ -97,6 +107,113 @@
       row.appendChild(end); root.appendChild(row);
     }
   }
+
+  function renderOperationHistory(events) {
+    const root = $('operationHistory'); root.replaceChildren();
+    if (!events.length) {
+      root.appendChild(safe('div', 'empty-board', 'No deal operations have been recorded.'));
+      return;
+    }
+    for (const event of events) {
+      const entry = safe('article', 'operation-event');
+      entry.appendChild(safe('div', 'operation-event-title',
+        `${event.event_type.replaceAll('_', ' ')} · ${event.party || 'general'} · ${event.operator_name}`));
+      entry.appendChild(safe('div', 'operation-event-date', event.created_at || 'Time unavailable'));
+      if (event.result) entry.appendChild(safe('div', 'operation-event-result', event.result));
+      entry.appendChild(safe('p', 'operation-event-note', event.note));
+      const snapshot = event.snapshot || {};
+      const snapshotText = [
+        snapshot.stage ? `Stage: ${snapshot.stage.replaceAll('_', ' ')}` : '',
+        snapshot.verified_stock_tonnes != null ? `Stock: ${snapshot.verified_stock_tonnes} t` : '',
+        snapshot.moisture_pct != null ? `Moisture: ${snapshot.moisture_pct}%` : '',
+        snapshot.payment_status && snapshot.payment_status !== 'unknown' ? `Payment: ${snapshot.payment_status}` : '',
+      ].filter(Boolean).join(' · ');
+      if (snapshotText) entry.appendChild(safe('div', 'operation-event-date', snapshotText));
+      root.appendChild(entry);
+    }
+  }
+
+  async function openDealOperations(item) {
+    if (!token()) return openAdmin();
+    const dialog = $('operationsDialog');
+    const form = $('operationsForm');
+    form.reset();
+    dialog.dataset.opportunityId = item.id;
+    $('operationsTitle').textContent = `${item.commodity} · ${item.origin} → ${item.destination}`;
+    $('operationsSummary').textContent = `${Number(item.quantity_tonnes).toLocaleString('en-IN')} t · ${item.verification_status.toUpperCase()} opportunity. Operator names are self-entered; access is controlled only by the shared admin key.`;
+    renderOperationHistory([]);
+    dialog.showModal();
+    try {
+      const data = await api(`/opportunities/${encodeURIComponent(item.id)}/operations`, { headers: headers() });
+      const row = data.case || {};
+      const formValues = {
+        operationOperator: row.assigned_operator,
+        operationStock: row.verified_stock_tonnes,
+        operationMoisture: row.moisture_pct,
+        operationGrade: row.quality_grade,
+        operationBuyPrice: row.agreed_buy_price_inr_per_tonne,
+        operationSalePrice: row.agreed_sale_price_inr_per_tonne,
+        operationFreight: row.confirmed_freight_inr_per_tonne,
+        operationFeePercent: row.broker_fee_fraction == null ? '' : Number(row.broker_fee_fraction * 100).toFixed(2),
+        operationFeePayer: row.broker_fee_payer,
+        operationPaymentStatus: row.payment_status === 'unknown' ? '' : row.payment_status,
+        operationPaymentReceived: row.payment_received_inr,
+      };
+      for (const [id, value] of Object.entries(formValues)) $(id).value = value ?? '';
+      $('operationsSummary').textContent += ` Current stage: ${(row.stage || 'lead').replaceAll('_', ' ')}.`;
+      renderOperationHistory(data.events || []);
+    } catch (error) {
+      toast(error.message);
+    }
+  }
+
+  $('operationsClose').addEventListener('click', () => $('operationsDialog').close());
+  $('operationsForm').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const dialog = $('operationsDialog');
+    const payload = {
+      event_type: $('operationEventType').value,
+      operator_name: $('operationOperator').value.trim(),
+      note: $('operationNote').value.trim(),
+    };
+    const optionalText = {
+      party: 'operationParty', result: 'operationResult', stage: 'operationStage',
+      quality_grade: 'operationGrade', broker_fee_payer: 'operationFeePayer',
+      payment_status: 'operationPaymentStatus',
+    };
+    for (const [key, id] of Object.entries(optionalText)) {
+      const value = $(id).value.trim();
+      if (value) payload[key] = value;
+    }
+    const numericFields = {
+      verified_stock_tonnes: 'operationStock',
+      moisture_pct: 'operationMoisture',
+      agreed_buy_price_inr_per_tonne: 'operationBuyPrice',
+      agreed_sale_price_inr_per_tonne: 'operationSalePrice',
+      confirmed_freight_inr_per_tonne: 'operationFreight',
+      payment_received_inr: 'operationPaymentReceived',
+    };
+    for (const [key, id] of Object.entries(numericFields)) {
+      if ($(id).value !== '') payload[key] = Number($(id).value);
+    }
+    if ($('operationFeePercent').value !== '') {
+      payload.broker_fee_fraction = Number($('operationFeePercent').value) / 100;
+    }
+    try {
+      await api(`/opportunities/${encodeURIComponent(dialog.dataset.opportunityId)}/operations`, {
+        method: 'POST', headers: headers(true), body: JSON.stringify(payload),
+      });
+      toast('Operation saved to the deal audit history.');
+      const data = await api(`/opportunities/${encodeURIComponent(dialog.dataset.opportunityId)}/operations`, { headers: headers() });
+      renderOperationHistory(data.events || []);
+      if (data.case) {
+        $('operationOperator').value = data.case.assigned_operator || '';
+        $('operationsSummary').textContent = `${data.opportunity.commodity} · ${data.opportunity.origin} → ${data.opportunity.destination} · ${Number(data.opportunity.quantity_tonnes).toLocaleString('en-IN')} t. Current stage: ${data.case.stage.replaceAll('_', ' ')}. Operator names are self-entered; access is controlled only by the shared admin key.`;
+      }
+    } catch (error) {
+      toast(error.message);
+    }
+  });
 
   function renderCalibration(data) {
     $('closedCount').textContent = data.outcomes_count ?? '0';

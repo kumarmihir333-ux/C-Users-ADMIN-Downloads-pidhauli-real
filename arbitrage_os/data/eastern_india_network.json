@@ -15,7 +15,7 @@
     "road_inr_per_tonne_km": 2.35,
     "rail_inr_per_tonne_km": 1.25,
     "toll_inr_per_truck_km": 2.2,
-    "backhaul_discount_fraction": 0.38,
+    "backhaul_discount_fraction": 0.0,
     "shrinkage_fraction": 0.015,
     "broker_commission_fraction": 0.03,
     "default_mandi_cess_fraction": 0.01,

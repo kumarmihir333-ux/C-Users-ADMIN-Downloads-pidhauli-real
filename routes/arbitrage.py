@@ -14,7 +14,8 @@ from arbitrage_os import config
 from arbitrage_os.database import SessionLocal, init_db
 from arbitrage_os.dispatcher.deal_connector import format_deal_card, send_telegram_alert
 from arbitrage_os.engine.cross_domain_matcher import (
-    build_opportunities, cached_opportunities, opportunity_output, signal_snapshot,
+    QUOTE_SIGNAL_TYPES, build_opportunities, cached_opportunities, opportunity_output,
+    signal_is_fresh, signal_snapshot,
 )
 from arbitrage_os.engine.friction_auditor import audit_opportunities
 from arbitrage_os.engine.self_learner import calibration_stats, record_outcome
@@ -22,8 +23,10 @@ from arbitrage_os.ingestion.public_harvesters import harvest_public_signals
 from arbitrage_os.ingestion.universal_ingestor import (
     ALLOWED_MIME_TYPES, GeminiQuotaError, UnsafeInputError, ingest_anything,
 )
-from arbitrage_os.models import ArbitrageOpportunity, MarketSignal
-from arbitrage_os.schemas import OutcomeInput
+from arbitrage_os.models import (
+    ArbitrageOpportunity, DealOperationLog, DealOperationsCase, MarketSignal,
+)
+from arbitrage_os.schemas import DealOperationsInput, OutcomeInput
 from arbitrage_os.seed import seed_demo_signals
 from security_controls import gemini_quota_response, require_admin
 
@@ -51,6 +54,38 @@ def _store_signal(session, payload, *, raw_excerpt: str | None = None, is_demo: 
     return signal
 
 
+def _operations_case_output(operations_case: DealOperationsCase | None) -> dict | None:
+    if operations_case is None:
+        return None
+    fields = (
+        "id", "opportunity_id", "stage", "assigned_operator", "verified_stock_tonnes",
+        "moisture_pct", "quality_grade", "agreed_buy_price_inr_per_tonne",
+        "agreed_sale_price_inr_per_tonne", "confirmed_freight_inr_per_tonne",
+        "broker_fee_fraction", "broker_fee_payer", "payment_status", "payment_received_inr",
+    )
+    result = {field: getattr(operations_case, field) for field in fields}
+    result["updated_at"] = operations_case.updated_at.isoformat() if operations_case.updated_at else None
+    return result
+
+
+def _operation_log_output(log: DealOperationLog) -> dict:
+    return {
+        "id": log.id, "event_type": log.event_type, "party": log.party,
+        "operator_name": log.operator_name, "result": log.result, "note": log.note,
+        "snapshot": log.snapshot,
+        "created_at": log.created_at.isoformat() if log.created_at else None,
+    }
+
+
+def _is_operable_opportunity(session, opportunity: ArbitrageOpportunity) -> bool:
+    if opportunity.status != "open" or opportunity.verification_status == "demo":
+        return False
+    return any(
+        row["id"] == opportunity.id
+        for row in cached_opportunities(session, 1000)
+    )
+
+
 @arbitrage.get("/dashboard")
 def dashboard():
     return render_template("arbitrage/dashboard.html")
@@ -62,7 +97,7 @@ def health():
     try:
         with SessionLocal() as session:
             signal_count = session.query(MarketSignal).count()
-            cached_count = session.query(ArbitrageOpportunity).filter_by(status="open").count()
+            cached_count = len(cached_opportunities(session, 1000))
             stats = calibration_stats(session)
         return jsonify({"status": "ok", "database": "connected", "signals": signal_count,
                         "cached_opportunities": cached_count,
@@ -98,6 +133,8 @@ def verify_signal(signal_id: str):
         signal = session.get(MarketSignal, signal_id)
         if signal is None:
             return jsonify({"error": "Signal was not found."}), 404
+        if signal.signal_type in QUOTE_SIGNAL_TYPES and not signal_is_fresh(signal):
+            return jsonify({"error": "This signal is stale. Ingest a current quote before verifying it."}), 409
         signal.verified = True
         signal.source_trust_score = max(signal.source_trust_score, 0.9)
         signal.source_url = evidence
@@ -141,6 +178,101 @@ def run_arbitrage_scan():
     except Exception:
         logger.exception("Arbitrage calculation failed")
         return jsonify({"error": "The scan could not complete. Check the server logs and configured services."}), 503
+
+
+@arbitrage.get("/opportunities/<opportunity_id>/operations")
+@require_admin
+@limiter.limit("30 per minute")
+def get_deal_operations(opportunity_id: str):
+    try:
+        with SessionLocal() as session:
+            opportunity = session.get(ArbitrageOpportunity, opportunity_id)
+            if opportunity is None:
+                return jsonify({"error": "Opportunity was not found."}), 404
+            if not _is_operable_opportunity(session, opportunity):
+                return jsonify({"error": "Operations are available only for current, non-demo opportunities."}), 409
+            operations_case = session.query(DealOperationsCase).filter_by(
+                opportunity_id=opportunity_id,
+            ).first()
+            events = []
+            if operations_case is not None:
+                events = session.query(DealOperationLog).filter_by(
+                    operations_case_id=operations_case.id,
+                ).order_by(DealOperationLog.created_at.desc()).limit(50).all()
+            return jsonify({
+                "opportunity": {
+                    "id": opportunity.id, "title": opportunity.title,
+                    "commodity": opportunity.commodity, "origin": opportunity.origin,
+                    "destination": opportunity.destination,
+                    "quantity_tonnes": opportunity.quantity_tonnes,
+                    "verification_status": opportunity.verification_status,
+                },
+                "case": _operations_case_output(operations_case),
+                "events": [_operation_log_output(event) for event in events],
+            })
+    except Exception:
+        logger.exception("Could not read deal operations case")
+        return jsonify({"error": "Deal operations are unavailable."}), 503
+
+
+@arbitrage.post("/opportunities/<opportunity_id>/operations")
+@require_admin
+@limiter.limit("30 per minute")
+def record_deal_operation(opportunity_id: str):
+    body = request.get_json(silent=True)
+    if not isinstance(body, dict):
+        return jsonify({"error": "JSON request body must be an object."}), 400
+    try:
+        payload = DealOperationsInput.model_validate(body)
+    except ValidationError as exc:
+        return jsonify({
+            "error": "Invalid deal operation.",
+            "details": exc.errors(include_input=False, include_context=False),
+        }), 422
+    try:
+        with SessionLocal() as session:
+            opportunity = session.get(ArbitrageOpportunity, opportunity_id)
+            if opportunity is None:
+                return jsonify({"error": "Opportunity was not found."}), 404
+            if not _is_operable_opportunity(session, opportunity):
+                return jsonify({"error": "Operations are available only for current, non-demo opportunities."}), 409
+            operations_case = session.query(DealOperationsCase).filter_by(
+                opportunity_id=opportunity_id,
+            ).first()
+            is_new = operations_case is None
+            if operations_case is None:
+                operations_case = DealOperationsCase(opportunity_id=opportunity_id)
+                session.add(operations_case)
+                session.flush()
+
+            update_fields = (
+                "stage", "verified_stock_tonnes", "moisture_pct", "quality_grade",
+                "agreed_buy_price_inr_per_tonne", "agreed_sale_price_inr_per_tonne",
+                "confirmed_freight_inr_per_tonne", "broker_fee_fraction",
+                "broker_fee_payer", "payment_status", "payment_received_inr",
+            )
+            for field in update_fields:
+                value = getattr(payload, field)
+                if value is not None:
+                    setattr(operations_case, field, value)
+            operations_case.assigned_operator = payload.operator_name
+            session.flush()
+
+            snapshot = _operations_case_output(operations_case)
+            session.add(DealOperationLog(
+                operations_case_id=operations_case.id,
+                event_type=payload.event_type, party=payload.party,
+                operator_name=payload.operator_name, result=payload.result,
+                note=payload.note, snapshot=snapshot or {},
+            ))
+            session.commit()
+            return jsonify({
+                "case": _operations_case_output(operations_case),
+                "message": "Deal operation recorded in the audit history.",
+            }), 201 if is_new else 200
+    except Exception:
+        logger.exception("Could not record deal operation")
+        return jsonify({"error": "Deal operation could not be saved."}), 503
 
 
 @arbitrage.post("/ingest/anything")
@@ -343,8 +475,7 @@ def register(app_instance):
     init_db()
     seed_demo_signals()
     with SessionLocal() as session:
-        has_open = session.query(ArbitrageOpportunity).filter_by(status="open").first()
-        if not has_open:
+        if not cached_opportunities(session, 1):
             # Seed a displayable sample scenario without any live network call.
             build_opportunities(session, use_osrm=False)
     app_instance.register_blueprint(arbitrage)

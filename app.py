@@ -64,6 +64,7 @@ allowed_cors_origins = [
 CORS(app, resources={
     r"/api/*": {"origins": allowed_cors_origins},
     r"/arbitrage/*": {"origins": allowed_cors_origins},
+    r"/opportunities/.*": {"origins": allowed_cors_origins},
     r"/signals(?:/.*)?": {"origins": allowed_cors_origins},
     r"/health*": {"origins": allowed_cors_origins},
     r"/calibration-stats": {"origins": allowed_cors_origins},

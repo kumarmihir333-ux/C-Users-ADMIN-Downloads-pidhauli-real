@@ -59,6 +59,48 @@ class ArbitrageOpportunity(Base):
     outcomes: Mapped[list["DealOutcomeLog"]] = relationship(back_populates="opportunity")
 
 
+class DealOperationsCase(Base):
+    __tablename__ = "deal_operations_cases"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid4()))
+    opportunity_id: Mapped[str] = mapped_column(
+        ForeignKey("arbitrage_opportunities.id"), unique=True, index=True, nullable=False,
+    )
+    stage: Mapped[str] = mapped_column(String(40), default="lead")
+    assigned_operator: Mapped[str] = mapped_column(String(80), default="")
+    verified_stock_tonnes: Mapped[float | None] = mapped_column(Float)
+    moisture_pct: Mapped[float | None] = mapped_column(Float)
+    quality_grade: Mapped[str | None] = mapped_column(String(120))
+    agreed_buy_price_inr_per_tonne: Mapped[float | None] = mapped_column(Float)
+    agreed_sale_price_inr_per_tonne: Mapped[float | None] = mapped_column(Float)
+    confirmed_freight_inr_per_tonne: Mapped[float | None] = mapped_column(Float)
+    broker_fee_fraction: Mapped[float | None] = mapped_column(Float)
+    broker_fee_payer: Mapped[str | None] = mapped_column(String(20))
+    payment_status: Mapped[str] = mapped_column(String(20), default="unknown")
+    payment_received_inr: Mapped[float | None] = mapped_column(Float)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+    opportunity: Mapped[ArbitrageOpportunity] = relationship()
+    logs: Mapped[list["DealOperationLog"]] = relationship(
+        back_populates="operations_case", cascade="all, delete-orphan",
+    )
+
+
+class DealOperationLog(Base):
+    __tablename__ = "deal_operation_logs"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid4()))
+    operations_case_id: Mapped[str] = mapped_column(
+        ForeignKey("deal_operations_cases.id"), index=True, nullable=False,
+    )
+    event_type: Mapped[str] = mapped_column(String(40), index=True)
+    party: Mapped[str | None] = mapped_column(String(20))
+    operator_name: Mapped[str] = mapped_column(String(80))
+    result: Mapped[str | None] = mapped_column(String(300))
+    note: Mapped[str] = mapped_column(Text)
+    snapshot: Mapped[dict] = mapped_column(JSON, default=dict)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    operations_case: Mapped[DealOperationsCase] = relationship(back_populates="logs")
+
+
 class DealOutcomeLog(Base):
     __tablename__ = "deal_outcome_logs"
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid4()))

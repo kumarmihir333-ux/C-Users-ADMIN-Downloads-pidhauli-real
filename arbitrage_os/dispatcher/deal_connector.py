@@ -12,16 +12,19 @@ def format_deal_card(opportunity) -> dict:
     item = opportunity_output(opportunity) if not isinstance(opportunity, dict) else opportunity
     sample = item["verification_status"] == "demo"
     heading = "DEMO SCENARIO · VERIFY BEFORE USE" if sample else "CROSS-MARKET OPPORTUNITY · VERIFY BEFORE USE"
+    broker_fee = item.get("broker_fee_estimate_inr", 0)
     english = (
         f"{heading}\n{item['commodity'].title()}: {item['origin']} → {item['destination']}\n"
         f"Quantity: {item['quantity_tonnes']:,.1f} t | Estimated net margin: {item['net_margin_pct']:.1f}%\n"
-        f"Estimated net spread: ₹{item['net_profit_inr']:,.0f}\n"
+        f"Estimated trade surplus after fee: ₹{item.get('trade_surplus_after_fee_inr', item['net_profit_inr']):,.0f}\n"
+        f"Estimated broker fee: ₹{broker_fee:,.0f}\n"
         "Planning estimate only. Confirm live stock, buyer, route, tolls, taxes and freight before committing."
     )
     hindi = (
         f"{heading}\n{item['commodity'].title()}: {item['origin']} से {item['destination']}\n"
         f"मात्रा: {item['quantity_tonnes']:,.1f} टन | अनुमानित शुद्ध मार्जिन: {item['net_margin_pct']:.1f}%\n"
-        f"अनुमानित लाभ: ₹{item['net_profit_inr']:,.0f}\n"
+        f"शुल्क के बाद अनुमानित व्यापार अधिशेष: ₹{item.get('trade_surplus_after_fee_inr', item['net_profit_inr']):,.0f}\n"
+        f"अनुमानित ब्रोकर शुल्क: ₹{broker_fee:,.0f}\n"
         "यह केवल अनुमान है। सौदा करने से पहले माल, खरीदार, भाड़ा, टोल और कर की पुष्टि करें।"
     )
     return {"english": english, "hindi": hindi,

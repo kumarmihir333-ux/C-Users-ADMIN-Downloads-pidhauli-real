@@ -57,7 +57,7 @@ def estimate_transport(session, origin: str, destination: str, quantity_tonnes: 
         distance_source = "conservative 250 km fallback; endpoints not in network"
     multiplier = float(calibration.freight_multipliers.get(f"{origin.casefold()}->{destination.casefold()}", calibration.freight_multipliers.get("default", 1.0)))
     diesel_factor = max(0.5, min(2.5, config.DIESEL_PRICE_INR / 92.0))
-    discount = max(0.0, min(0.65, carrier_discount or network["backhaul_discount_fraction"]))
+    discount = max(0.0, min(0.65, carrier_discount))
     road_linehaul = network["road_inr_per_tonne_km"] * distance * diesel_factor * multiplier * (1-discount)
     toll_per_tonne = network["toll_inr_per_truck_km"] * distance / network["truck_capacity_tonnes"]
     road_per_tonne = road_linehaul + toll_per_tonne

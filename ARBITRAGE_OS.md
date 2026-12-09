@@ -37,6 +37,7 @@ python scripts/check_rate_limits.py
 | `POST /harvest/all` | `X-Admin-Key` | 5/minute per IP | Fetches configured public RSS/JSON feeds, data.gov.in Agmarknet and Open-Meteo |
 | `POST /log-outcome` | `X-Admin-Key` | 5/minute per IP | Records outcome feedback and updates EMA calibration |
 | `POST /signals/<id>/verify` | `X-Admin-Key` | 5/minute per IP | Records HTTPS evidence and verifies a non-demo signal |
+| `GET/POST /opportunities/<id>/operations` | `X-Admin-Key` | 30/minute per IP | Reads or records field checks, written rates/fee terms, loading and payment events for a current non-demo opportunity |
 | `POST /webhook/telegram` | Telegram secret header | 5/minute per IP | Handles Telegram text and inline outcome buttons |
 
 Admin write requests send `X-Admin-Key: <ADMIN_API_KEY>`. Rate-limit and daily Gemini quota responses include JSON and `Retry-After`. CORS allows only `https://pidhauli.in`, `https://www.pidhauli.in`, and `http://localhost` origins including development ports.
@@ -55,7 +56,14 @@ The daily Gemini circuit breaker is stored atomically in the existing site SQLit
 ## Data and model behavior
 
 - Seed records and route assumptions are illustrative. Sample quotes, distances, freight, tolls, rail rates, and contacts are placeholders until replaced with actual feeds and written quotes.
+- Offers older than `MAX_SIGNAL_AGE_HOURS` (24 by default) are marked stale and excluded from new calculations; stale cached opportunities are hidden. Re-ingest a current quote rather than verifying an old one.
+- The default broker fee is 3% of transaction value and is shown separately from the estimated trade surplus. The fee payer and final rate must be agreed in writing before any deal.
+- Deal operations capture operator-attributed call/contact notes, physical stock, observed maize moisture/grade, agreed buy/sale prices, freight, fee rate/payer, loading notes, and payment status/amount. Terms confirmation requires both prices plus fee rate and payer; a stock-verified stage requires positive physically checked stock. The first operational pilot selected is maize from Purnia to Patna.
+- Operation records are admin-key protected, but the operator name is self-entered and the key is shared; this is not employee identity or role-based access control. Do not store phone numbers, bank details, or sensitive personal data in notes. Demo and stale opportunities cannot have operation records.
+- A backhaul discount is used only when a fresh, manually verified carrier signal matches the corridor and covers the deal quantity. There is no default discount.
+- The illustrative route network currently covers eight hubs, not all 38 Bihar districts.
 - `/harvest/all` reads PIB RSS, Open-Meteo forecasts, optional data.gov.in resources, and administrator-configured RSS or JSON URLs in `PUBLIC_SOURCE_FEEDS_JSON`. Configure authorized endpoints for DGFT, BAANKNET/MSTC, Vahan, FOIS, and NHAI there; these services do not all expose stable public APIs. Harvested reports and forecasts are context, never auto-verified trade offers.
+- Configured JSON records retain source observation timestamps; the harvester does not make old quotes fresh. Actionable records without a source timestamp are marked stale and excluded until a current, dated quote is ingested. Explicit per-quintal prices are normalized to INR/tonne.
 - Agmarknet mandi prices are normalized from INR/quintal to INR/tonne. A mandi observation alone is never treated as buyer demand. Matching needs distinct supply and buyer-demand signals.
 - Route calculations use the explicit assumptions in `arbitrage_os/data/eastern_india_network.json`, OSRM when available, and an approximate distance fallback. They cannot know every route rule or current tariff. Confirm route, truck/rake availability, freight, toll, GST, mandi cess, grade, shrinkage, broker fee, insurance, finance, loading/unloading, payment risk, and counterparty.
 - User-submitted signals begin unverified with low trust. Admin evidence is required for verified status. Seeded examples are permanently excluded from verified deal alerts.
