@@ -1,55 +1,14 @@
-import hashlib
-import hmac
-import ipaddress
 import os
 import re
-import sqlite3
-import time
 import requests
 from flask import jsonify, render_template, request
 
-from app import app, get_db_connection, get_markets, get_weather
-
-
-def _client_address():
-    forwarded_for = request.headers.get('X-Forwarded-For', '')
-    forwarded_addresses = [address.strip() for address in forwarded_for.split(',') if address.strip()]
-    try:
-        return ipaddress.ip_address(forwarded_addresses[-1]).compressed
-    except (IndexError, ValueError):
-        return request.remote_addr or 'unknown'
-
-
-def _consume_request_limit(client_key, now, per_minute, per_day):
-    conn = get_db_connection()
-    try:
-        conn.execute('BEGIN IMMEDIATE')
-        conn.execute('DELETE FROM chat_requests WHERE requested_at < ?', (now - 86400,))
-        recent_count = conn.execute(
-            'SELECT COUNT(*) FROM chat_requests WHERE client_key = ? AND requested_at > ?',
-            (client_key, now - 60),
-        ).fetchone()[0]
-        daily_count = conn.execute(
-            'SELECT COUNT(*) FROM chat_requests WHERE client_key = ?',
-            (client_key,),
-        ).fetchone()[0]
-        if recent_count >= per_minute or daily_count >= per_day:
-            conn.rollback()
-            return True
-        conn.execute(
-            'INSERT INTO chat_requests (client_key, requested_at) VALUES (?, ?)',
-            (client_key, now),
-        )
-        conn.commit()
-        return False
-    except sqlite3.Error:
-        conn.rollback()
-        raise
-    finally:
-        conn.close()
+from app import app, get_db_connection, get_markets, get_weather, limiter
+from security_controls import gemini_quota_response, reserve_gemini_call
 
 
 @app.route('/healthz')
+@limiter.limit('30 per minute')
 def health_check():
     return jsonify({'status': 'ok'})
 
@@ -69,11 +28,13 @@ def index():
 
 
 @app.route('/api/markets')
+@limiter.limit('30 per minute')
 def api_markets():
     return jsonify(get_markets())
 
 
 @app.route('/api/weather')
+@limiter.limit('30 per minute')
 def api_weather():
     try:
         payload = get_weather()
@@ -83,6 +44,8 @@ def api_weather():
 
 
 @app.route('/api/chat', methods=['POST'])
+@limiter.limit('60 per day')
+@limiter.limit('10 per minute')
 def api_chat():
     api_key = os.getenv('GEMINI_API_KEY')
     if not api_key:
@@ -107,8 +70,8 @@ def api_chat():
         if role not in ('user', 'assistant') or not isinstance(text, str):
             return jsonify({'error': 'Each message must contain a valid role and text'}), 400
         text = text.strip()
-        if not text or len(text) > 1500 or role == previous_role:
-            return jsonify({'error': 'Messages must alternate roles and contain 1 to 1500 characters'}), 400
+        if not text or len(text) > 800 or role == previous_role:
+            return jsonify({'error': 'Messages must alternate roles and contain 1 to 800 characters'}), 400
         total_characters += len(text)
         if total_characters > 6000:
             return jsonify({'error': 'The recent conversation is too long. Start a new chat.'}), 400
@@ -125,20 +88,6 @@ def api_chat():
         app.logger.error('GEMINI_MODEL contains an invalid model identifier')
         return jsonify({'error': 'Pidhauli chat is temporarily unavailable.'}), 503
 
-    client_address = _client_address()
-    client_key = hmac.new(
-        app.secret_key.encode('utf-8'),
-        client_address.encode('utf-8'),
-        hashlib.sha256,
-    ).hexdigest()
-    now = int(time.time())
-    try:
-        if _consume_request_limit(client_key, now, 10, 100):
-            return jsonify({'error': 'You have reached the chat limit. Please try again later.'}), 429
-    except sqlite3.Error:
-        app.logger.exception('Pidhauli chat request limit could not be checked')
-        return jsonify({'error': 'Pidhauli chat is temporarily unavailable. Please try again.'}), 503
-
     system_instruction = (
         'You are Pidhauli, a friendly agricultural information assistant for visitors to the '
         'Pidhauli farming and agricultural market website in Begusarai, Bihar, India. '
@@ -150,6 +99,9 @@ def api_chat():
         'decisions: explain uncertainty and recommend local qualified advice when appropriate. '
         'Never ask for passwords, API keys, or other secrets.'
     )
+    allowed, retry_after = reserve_gemini_call()
+    if not allowed:
+        return gemini_quota_response(retry_after)
     try:
         response = requests.post(
             f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',

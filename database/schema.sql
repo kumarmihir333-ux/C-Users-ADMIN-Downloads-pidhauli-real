@@ -121,6 +121,12 @@ CREATE TABLE IF NOT EXISTS chat_requests (
 CREATE INDEX IF NOT EXISTS idx_chat_requests_client_time
     ON chat_requests (client_key, requested_at);
 
+CREATE TABLE IF NOT EXISTS gemini_usage (
+    usage_date TEXT PRIMARY KEY,
+    request_count INTEGER NOT NULL DEFAULT 0,
+    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
 INSERT OR IGNORE INTO site_settings (setting_key, setting_value)
 VALUES ('hero_greeting', 'किसान शक्ति');
 

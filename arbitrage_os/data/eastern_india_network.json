@@ -1,0 +1,37 @@
+{
+  "dataset_type": "illustrative_demo_network",
+  "disclaimer": "Coordinates are approximate hub coordinates. Freight, toll and rail figures are planning placeholders, not quotes or verified current tariffs. Confirm all prices, availability, permits and buyer details before action.",
+  "hubs": [
+    {"name": "Begusarai", "state": "Bihar", "lat": 25.418, "lon": 86.128, "rail_terminal": "Barauni Junction", "tags": ["grain", "fertilizer", "industrial"]},
+    {"name": "Purnia", "state": "Bihar", "lat": 25.778, "lon": 87.475, "rail_terminal": "Purnia Junction", "tags": ["maize", "grain", "agriculture"]},
+    {"name": "Patna", "state": "Bihar", "lat": 25.594, "lon": 85.137, "rail_terminal": "Patna Junction", "tags": ["buyer", "wholesale", "logistics"]},
+    {"name": "Muzaffarpur", "state": "Bihar", "lat": 26.120, "lon": 85.365, "rail_terminal": "Muzaffarpur Junction", "tags": ["lychee", "grain", "wholesale"]},
+    {"name": "Kolkata", "state": "West Bengal", "lat": 22.572, "lon": 88.364, "rail_terminal": "Shalimar Terminal", "tags": ["port", "buyer", "wholesale", "logistics"]},
+    {"name": "Ranchi", "state": "Jharkhand", "lat": 23.344, "lon": 85.309, "rail_terminal": "Ranchi Junction", "tags": ["buyer", "industrial"]},
+    {"name": "Jamshedpur", "state": "Jharkhand", "lat": 22.805, "lon": 86.203, "rail_terminal": "Tatanagar Junction", "tags": ["steel", "industrial", "buyer"]},
+    {"name": "Varanasi", "state": "Uttar Pradesh", "lat": 25.317, "lon": 82.974, "rail_terminal": "Varanasi Junction", "tags": ["buyer", "wholesale", "logistics"]}
+  ],
+  "planning_assumptions": {
+    "road_inr_per_tonne_km": 2.35,
+    "rail_inr_per_tonne_km": 1.25,
+    "toll_inr_per_truck_km": 2.2,
+    "backhaul_discount_fraction": 0.38,
+    "shrinkage_fraction": 0.015,
+    "broker_commission_fraction": 0.03,
+    "default_mandi_cess_fraction": 0.01,
+    "default_gst_fraction": 0.0,
+    "truck_capacity_tonnes": 25,
+    "mini_rake_capacity_tonnes": 700
+  },
+  "sample_directory": [
+    {"name": "Demo grain surplus listing", "role": "surplus_supplier", "hub": "Purnia", "contact": null, "verified": false},
+    {"name": "Demo wholesale buyer lead", "role": "deficit_buyer", "hub": "Patna", "contact": null, "verified": false},
+    {"name": "Demo return-load capacity", "role": "backhaul_carrier", "hub": "Kolkata", "contact": null, "verified": false}
+  ],
+  "sample_signals": [
+    {"title": "Illustrative maize surplus offer", "signal_type": "surplus_supply", "domain": "agriculture", "commodity": "maize", "location": "Purnia", "region": "Bihar", "price_inr_per_tonne": 20500, "quantity_tonnes": 300, "source_name": "Seeded demo scenario", "source_trust_score": 0.25, "verified": false, "observed_at": "2026-01-15T09:00:00+05:30", "metadata": {"demo": true, "note": "Illustrative only; not a current quote."}},
+    {"title": "Illustrative maize buyer demand", "signal_type": "deficit_buyer", "domain": "agriculture", "commodity": "maize", "location": "Patna", "region": "Bihar", "price_inr_per_tonne": 25500, "quantity_tonnes": 150, "source_name": "Seeded demo scenario", "source_trust_score": 0.25, "verified": false, "observed_at": "2026-01-15T09:00:00+05:30", "metadata": {"demo": true, "note": "Illustrative only; not a current quote."}},
+    {"title": "Illustrative return-load route", "signal_type": "backhaul_capacity", "domain": "logistics", "commodity": "general freight", "location": "Kolkata", "region": "West Bengal", "price_inr_per_tonne": null, "quantity_tonnes": 25, "source_name": "Seeded demo scenario", "source_trust_score": 0.25, "verified": false, "observed_at": "2026-01-15T09:00:00+05:30", "metadata": {"demo": true, "origin": "Purnia", "destination": "Patna", "discount_fraction": 0.38, "note": "Illustrative route economics only; carrier not verified."}},
+    {"title": "Illustrative regional rain outlook", "signal_type": "weather_tailwind", "domain": "weather", "commodity": "maize", "location": "Purnia", "region": "Bihar", "price_inr_per_tonne": null, "quantity_tonnes": null, "source_name": "Seeded demo scenario", "source_trust_score": 0.25, "verified": false, "observed_at": "2026-01-15T09:00:00+05:30", "metadata": {"demo": true, "note": "Not a forecast; live weather is available from Open-Meteo when harvesting."}}
+  ]
+}

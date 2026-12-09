@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111713"><title>Market Intelligence · Pidhauli</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='arbitrage-dashboard.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail"><a class="brand" href="/" aria-label="Back to Pidhauli">P</a><div class="rail-rule"></div><a class="rail-link active" href="/dashboard" title="Command center">⌂</a><a class="rail-link" href="/" title="Field map">⌖</a><div class="rail-bottom"><span class="rail-sun">✳</span><span>BIHAR · IN</span></div></aside>
+    <main class="main">
+      <header class="header"><div class="crumb"><a href="/">PIDHAULI</a><span>/</span><b>MARKET INTELLIGENCE</b></div><div class="header-right"><span class="live-indicator" id="systemState"><i></i> CONNECTING</span><button id="adminOpen" class="key-button" type="button">Admin access <span>⌘</span></button></div></header>
+      <section class="hero"><div><div class="eyebrow"><span></span> EASTERN INDIA · CROSS-MARKET SIGNALS</div><h1>Friction &amp; <em>opportunity.</em></h1><p>Connect supply, buyer demand, backhaul capacity, policy shifts, and weather context. Every margin is a planning estimate until verified.</p></div><div class="hero-art" aria-hidden="true"><span class="art-sun">☼</span><span class="art-line"></span><span class="art-dot one"></span><span class="art-dot two"></span><span class="art-dot three"></span><span class="art-caption">SUPPLY → ROUTE → DEMAND</span></div></section>
+
+      <section class="metrics" aria-label="Calibration overview">
+        <article class="metric"><span class="metric-label">MARKET SIGNALS</span><strong id="signalCount">—</strong><small>cached records</small></article>
+        <article class="metric"><span class="metric-label">OPEN SPREADS</span><strong id="opportunityCount">—</strong><small>saved calculations</small></article>
+        <article class="metric"><span class="metric-label">OBSERVED OUTCOMES</span><strong id="closedCount">—</strong><small>closed / reported</small></article>
+        <article class="metric"><span class="metric-label">FAVORABLE CLOSE RATE</span><strong id="accuracy">—</strong><small>directional · small samples</small></article>
+      </section>
+
+      <section class="toolbar"><div><span class="section-id">01 / OPPORTUNITY BOARD</span><h2>Cross-market spreads</h2><p>Public view uses saved calculations. Refresh analysis requires admin access.</p></div><div class="toolbar-actions"><button class="quiet-button" id="harvestButton" type="button">↻ Harvest sources</button><button class="primary-button" id="scanButton" type="button">Run friction scan <span>↗</span></button></div></section>
+      <div class="notice" id="banner" role="status" hidden></div>
+      <section class="opportunity-grid" id="opportunities"><div class="loading-card"><span class="loader"></span><span>Loading saved opportunities…</span></div></section>
+
+      <section class="lower-grid">
+        <article class="panel ingest-panel"><div class="panel-head"><div><span class="section-id">02 / UNIVERSAL INGEST</span><h2>Bring in a signal</h2></div><span class="panel-sun">✳</span></div><p class="panel-copy">Paste a forwarded note, public HTTPS link, mandi listing, or drop a PDF, image, audio note, or CSV. New submissions stay unverified until reviewed.</p>
+          <form id="ingestForm"><label for="signalText">Text or WhatsApp message</label><textarea id="signalText" name="text" maxlength="8000" placeholder="Paste the offer, demand, policy notice, or local update…"></textarea><label for="signalUrl">Public HTTPS link <span class="muted">optional</span></label><input id="signalUrl" name="url" type="url" placeholder="https://…"><div class="file-row"><label class="file-pick" for="signalFile">＋ Attach supported file</label><input id="signalFile" name="file" type="file" accept="application/pdf,image/jpeg,image/png,image/webp,audio/ogg,audio/mpeg,text/csv"><span id="selectedFile">PDF · image · voice · CSV · max 5 MB</span></div><button class="primary-button full" type="submit">Ingest for review <span>↗</span></button></form>
+        </article>
+        <article class="panel learning-panel"><div class="panel-head"><div><span class="section-id">03 / CLOSED-LOOP CALIBRATION</span><h2>What the system is learning</h2></div><span class="panel-sun">↗</span></div><div class="learning-body"><div class="learning-row"><span>Freight route factors</span><strong id="freightFactors">—</strong></div><div class="learning-row"><span>Source trust scores</span><strong id="sourceScores">—</strong></div><div class="learning-row"><span>Price haircuts</span><strong id="priceHaircuts">—</strong></div><div class="learning-row"><span>Mean price error</span><strong id="marginError">—</strong></div></div><div class="learning-note">Calibration updates when an authorized operator records an outcome. It is a learning aid, not a forecast or a guarantee.</div></article>
+      </section>
+
+      <section class="panel signals-panel"><div class="panel-head"><div><span class="section-id">04 / RECENT SIGNALS</span><h2>Market and context feed</h2></div><button id="reloadButton" class="quiet-button" type="button">Refresh cached view ↻</button></div><div class="signal-list" id="signalList"><div class="loading-card"><span class="loader"></span><span>Loading cached signals…</span></div></div></section>
+      <footer><span>PIDHAULI · MARKET INTELLIGENCE</span><span>Illustrative data is labeled · Verify before acting</span><a href="/">← Return to field map</a></footer>
+    </main>
+  </div>
+
+  <dialog id="adminDialog"><form method="dialog" id="adminForm"><div class="dialog-head"><span class="section-id">OPERATOR ACCESS</span><button class="close" value="cancel" aria-label="Close">×</button></div><h2>Admin key</h2><p>Enter the server’s ADMIN_API_KEY for ingestion, harvesting, scans, and outcome logging. Stored for this tab only.</p><input id="adminKey" type="password" autocomplete="off" placeholder="X-Admin-Key"><div class="dialog-actions"><button class="quiet-button" type="button" id="clearAdmin">Clear key</button><button class="primary-button" value="save">Save for this tab <span>↗</span></button></div></form></dialog>
+  <script src="{{ url_for('static', filename='arbitrage-dashboard.js') }}" defer></script>
+</body>
+</html>

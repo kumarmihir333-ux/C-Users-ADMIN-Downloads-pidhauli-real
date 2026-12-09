@@ -44,8 +44,9 @@ the chat remains visible but explains that it is not configured.
 
 Gemini usage is subject to Google's availability, quotas, and pricing. Set
 usage limits in Google AI Studio/Google Cloud as appropriate. The app limits
-each IP hash to 10 messages per minute and 100 per day; it stores only a keyed
-hash of the client address and removes rate-limit records after 24 hours.
+chat to 10 requests per minute and 60 per day for each IP address, with a
+separate global daily Gemini request cap. Shared Redis backs rate limits across
+production workers.
 
 The chat also supports voice input in English and Hindi in browsers that provide
 the Web Speech API. Visitors choose the recognition language, review the
@@ -54,6 +55,23 @@ Hindi replies use Hindi speech when the device has a Hindi voice installed.
 Audio recognition and its permissions are handled by the visitor's browser
 speech service. Audio is not sent to this app's Gemini endpoint; the transcript
 is sent only after the visitor reviews and submits it.
+
+## Enable the market intelligence dashboard
+
+The cross-market workspace is available at `/dashboard`. Configure a strong,
+unique `ADMIN_API_KEY`; operators use it for ingestion, harvests, scans, signal
+verification, and outcome logging. `MAX_DAILY_GEMINI_CALLS` controls the global
+Gemini request budget.
+
+Production rate limits use Flask-Limiter with shared Redis. Set
+`RATELIMIT_STORAGE_URI` in Render to a `rediss://` connection URL before
+deploying; the app intentionally refuses per-process memory-only limiting in
+production. See [ARBITRAGE_OS.md](ARBITRAGE_OS.md) for route limits and setup.
+
+Run scheduled harvesting as one dedicated process with
+`python -m arbitrage_os.ingestion.scheduler`. Use shared PostgreSQL for the web
+and scheduler when they run as separate services; do not start APScheduler in
+every Gunicorn worker.
 
 ## Download seasonal satellite analysis
 

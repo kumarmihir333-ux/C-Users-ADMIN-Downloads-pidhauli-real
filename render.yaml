@@ -5,7 +5,7 @@ services:
     plan: starter
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn --preload --workers 2 --bind 0.0.0.0:$PORT wsgi:app
-    healthCheckPath: /healthz
+    healthCheckPath: /health
     disk:
       name: pidhauli-data
       mountPath: /var/data
@@ -20,4 +20,10 @@ services:
       - key: OPENWEATHER_API_KEY
         sync: false
       - key: GEMINI_API_KEY
+        sync: false
+      - key: ADMIN_API_KEY
+        generateValue: true
+      - key: MAX_DAILY_GEMINI_CALLS
+        value: 250
+      - key: RATELIMIT_STORAGE_URI
         sync: false
