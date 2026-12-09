@@ -58,11 +58,8 @@ is sent only after the visitor reviews and submits it.
 
 ## Enable the market intelligence dashboard
 
-The cross-market workspace is available at `/dashboard` and asks for the
-`ARBITRAGE_DASHBOARD_PASSWORD` configured in the hosting environment. Set a
-private password of at least 12 characters in Render; the password protects
-the dashboard and its read APIs. Configure a separate strong, unique
-`ADMIN_API_KEY`; operators still use it for ingestion, harvests, scans, signal
+The cross-market workspace is available at `/dashboard`. Configure a strong,
+unique `ADMIN_API_KEY`; operators use it for ingestion, harvests, scans, signal
 verification, and outcome logging. `MAX_DAILY_GEMINI_CALLS` controls the global
 Gemini request budget.
 

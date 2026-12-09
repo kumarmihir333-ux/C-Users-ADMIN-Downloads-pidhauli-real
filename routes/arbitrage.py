@@ -5,9 +5,8 @@ import hmac
 import logging
 import os
 from datetime import datetime, timezone
-from functools import wraps
 
-from flask import Blueprint, current_app, jsonify, redirect, render_template, request, session, url_for
+from flask import Blueprint, current_app, jsonify, render_template, request
 from pydantic import ValidationError
 
 from app import app, limiter
@@ -30,16 +29,6 @@ from security_controls import gemini_quota_response, require_admin
 
 logger = logging.getLogger(__name__)
 arbitrage = Blueprint("arbitrage", __name__)
-DASHBOARD_SESSION_KEY = "arbitrage_dashboard_authenticated"
-
-
-def require_dashboard_login(view):
-    @wraps(view)
-    def wrapped(*args, **kwargs):
-        if not session.get(DASHBOARD_SESSION_KEY):
-            return jsonify({"error": "Dashboard login required.", "login_url": "/dashboard"}), 401
-        return view(*args, **kwargs)
-    return wrapped
 
 
 def _store_signal(session, payload, *, raw_excerpt: str | None = None, is_demo: bool = False, commit: bool = True) -> MarketSignal:
@@ -64,35 +53,7 @@ def _store_signal(session, payload, *, raw_excerpt: str | None = None, is_demo: 
 
 @arbitrage.get("/dashboard")
 def dashboard():
-    if not session.get(DASHBOARD_SESSION_KEY):
-        return render_template("arbitrage/login.html")
     return render_template("arbitrage/dashboard.html")
-
-
-@arbitrage.post("/dashboard/login")
-@limiter.limit("5 per minute")
-def dashboard_login():
-    password = config.ARBITRAGE_DASHBOARD_PASSWORD
-    if len(password) < 12 or password.startswith("replace-"):
-        return render_template(
-            "arbitrage/login.html",
-            error="Dashboard login is not configured. Set ARBITRAGE_DASHBOARD_PASSWORD on the server.",
-        ), 503
-
-    supplied = request.form.get("password", "")
-    if len(supplied) > 1024 or not hmac.compare_digest(supplied.encode("utf-8"), password.encode("utf-8")):
-        return render_template("arbitrage/login.html", error="Incorrect password."), 401
-
-    session.permanent = True
-    session[DASHBOARD_SESSION_KEY] = True
-    return redirect(url_for("arbitrage.dashboard"))
-
-
-@arbitrage.post("/dashboard/logout")
-@require_dashboard_login
-def dashboard_logout():
-    session.pop(DASHBOARD_SESSION_KEY, None)
-    return redirect(url_for("arbitrage.dashboard"))
 
 
 @arbitrage.get("/health")
@@ -115,7 +76,6 @@ def health():
 
 @arbitrage.get("/signals")
 @limiter.limit("30 per minute")
-@require_dashboard_login
 def signals():
     try:
         with SessionLocal() as session:
@@ -151,7 +111,6 @@ def verify_signal(signal_id: str):
 
 @arbitrage.get("/arbitrage/scan")
 @limiter.limit("30 per minute")
-@require_dashboard_login
 def cached_arbitrage_scan():
     # Public reads are served from saved database calculations only.
     try:
@@ -278,7 +237,6 @@ def log_outcome():
 
 @arbitrage.get("/calibration-stats")
 @limiter.limit("30 per minute")
-@require_dashboard_login
 def stats():
     with SessionLocal() as session:
         return jsonify(calibration_stats(session))

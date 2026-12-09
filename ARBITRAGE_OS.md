@@ -9,7 +9,7 @@ python -m pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-Set a random `ADMIN_API_KEY` with at least 32 characters and a private `ARBITRAGE_DASHBOARD_PASSWORD` of at least 12 characters in `.env`. The password protects the dashboard and its read APIs; protected write actions still require the admin key. `GEMINI_API_KEY` is optional: the dashboard and seeded example spread work without it, while images, audio, scanned PDF extraction, and Gemini audits need it. Start the existing site as usual:
+Set a random `ADMIN_API_KEY` with at least 32 characters in `.env`. `GEMINI_API_KEY` is optional: the dashboard and seeded example spread work without it, while images, audio, scanned PDF extraction, and Gemini audits need it. Start the existing site as usual:
 
 ```powershell
 python app.py
@@ -17,7 +17,7 @@ python app.py
 
 Open `http://localhost:5000/dashboard`. The first startup creates the arbitrage database and inserts clearly labeled demo market signals and an illustrative spread. Those records are not live offers; they cannot be manually verified or sent as real deal alerts.
 
-Enter the dashboard password when prompted. Then enter the admin key in **Admin access** to run scans, harvest configured public sources, ingest files or text, verify signals with an HTTPS evidence link, and record outcomes. The admin key is stored only in the current browser tab. `scripts/check_rate_limits.py` smoke-checks the public chat limiter:
+Enter the admin key in **Admin access** to run scans, harvest configured public sources, ingest files or text, verify signals with an HTTPS evidence link, and record outcomes. The key is stored only in the current browser tab. `scripts/check_rate_limits.py` smoke-checks the public chat limiter:
 
 ```powershell
 python scripts/check_rate_limits.py
@@ -28,13 +28,10 @@ python scripts/check_rate_limits.py
 | Route | Access | Limit | Behavior |
 |---|---|---:|---|
 | `POST /api/chat` | Public | 10/minute and 60/day per IP | Message content max 800 characters; spends one global Gemini call from the daily budget |
-| `GET /dashboard` | Dashboard password | — | Serves the arbitrage dashboard |
-| `POST /dashboard/login` | Public | 5/minute per IP | Checks the configured dashboard password |
-| `POST /dashboard/logout` | Dashboard session | — | Ends the dashboard session |
-| `GET /arbitrage/scan` | Dashboard session | 30/minute per IP | Reads saved calculations only; no scrape or model call |
-| `GET /signals` | Dashboard session | 30/minute per IP | Reads cached signals only |
-| `GET /health` | Public | 30/minute per IP | Local database and integration status / deployment health check |
-| `GET /calibration-stats` | Dashboard session | 30/minute per IP | Reads stored EMA calibration and observed outcomes |
+| `GET /arbitrage/scan` | Public | 30/minute per IP | Reads saved calculations only; no scrape or model call |
+| `GET /signals` | Public | 30/minute per IP | Reads cached signals only |
+| `GET /health` | Public | 30/minute per IP | Local database and integration status |
+| `GET /calibration-stats` | Public | 30/minute per IP | Reads stored EMA calibration and observed outcomes |
 | `POST /arbitrage/scan` | `X-Admin-Key` | 5/minute per IP | Recalculates market spreads and runs the Gemini auditor when available |
 | `POST /ingest/anything` | `X-Admin-Key` | 5/minute per IP | Text, public HTTPS URL, or PDF/JPEG/PNG/WebP/OGG/MPEG/CSV up to 5 MB |
 | `POST /harvest/all` | `X-Admin-Key` | 5/minute per IP | Fetches configured public RSS/JSON feeds, data.gov.in Agmarknet and Open-Meteo |
@@ -48,7 +45,7 @@ The daily Gemini circuit breaker is stored atomically in the existing site SQLit
 
 ## Production configuration
 
-- Set strong, separate `FLASK_SECRET_KEY`, `ADMIN_API_KEY`, and `ARBITRAGE_DASHBOARD_PASSWORD` secrets. Never commit `.env`.
+- Set strong, separate `FLASK_SECRET_KEY` and `ADMIN_API_KEY` secrets. Never commit `.env`.
 - Configure `RATELIMIT_STORAGE_URI` to a shared `redis://` or `rediss://` endpoint. Production startup refuses per-process memory-only limiting; `render.yaml` exposes this as a required secret variable.
 - Keep `DATA_DIR` on persistent storage. The arbitrage SQLite database and Gemini-call counter need persistence. For a separate scheduler service or multiple app instances, set `ARBITRAGE_DATABASE_URL` to shared PostgreSQL instead of SQLite.
 - The app trusts one forwarded client address from its hosting reverse proxy. Keep this deployment behind the expected trusted proxy.

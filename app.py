@@ -3,7 +3,7 @@ import re
 import secrets
 import sqlite3
 import time
-from datetime import datetime, timedelta
+from datetime import datetime
 
 import requests
 from dotenv import load_dotenv
@@ -29,12 +29,6 @@ if os.getenv('APP_ENV') == 'production' and (
 ):
     raise RuntimeError('A strong FLASK_SECRET_KEY of at least 32 characters must be configured in production')
 app.secret_key = secret_key or secrets.token_urlsafe(32)
-app.config.update(
-    SESSION_COOKIE_HTTPONLY=True,
-    SESSION_COOKIE_SAMESITE='Lax',
-    SESSION_COOKIE_SECURE=os.getenv('APP_ENV', 'development').lower() == 'production',
-    PERMANENT_SESSION_LIFETIME=timedelta(hours=8),
-)
 app.config["MAX_CONTENT_LENGTH"] = min(5 * 1024 * 1024, max(1024, int(os.getenv("MAX_UPLOAD_BYTES", str(5 * 1024 * 1024)))))
 limiter_storage = os.getenv("RATELIMIT_STORAGE_URI", "memory://").strip() or "memory://"
 if os.getenv("APP_ENV", "development").lower() == "production" and not limiter_storage.startswith(("redis://", "rediss://")):

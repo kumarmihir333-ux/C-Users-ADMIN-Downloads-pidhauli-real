@@ -14,7 +14,6 @@ if DATABASE_URL.startswith("postgres://"):
 elif DATABASE_URL.startswith("postgresql://"):
     DATABASE_URL = "postgresql+psycopg://" + DATABASE_URL.removeprefix("postgresql://")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
-ARBITRAGE_DASHBOARD_PASSWORD = os.getenv("ARBITRAGE_DASHBOARD_PASSWORD", "")
 # Gemini 2.5 API names are retired and automatically route to these successor models.
 GEMINI_EXTRACTION_MODEL = os.getenv("GEMINI_EXTRACTION_MODEL", "gemini-3.5-flash-lite")
 GEMINI_AUDIT_MODEL = os.getenv("GEMINI_AUDIT_MODEL", "gemini-3.8-flash")
