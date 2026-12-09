@@ -16,14 +16,9 @@
         const satellitePreview = document.querySelector('#satellitePreview');
         const ndviChart = document.querySelector('#ndviChart');
         const ndviLegend = document.querySelector('#ndviLegend');
-        const saveFieldAnalysis = document.querySelector('#saveFieldAnalysis');
         const downloadAnalysisCsv = document.querySelector('#downloadAnalysisCsv');
         const downloadAnalysisXlsx = document.querySelector('#downloadAnalysisXlsx');
         const analysisExportStatus = document.querySelector('#analysisExportStatus');
-        const savedFieldSelect = document.querySelector('#savedFieldSelect');
-        const loadSavedFieldButton = document.querySelector('#loadSavedField');
-        const fieldSaveStatus = document.querySelector('#fieldSaveStatus');
-        const savedAnalysisHistory = document.querySelector('#savedAnalysisHistory');
         let ndviPixelLayer = null;
         let ndviPixelLegend = null;
 
@@ -50,10 +45,6 @@
         const clearMeasurement = () => {
           drawingBoundary = false;
           boundaryPoints = [];
-          state.currentFieldId = null;
-          document.querySelector('#fieldName').value = '';
-          savedFieldSelect.value = '';
-          savedAnalysisHistory.replaceChildren();
           clearDraftBoundary();
           if (measuredBoundary) {
             map.removeLayer(measuredBoundary);
@@ -67,7 +58,6 @@
           ndviLegend.replaceChildren();
           clearNdviMap();
           state.latestSeasonalResult = null;
-          saveFieldAnalysis.disabled = true;
           downloadAnalysisCsv.disabled = true;
           downloadAnalysisXlsx.disabled = true;
           analysisExportStatus.textContent = '';
@@ -185,7 +175,6 @@
               calculateBoundaryArea();
               clearNdviMap();
               state.latestSeasonalResult = null;
-              saveFieldAnalysis.disabled = true;
             });
             boundaryPointLayers.push(handle);
           });

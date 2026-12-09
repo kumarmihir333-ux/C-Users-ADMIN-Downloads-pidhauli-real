@@ -8,7 +8,7 @@ import time
 import requests
 from flask import jsonify, render_template, request
 
-from app import app, get_db_connection, get_demand, get_latest_prices, get_markets, get_weather
+from app import app, get_db_connection, get_markets, get_weather
 
 
 def _client_address():
@@ -66,16 +66,6 @@ def index():
         'index.html',
         hero_greeting=setting['setting_value'] if setting else 'किसान शक्ति',
     )
-
-
-@app.route('/api/crops')
-def api_crops():
-    return jsonify(get_latest_prices())
-
-
-@app.route('/api/demand')
-def api_demand():
-    return jsonify(get_demand())
 
 
 @app.route('/api/markets')

@@ -40,7 +40,6 @@
               rows: [
                 ['Metric', 'Value'],
                 ['Exported at (UTC)', new Date().toISOString()],
-                ['Field name', document.querySelector('#fieldName').value.trim()],
                 ['Area (acres)', numberFromText('#areaAcres')],
                 ['Area (hectares)', numberFromText('#areaHectares')],
                 ['Area (square metres)', numberFromText('#areaSqm')],
@@ -176,9 +175,8 @@
           }
         });
 
-        const renderSeasonalResults = (data, options = {}) => {
+        const renderSeasonalResults = (data) => {
           state.latestSeasonalResult = data;
-          saveFieldAnalysis.disabled = !state.user || !data.available;
           downloadAnalysisCsv.disabled = false;
           downloadAnalysisXlsx.disabled = false;
           analysisExportStatus.textContent = '';
@@ -288,7 +286,7 @@
           }
 
           clearNdviMap();
-          if (options.showMap !== false && data.ndvi_map_available && data.ndvi_map?.length) {
+          if (data.ndvi_map_available && data.ndvi_map?.length) {
             const features = data.ndvi_map.map((pixel) => ({
               type: 'Feature',
               properties: { ndvi: pixel.value },
@@ -313,113 +311,10 @@
           }
         };
 
-        const loadFieldHistory = async (fieldId) => {
-          const response = await fetch(`/api/fields/${fieldId}/analyses`);
-          const entries = await response.json();
-          if (!response.ok) throw new Error(entries.error || 'Unable to load field history');
-          savedAnalysisHistory.replaceChildren();
-          if (!entries.length) {
-            savedAnalysisHistory.textContent = 'No saved analyses for this field yet.';
-            return;
-          }
-          const heading = document.createElement('strong');
-          heading.textContent = 'Saved analysis history';
-          savedAnalysisHistory.append(heading);
-          entries.forEach((entry) => {
-            const button = document.createElement('button');
-            const when = new Date(`${entry.created_at.replace(' ', 'T')}Z`).toLocaleString('en-IN');
-            const firstComparison = entry.result.comparisons?.[0];
-            button.textContent = firstComparison
-              ? `${when} · ${firstComparison.season} ${firstComparison.change >= 0 ? '+' : ''}${firstComparison.change.toFixed(3)}`
-              : `${when} · ${entry.result.observations.length} observations`;
-            button.type = 'button';
-            button.addEventListener('click', () => {
-              renderSeasonalResults(entry.result, { showMap: false });
-              satelliteTitle.textContent = `Saved analysis · ${when}`;
-            });
-            savedAnalysisHistory.append(button);
-          });
-        };
-
-        savedFieldSelect.addEventListener('change', () => {
-          loadSavedFieldButton.disabled = !savedFieldSelect.value;
-        });
-
-        loadSavedFieldButton.addEventListener('click', async () => {
-          const field = state.savedFields.find((item) => String(item.id) === savedFieldSelect.value);
-          if (!field) return;
-          try {
-            clearMeasurement();
-            state.currentFieldId = field.id;
-            document.querySelector('#fieldName').value = field.name;
-            savedFieldSelect.value = String(field.id);
-            boundaryPoints = field.boundary.map(([longitude, latitude]) => L.latLng(latitude, longitude));
-            renderBoundaryHandles();
-            map.fitBounds(measuredBoundary.getBounds(), { padding: [30, 30], maxZoom: 19 });
-            measureInstructions.textContent = `Loaded “${field.name}” · edit boundary if needed, then compare seasons.`;
-            fieldSaveStatus.textContent = `${field.name} loaded. New analysis will be added to its history.`;
-            satelliteResult.hidden = false;
-            satelliteTitle.textContent = `Saved field · ${field.name}`;
-            satelliteDetails.textContent = 'Drawn boundary loaded. Run a fresh seasonal comparison to update its history.';
-            await loadFieldHistory(field.id);
-          } catch (error) {
-            toast(error.message);
-          }
-        });
-
-        saveFieldAnalysis.addEventListener('click', async () => {
-          if (!state.user || !state.latestSeasonalResult?.available) {
-            toast('Sign in and run a seasonal analysis before saving.');
-            return;
-          }
-          saveFieldAnalysis.disabled = true;
-          try {
-            let fieldId = state.currentFieldId;
-            if (!fieldId) {
-              const name = document.querySelector('#fieldName').value.trim();
-              if (!name) throw new Error('Enter a field name before saving.');
-              const response = await fetch('/api/fields', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  name,
-                  area_sqm: Number(document.querySelector('#areaSqm').textContent.replaceAll(',', '')),
-                  boundary: boundaryPoints.map((point) => [point.lng, point.lat])
-                })
-              });
-              const data = await response.json();
-              if (!response.ok) throw new Error(data.error || 'Could not save field');
-              fieldId = data.id;
-              state.currentFieldId = fieldId;
-            }
-            const response = await fetch(`/api/fields/${fieldId}/analyses`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                result: state.latestSeasonalResult,
-                area_sqm: Number(document.querySelector('#areaSqm').textContent.replaceAll(',', '')),
-                boundary: boundaryPoints.map((point) => [point.lng, point.lat])
-              })
-            });
-            const data = await response.json();
-            if (!response.ok) throw new Error(data.error || 'Could not save analysis');
-            fieldSaveStatus.textContent = 'Field and analysis saved privately to your account.';
-            await loadSavedFields();
-            savedFieldSelect.value = String(fieldId);
-            loadSavedFieldButton.disabled = false;
-            await loadFieldHistory(fieldId);
-          } catch (error) {
-            fieldSaveStatus.textContent = error.message;
-          } finally {
-            saveFieldAnalysis.disabled = !state.user || !state.latestSeasonalResult?.available;
-          }
-        });
-
         checkSatellite.addEventListener('click', async () => {
           checkSatellite.disabled = true;
           checkSatellite.textContent = 'Comparing…';
           state.latestSeasonalResult = null;
-          saveFieldAnalysis.disabled = true;
           downloadAnalysisCsv.disabled = true;
           downloadAnalysisXlsx.disabled = true;
           analysisExportStatus.textContent = '';

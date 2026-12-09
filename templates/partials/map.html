@@ -1,7 +1,7 @@
         <section class="satellite">
           <div class="sat-head">
             <div>
-              <h3 class="sat-title">Market map</h3>
+              <h3 class="sat-title">Field map</h3>
               <p>Gold pin: Sudha Milk Dairy, Pidhauli · coral pin: your device</p>
             </div>
             <div class="layer-switch">
@@ -38,17 +38,6 @@
               <button id="downloadAnalysisXlsx" type="button" disabled>Download Excel (.xlsx)</button>
               <span id="analysisExportStatus" role="status" aria-live="polite"></span>
             </div>
-            <div class="field-save-tools">
-              <label for="fieldName">Save field and this analysis</label>
-              <input id="fieldName" maxlength="80" placeholder="Field name (e.g. North plot)" />
-              <button id="saveFieldAnalysis" type="button" disabled>Save field + analysis</button>
-              <select id="savedFieldSelect" aria-label="Saved fields">
-                <option value="">Your saved fields</option>
-              </select>
-              <button id="loadSavedField" type="button" disabled>Load field</button>
-              <span id="fieldSaveStatus" role="status">Sign in to save fields and analysis history.</span>
-            </div>
-            <div id="savedAnalysisHistory" class="saved-analysis-history"></div>
             <a id="satellitePreview" href="#" target="_blank" rel="noopener noreferrer" hidden>Open Sentinel-2 preview ↗</a>
           </div>
           <div class="map-wrap">
