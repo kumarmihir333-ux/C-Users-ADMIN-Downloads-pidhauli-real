@@ -18,14 +18,6 @@
   <body>
     <div class="shell">
 {% include 'partials/navigation.html' %}      <main class="page-content">
-        <video class="page-background" autoplay muted loop playsinline aria-hidden="true">
-          <source src="{{ url_for('static', filename='hero-background.mp4') }}" type="video/mp4">
-        </video>
-        <section class="hero-video-banner" aria-label="Pidhauli landscape video">
-          <video class="hero-video" autoplay muted loop playsinline>
-            <source src="{{ url_for('static', filename='hero-background.mp4') }}" type="video/mp4">
-          </video>
-        </section>
 {% include 'partials/field_conditions.html' %}{% include 'partials/map.html' %}      </main>
     </div>
 

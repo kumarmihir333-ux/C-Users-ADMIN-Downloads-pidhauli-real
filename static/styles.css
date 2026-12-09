@@ -1,19 +1,24 @@
 :root {
-  --ink: #101b16;
-  --ink2: #17251f;
-  --paper: #f2efe6;
-  --muted: #9aa39b;
-  --gold: #dfb76f;
-  --lime: #c5df7a;
-  --line: rgba(255,255,255,0.15);
-  --panel: #19251f;
+  --ink: #241a2a;
+  --ink2: #302335;
+  --paper: #fff5df;
+  --muted: #d1bdad;
+  --gold: #f0bd55;
+  --lime: #85c6ae;
+  --line: rgba(240,189,85,0.3);
+  --panel: #302335;
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  background: var(--ink);
+  background-color: #352538;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(240,189,85,.16) 1px, transparent 1.8px),
+    linear-gradient(145deg, #352538, #241a2a 60%, #332334);
+  background-size: 24px 24px, cover;
+  background-attachment: fixed, fixed;
   color: var(--paper);
   font-family: 'DM Sans', sans-serif;
   letter-spacing: 0.005em;
@@ -49,16 +54,7 @@ a { color: inherit; text-decoration: none; }
 .navlinks { display: flex; align-items: center; gap: 28px; color: #b3b8ae; font-size: 12px; }
 .navlinks a { padding: 29px 0; border-bottom: 1px solid transparent; }
 .navlinks a.active, .navlinks a:hover { color: var(--paper); border-color: var(--lime); }
-.page-content { position: relative; isolation: isolate; }
-.page-background {
-  position: fixed; z-index: -1; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; object-position: center top; pointer-events: none;
-}
-.hero-video-banner {
-  position: relative; height: clamp(280px, 42vw, 520px); overflow: hidden;
-  border-bottom: 1px solid rgba(255,255,255,.12);
-}
-.hero-video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.page-content { position: relative; }
 .hero-copy { position: relative; z-index: 2; padding: 44px 0; }
 .eyebrow { font: 10px 'DM Mono', monospace; color: var(--lime); letter-spacing: .19em; text-transform: uppercase; display: flex; align-items: center; gap: 11px; }
 .eyebrow::before { content: ''; height: 1px; width: 27px; background: var(--lime); }
@@ -336,4 +332,71 @@ h1 { font: 500 clamp(48px, 6.1vw, 84px)/.98 Georgia, serif; letter-spacing: -0.0
 }
 
 @media (prefers-reduced-motion: reduce) {
+}
+
+/* Mithila-inspired colors and hand-painted border details */
+.topline {
+  color: #f3d8a2;
+  border-color: rgba(240,189,85,.35);
+}
+.nav {
+  border-color: rgba(240,189,85,.45);
+  background: rgba(36,26,42,.82);
+}
+.brandmark {
+  border-color: #ec6a53;
+  color: #f0bd55;
+  box-shadow: inset 0 0 0 3px rgba(236,106,83,.16);
+}
+.brandmark::after { border-color: rgba(240,189,85,.72); }
+.navlinks { color: #e5d6c1; }
+.navlinks a.active, .navlinks a:hover { border-color: #ec6a53; color: #fff5df; }
+.dot { background: #85c6ae; box-shadow: 0 0 10px rgba(133,198,174,.75); }
+.panel, .satellite {
+  position: relative;
+  border: 1px solid rgba(240,189,85,.78);
+  background-color: rgba(43,31,48,.94);
+  background-image: radial-gradient(circle at 7px 7px, rgba(236,106,83,.13) 1px, transparent 1.8px);
+  background-size: 14px 14px;
+  box-shadow: 0 12px 34px rgba(20,12,24,.3);
+}
+.panel::before, .satellite::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 6px;
+  border: 1px solid rgba(240,189,85,.25);
+  pointer-events: none;
+}
+.panel-title, .sat-title { color: #fff1d6; }
+.panel-title::before, .sat-title::before {
+  content: '✿'; margin-right: 9px; color: #ec6a53; font-size: .72em;
+}
+.panel-label, .weather-place, .section-desc { color: #d7c2ae; }
+.weather-detail, .forecast, .measure-tools, .measure-result, .satellite-result {
+  border-color: rgba(240,189,85,.27);
+}
+.weather-detail b, .forecast-day b { color: #fff5df; }
+.weather-tools button, .layer-switch button, .measure-actions button,
+.analysis-export-tools button {
+  background: #443047;
+  color: #fff1d6;
+  border-color: #ba725c;
+}
+.layer-switch button.active, .measure-actions button:hover:not(:disabled) {
+  color: #241a2a;
+  border-color: #f0bd55;
+  background: #f0bd55;
+}
+.measure-result, .satellite-result { background: rgba(45,32,51,.97); }
+.map-footer { background: #281d30; color: #e0c9aa; }
+.map-status { background: rgba(40,29,48,.96); border-color: #f0bd55; }
+.chat-toggle, .chat-form button { background: #85c6ae; color: #211a2a; border-color: #fff1d6; }
+.chat-panel { border-color: #f0bd55; background: #281d30; }
+.chat-header { background: #3d2b43; border-color: rgba(240,189,85,.35); }
+.chat-form textarea, .chat-voice-language select { background: #211824; border-color: #ba725c; }
+.chat-voice-input, .chat-speak { background: #3d2b43; border-color: #ba725c; }
+
+@media (max-width: 620px) {
+  body { background-attachment: scroll; }
 }
