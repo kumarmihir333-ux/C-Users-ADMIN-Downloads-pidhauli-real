@@ -15,6 +15,7 @@ import httpx
 from .. import config
 from ..schemas import SignalInput
 from ..security import reserve_gemini_call
+from ..seed import network_data
 
 ALLOWED_MIME_TYPES = {
     "application/pdf", "image/jpeg", "image/png", "image/webp",
@@ -137,11 +138,22 @@ def _fallback_signal(text: str, filename: str | None, source_url: str | None) ->
         signal_type = "deficit_buyer"
     known_commodities = ("maize", "makka", "wheat", "gehu", "rice", "paddy", "potato", "mustard", "lychee", "litchi", "fertilizer")
     commodity = next((word for word in known_commodities if word in lowered), None)
-    hubs = ("Begusarai", "Purnia", "Patna", "Muzaffarpur", "Kolkata", "Ranchi", "Jamshedpur", "Varanasi")
-    location = next((hub for hub in hubs if hub.lower() in lowered), None)
+    network = network_data()
+    bihar_districts = network.get("districts", [])
+    bihar_location = next((
+        district for district in bihar_districts
+        if re.search(rf"(?<!\w){re.escape(district.casefold())}(?!\w)", lowered)
+    ), None)
+    hubs = tuple(
+        hub["name"] for hub in network["hubs"] if hub["state"] != "Bihar"
+    )
+    location = bihar_location or next((
+        hub for hub in hubs
+        if re.search(rf"(?<!\w){re.escape(hub.casefold())}(?!\w)", lowered)
+    ), None)
     return SignalInput(
         title=title[:300], signal_type=signal_type, domain="general", commodity=commodity,
-        location=location, region=None, price_inr_per_tonne=price,
+        location=location, region="Bihar" if bihar_location else None, price_inr_per_tonne=price,
         quantity_tonnes=quantity, source_name="user upload / message", source_url=source_url,
         extra_data={"needs_review": True, "extraction_mode": "local_fallback", "original_excerpt": excerpt[:1200]},
     )

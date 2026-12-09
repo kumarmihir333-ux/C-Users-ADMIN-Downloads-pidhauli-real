@@ -45,3 +45,23 @@ def configured_feeds() -> dict[str, str]:
         return {str(k)[:80]: str(v)[:2000] for k, v in feeds.items() if isinstance(v, str)}
     except (ValueError, TypeError):
         return {}
+
+
+def configured_public_pages() -> list[dict]:
+    """Optional exact public HTML table pages with explicit column mappings."""
+    import json
+
+    raw = os.getenv("PUBLIC_SOURCE_PAGES_JSON", "[]").strip() or "[]"
+    pages = json.loads(raw)
+    if not isinstance(pages, list):
+        raise ValueError("PUBLIC_SOURCE_PAGES_JSON must be a JSON array.")
+    if len(pages) > 25:
+        raise ValueError("PUBLIC_SOURCE_PAGES_JSON supports at most 25 page sources.")
+    for page in pages:
+        if not isinstance(page, dict) or not isinstance(page.get("name"), str) or not isinstance(page.get("url"), str):
+            raise ValueError("Each public page source requires string name and url fields.")
+        if not isinstance(page.get("field_map", {}), dict):
+            raise ValueError("Each public page source field_map must be a JSON object.")
+        if "region" in page and not isinstance(page["region"], str):
+            raise ValueError("Each public page source region must be a string.")
+    return pages

@@ -341,10 +341,13 @@ def harvest_all():
                     continue
                 session.add(MarketSignal(**item))
                 added += 1
+        page_source_count = len(config.configured_public_pages())
         return jsonify({"harvested": len(fetched), "new_signals": added,
-                        "sources": ["PIB RSS", "configured public feeds", "data.gov.in Agmarknet (when configured)", "Open-Meteo"],
-                        "not_configured": ["BAANKNET/MSTC, Vahan 4.0, FOIS and NHAI adapters need official feed/API URLs in PUBLIC_SOURCE_FEEDS_JSON"],
-                        "notice": "Harvested public reports and forecasts are unverified context; they are not executable quotes."})
+                        "public_html_pages_configured": page_source_count,
+                        "sources": ["PIB RSS", "configured RSS/JSON feeds", "configured robots-checked HTML tables",
+                                    "data.gov.in Agmarknet (when configured)", "Open-Meteo"],
+                        "not_configured": ["The Bihar-first rollout still needs authorized Bihar-scoped sources for auctions and industrial overstock; configure permitted RSS/JSON feeds or exact public HTML pages."],
+                        "notice": "Harvested page/table rows remain unverified; configure only public, authorized pages that allow this user agent."})
     except Exception:
         logger.exception("Public signal harvest failed")
         return jsonify({"error": "Harvest could not complete."}), 502

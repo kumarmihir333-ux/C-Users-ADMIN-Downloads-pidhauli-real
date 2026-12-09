@@ -1,6 +1,13 @@
 {
   "dataset_type": "illustrative_demo_network",
   "disclaimer": "Coordinates are approximate hub coordinates. Freight, toll and rail figures are planning placeholders, not quotes or verified current tariffs. Confirm all prices, availability, permits and buyer details before action.",
+  "districts": [
+    "Araria", "Arwal", "Aurangabad", "Banka", "Begusarai", "Bhagalpur", "Bhojpur", "Buxar",
+    "Darbhanga", "East Champaran", "Gaya", "Gopalganj", "Jamui", "Jehanabad", "Kaimur",
+    "Katihar", "Khagaria", "Kishanganj", "Lakhisarai", "Madhepura", "Madhubani", "Munger",
+    "Muzaffarpur", "Nalanda", "Nawada", "Patna", "Purnia", "Rohtas", "Saharsa", "Samastipur",
+    "Saran", "Sheikhpura", "Sheohar", "Sitamarhi", "Siwan", "Supaul", "Vaishali", "West Champaran"
+  ],
   "hubs": [
     {"name": "Begusarai", "state": "Bihar", "lat": 25.418, "lon": 86.128, "rail_terminal": "Barauni Junction", "tags": ["grain", "fertilizer", "industrial"]},
     {"name": "Purnia", "state": "Bihar", "lat": 25.778, "lon": 87.475, "rail_terminal": "Purnia Junction", "tags": ["maize", "grain", "agriculture"]},
