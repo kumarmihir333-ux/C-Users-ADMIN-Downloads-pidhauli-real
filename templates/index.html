@@ -18,7 +18,20 @@
   <body>
     <div class="shell">
 {% include 'partials/navigation.html' %}      <main class="page-content">
-{% include 'partials/field_conditions.html' %}{% include 'partials/map.html' %}      </main>
+        <section class="dashboard-heading">
+          <div>
+            <p class="dashboard-kicker">PIDHAULI · BEGUSARAI, BIHAR</p>
+            <h1>Field operations</h1>
+            <p class="dashboard-subtitle">Live conditions, land measurement, and seasonal satellite analysis.</p>
+          </div>
+          <div class="dashboard-live"><span class="dot"></span> LIVE OVERVIEW</div>
+        </section>
+        <div class="dashboard-chips" aria-label="Dashboard overview">
+          <span><i>⌖</i> Pidhauli, Bihar</span>
+          <span><i>◉</i> Satellite imagery</span>
+          <span><i>↗</i> Field analysis</span>
+        </div>
+{% include 'partials/map.html' %}      </main>
     </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
