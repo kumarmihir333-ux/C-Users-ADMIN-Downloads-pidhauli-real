@@ -23,6 +23,8 @@ services:
         sync: false
       - key: ADMIN_API_KEY
         generateValue: true
+      - key: ARBITRAGE_DASHBOARD_PASSWORD
+        sync: false
       - key: MAX_DAILY_GEMINI_CALLS
         value: 250
       - key: RATELIMIT_STORAGE_URI
