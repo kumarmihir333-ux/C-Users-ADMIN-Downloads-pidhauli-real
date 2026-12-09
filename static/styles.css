@@ -52,13 +52,13 @@ a { color: inherit; text-decoration: none; }
 .page-content { position: relative; isolation: isolate; }
 .page-background {
   position: fixed; z-index: -1; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; pointer-events: none;
+  object-fit: cover; object-position: center top; pointer-events: none;
 }
 .hero-video-banner {
   position: relative; height: clamp(280px, 42vw, 520px); overflow: hidden;
   border-bottom: 1px solid rgba(255,255,255,.12);
 }
-.hero-video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.hero-video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 .hero-copy { position: relative; z-index: 2; padding: 44px 0; }
 .eyebrow { font: 10px 'DM Mono', monospace; color: var(--lime); letter-spacing: .19em; text-transform: uppercase; display: flex; align-items: center; gap: 11px; }
 .eyebrow::before { content: ''; height: 1px; width: 27px; background: var(--lime); }
