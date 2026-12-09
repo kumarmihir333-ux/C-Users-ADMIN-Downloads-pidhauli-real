@@ -1,27 +1,8 @@
         <section class="hero">
           <div class="hero-scene" aria-hidden="true">
-            <div class="hero-sun"></div>
-            <div class="hero-hills hero-hills-back"></div>
-            <div class="hero-hills hero-hills-front"></div>
-            <div class="hero-river">
-              <div class="river-shimmer"></div>
-            </div>
+            <video class="hero-video" autoplay muted loop playsinline>
+              <source src="{{ url_for('static', filename='hero-background.mp4') }}" type="video/mp4">
+            </video>
           </div>
-          <div class="hero-copy">
-            <div class="eyebrow">Field mapping &amp; satellite analysis</div>
-            <h1>Know your land.<span class="hindi">{{ hero_greeting }}</span></h1>
-            <p class="hero-sub">
-              Map your field, estimate its area, and compare seasonal satellite observations.
-            </p>
-            <div class="hero-actions">
-              <a class="primary" href="#map">Open field map</a>
-              <a class="text-link" href="#pidhauliChat">Ask Pidhauli</a>
-            </div>
-          </div>
-          <div class="hero-seal">
-            <div class="seal-core">P</div>
-            <div class="seal-caption">ROOTED IN INDIA</div>
-          </div>
-          <div class="hero-index">01 / FIELD</div>
         </section>
 
