@@ -56,6 +56,7 @@ class DealOperationsInput(BaseModel):
     confirmed_freight_inr_per_tonne: float | None = Field(default=None, ge=0, le=10_000_000)
     broker_fee_fraction: float | None = Field(default=None, ge=0, le=0.05)
     broker_fee_payer: Literal["seller", "buyer", "split"] | None = None
+    terms_reference: str | None = Field(default=None, min_length=2, max_length=200)
     payment_status: Literal["unknown", "pending", "partial", "paid", "overdue", "disputed"] | None = None
     payment_received_inr: float | None = Field(default=None, ge=0, le=1_000_000_000_000)
 
@@ -82,8 +83,9 @@ class DealOperationsInput(BaseModel):
             self.agreed_sale_price_inr_per_tonne,
             self.broker_fee_fraction,
             self.broker_fee_payer,
+            self.terms_reference,
         )):
-            raise ValueError("Written terms must include both prices, broker-fee rate, and fee payer.")
+            raise ValueError("Written terms must include both prices, broker-fee rate, fee payer, and a document reference.")
         if self.event_type == "payment_update" and self.payment_status is None:
             raise ValueError("A payment update must include the current payment status.")
         if self.payment_status in {"partial", "paid"} and (

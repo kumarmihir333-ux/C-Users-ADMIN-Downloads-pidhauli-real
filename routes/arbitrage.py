@@ -61,7 +61,8 @@ def _operations_case_output(operations_case: DealOperationsCase | None) -> dict 
         "id", "opportunity_id", "stage", "assigned_operator", "verified_stock_tonnes",
         "moisture_pct", "quality_grade", "agreed_buy_price_inr_per_tonne",
         "agreed_sale_price_inr_per_tonne", "confirmed_freight_inr_per_tonne",
-        "broker_fee_fraction", "broker_fee_payer", "payment_status", "payment_received_inr",
+        "broker_fee_fraction", "broker_fee_payer", "terms_reference",
+        "payment_status", "payment_received_inr",
     )
     result = {field: getattr(operations_case, field) for field in fields}
     result["updated_at"] = operations_case.updated_at.isoformat() if operations_case.updated_at else None
@@ -249,7 +250,8 @@ def record_deal_operation(opportunity_id: str):
                 "stage", "verified_stock_tonnes", "moisture_pct", "quality_grade",
                 "agreed_buy_price_inr_per_tonne", "agreed_sale_price_inr_per_tonne",
                 "confirmed_freight_inr_per_tonne", "broker_fee_fraction",
-                "broker_fee_payer", "payment_status", "payment_received_inr",
+                "broker_fee_payer", "terms_reference", "payment_status",
+                "payment_received_inr",
             )
             for field in update_fields:
                 value = getattr(payload, field)

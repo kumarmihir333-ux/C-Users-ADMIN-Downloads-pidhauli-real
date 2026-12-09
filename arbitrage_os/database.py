@@ -32,6 +32,13 @@ def init_db() -> None:
                 connection.execute(text("ALTER TABLE learned_calibration ADD COLUMN mean_absolute_price_error_pct FLOAT NOT NULL DEFAULT 0"))
                 if "mean_absolute_margin_error_pct" in columns:
                     connection.execute(text("UPDATE learned_calibration SET mean_absolute_price_error_pct = mean_absolute_margin_error_pct"))
+    if inspect(engine).has_table("deal_operations_cases"):
+        columns = {column["name"] for column in inspect(engine).get_columns("deal_operations_cases")}
+        if "terms_reference" not in columns:
+            with engine.begin() as connection:
+                    connection.execute(text(
+                        "ALTER TABLE deal_operations_cases ADD COLUMN terms_reference VARCHAR(200)"
+                    ))
     with SessionLocal.begin() as session:
         if session.get(LearnedCalibration, 1) is None:
             session.add(LearnedCalibration(id=1))

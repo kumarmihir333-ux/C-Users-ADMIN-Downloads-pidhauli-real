@@ -75,6 +75,7 @@ class DealOperationsCase(Base):
     confirmed_freight_inr_per_tonne: Mapped[float | None] = mapped_column(Float)
     broker_fee_fraction: Mapped[float | None] = mapped_column(Float)
     broker_fee_payer: Mapped[str | None] = mapped_column(String(20))
+    terms_reference: Mapped[str | None] = mapped_column(String(200))
     payment_status: Mapped[str] = mapped_column(String(20), default="unknown")
     payment_received_inr: Mapped[float | None] = mapped_column(Float)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

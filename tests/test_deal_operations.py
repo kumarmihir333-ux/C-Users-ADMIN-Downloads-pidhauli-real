@@ -84,6 +84,7 @@ class DealOperationsTests(unittest.TestCase):
             "agreed_sale_price_inr_per_tonne": 25500,
             "confirmed_freight_inr_per_tonne": 1200,
             "broker_fee_fraction": 0.03, "broker_fee_payer": "seller",
+            "terms_reference": "RATE-MZ-001",
             "note": "Rates and 3% seller-paid fee confirmed in written terms.",
         })
         self.assertEqual(terms.status_code, 200)
@@ -101,6 +102,7 @@ class DealOperationsTests(unittest.TestCase):
         self.assertEqual(payload["case"]["stage"], "terms_confirmed")
         self.assertEqual(payload["case"]["payment_status"], "partial")
         self.assertEqual(payload["case"]["payment_received_inr"], 50000)
+        self.assertEqual(payload["case"]["terms_reference"], "RATE-MZ-001")
         self.assertEqual(len(payload["events"]), 3)
         self.assertEqual(payload["events"][0]["snapshot"]["broker_fee_payer"], "seller")
 

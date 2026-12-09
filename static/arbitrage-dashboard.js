@@ -156,6 +156,7 @@
         operationFreight: row.confirmed_freight_inr_per_tonne,
         operationFeePercent: row.broker_fee_fraction == null ? '' : Number(row.broker_fee_fraction * 100).toFixed(2),
         operationFeePayer: row.broker_fee_payer,
+        operationTermsReference: row.terms_reference,
         operationPaymentStatus: row.payment_status === 'unknown' ? '' : row.payment_status,
         operationPaymentReceived: row.payment_received_inr,
       };
@@ -171,6 +172,7 @@
   $('operationsForm').addEventListener('submit', async (event) => {
     event.preventDefault();
     const dialog = $('operationsDialog');
+    const submitButton = event.currentTarget.querySelector('button[type="submit"]');
     const payload = {
       event_type: $('operationEventType').value,
       operator_name: $('operationOperator').value.trim(),
@@ -179,6 +181,7 @@
     const optionalText = {
       party: 'operationParty', result: 'operationResult', stage: 'operationStage',
       quality_grade: 'operationGrade', broker_fee_payer: 'operationFeePayer',
+      terms_reference: 'operationTermsReference',
       payment_status: 'operationPaymentStatus',
     };
     for (const [key, id] of Object.entries(optionalText)) {
@@ -199,19 +202,26 @@
     if ($('operationFeePercent').value !== '') {
       payload.broker_fee_fraction = Number($('operationFeePercent').value) / 100;
     }
+    submitButton.disabled = true;
     try {
       await api(`/opportunities/${encodeURIComponent(dialog.dataset.opportunityId)}/operations`, {
         method: 'POST', headers: headers(true), body: JSON.stringify(payload),
       });
       toast('Operation saved to the deal audit history.');
-      const data = await api(`/opportunities/${encodeURIComponent(dialog.dataset.opportunityId)}/operations`, { headers: headers() });
-      renderOperationHistory(data.events || []);
-      if (data.case) {
-        $('operationOperator').value = data.case.assigned_operator || '';
-        $('operationsSummary').textContent = `${data.opportunity.commodity} · ${data.opportunity.origin} → ${data.opportunity.destination} · ${Number(data.opportunity.quantity_tonnes).toLocaleString('en-IN')} t. Current stage: ${data.case.stage.replaceAll('_', ' ')}. Operator names are self-entered; access is controlled only by the shared admin key.`;
+      try {
+        const data = await api(`/opportunities/${encodeURIComponent(dialog.dataset.opportunityId)}/operations`, { headers: headers() });
+        renderOperationHistory(data.events || []);
+        if (data.case) {
+          $('operationOperator').value = data.case.assigned_operator || '';
+          $('operationsSummary').textContent = `${data.opportunity.commodity} · ${data.opportunity.origin} → ${data.opportunity.destination} · ${Number(data.opportunity.quantity_tonnes).toLocaleString('en-IN')} t. Current stage: ${data.case.stage.replaceAll('_', ' ')}. Operator names are self-entered; access is controlled only by the shared admin key.`;
+        }
+      } catch (error) {
+        toast(`Saved, but history refresh failed: ${error.message}`);
       }
     } catch (error) {
       toast(error.message);
+    } finally {
+      submitButton.disabled = false;
     }
   });
 
