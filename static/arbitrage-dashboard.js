@@ -359,10 +359,22 @@
   $('ingestForm').addEventListener('submit', async (event) => {
     event.preventDefault();
     if (adminAuthRequired && !token()) return openAdmin();
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     if (!form.get('text')?.trim() && !form.get('url')?.trim() && !form.get('file')?.size) return toast('Add text, a public HTTPS URL, or a supported file.');
-    try { const result = await api('/ingest/anything', { method: 'POST', headers: headers(), body: form }); toast(result.message || 'Signal ingested for review.'); event.currentTarget.reset(); $('selectedFile').textContent = 'PDF · image · voice · CSV · max 5 MB'; await refresh(); }
-    catch (error) { toast(error.message); }
+    const submitButton = formElement.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+    try {
+      const result = await api('/ingest/anything', { method: 'POST', headers: headers(), body: form });
+      formElement.reset();
+      $('selectedFile').textContent = 'PDF · image · voice · CSV · max 5 MB';
+      toast(result.message || 'Signal ingested for review.');
+      await refresh();
+    } catch (error) {
+      toast(error.message);
+    } finally {
+      submitButton.disabled = false;
+    }
   });
   refresh();
 })();
