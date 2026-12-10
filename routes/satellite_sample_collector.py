@@ -6,7 +6,7 @@ import logging
 import os
 import re
 import sqlite3
-from datetime import datetime, timezone
+from datetime import timezone
 from pathlib import Path
 
 from apscheduler.schedulers.blocking import BlockingScheduler

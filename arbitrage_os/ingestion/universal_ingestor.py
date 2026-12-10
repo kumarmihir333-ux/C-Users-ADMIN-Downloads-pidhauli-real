@@ -39,7 +39,7 @@ class _VisibleText(HTMLParser):
         self.parts = []
         self.hidden = 0
 
-    def handle_starttag(self, tag, attrs):
+    def handle_starttag(self, tag, _attrs):
         if tag.lower() in {"script", "style", "noscript", "svg"}:
             self.hidden += 1
 

@@ -144,7 +144,7 @@ def analyze_signal_gaps(
                     (signal.is_demo, region, dates), [],
                 ).append((signal, rainfall))
 
-    for (is_demo, _commodity, _region), records in market_groups.items():
+    for (is_demo, _, _), records in market_groups.items():
         latest_by_location: dict[str, MarketSignal] = {}
         for signal in records:
             latest_by_location.setdefault(_norm(signal.location), signal)
@@ -178,7 +178,7 @@ def analyze_signal_gaps(
             is_demo=is_demo,
         ))
 
-    for (is_demo, _region, dates), records in weather_groups.items():
+    for (is_demo, _, dates), records in weather_groups.items():
         latest_by_location: dict[str, tuple[MarketSignal, float]] = {}
         for signal, rainfall in records:
             latest_by_location.setdefault(_norm(signal.location), (signal, rainfall))

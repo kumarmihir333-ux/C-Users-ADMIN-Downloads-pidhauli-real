@@ -119,23 +119,7 @@ def get_markets():
 def get_weather():
     api_key = os.getenv('OPENWEATHER_API_KEY')
     if not api_key:
-        return {
-            'current': {
-                'temp': 29,
-                'description': 'Clear sky',
-                'humidity': 58,
-                'windSpeed': 11,
-                'iconCode': 800,
-                'time': int(datetime.now().timestamp())
-            },
-            'forecast': [
-                {'date': '2026-11-11', 'max': 31, 'min': 20, 'description': 'Clear', 'iconCode': 800},
-                {'date': '2026-11-12', 'max': 30, 'min': 20, 'description': 'Sunny', 'iconCode': 801},
-                {'date': '2026-11-13', 'max': 31, 'min': 21, 'description': 'Warm', 'iconCode': 800},
-                {'date': '2026-11-14', 'max': 32, 'min': 21, 'description': 'Partly cloudy', 'iconCode': 801},
-                {'date': '2026-11-15', 'max': 33, 'min': 22, 'description': 'Bright', 'iconCode': 800},
-            ]
-        }
+        raise RuntimeError('OPENWEATHER_API_KEY is not configured')
 
     lat = 25.5253
     lon = 85.9081
@@ -184,5 +168,4 @@ init_db()
 
 
 if __name__ == '__main__':
-    init_db()
     app.run(debug=os.getenv('APP_ENV') != 'production', host='0.0.0.0', port=5000)

@@ -3,16 +3,15 @@ from __future__ import annotations
 import asyncio
 import hmac
 import logging
-import os
 from datetime import datetime, timezone
 
-from flask import Blueprint, current_app, jsonify, render_template, request
+from flask import Blueprint, jsonify, render_template, request
 from pydantic import ValidationError
 
 from app import app, limiter
 from arbitrage_os import config
 from arbitrage_os.database import SessionLocal, init_db
-from arbitrage_os.dispatcher.deal_connector import format_deal_card, send_telegram_alert
+from arbitrage_os.dispatcher.deal_connector import send_telegram_alert
 from arbitrage_os.engine.cross_domain_matcher import (
     QUOTE_SIGNAL_TYPES, build_opportunities, cached_opportunities, opportunity_output,
     signal_is_fresh, signal_snapshot,

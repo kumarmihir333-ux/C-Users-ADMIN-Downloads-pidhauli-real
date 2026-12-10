@@ -67,7 +67,7 @@ class BrokerEngineTests(unittest.TestCase):
         self.assertEqual(opportunity_output(row)["broker_fee_estimate_inr"], 7650)
 
     def test_only_verified_fresh_sufficient_capacity_gets_discount(self):
-        supply, _ = self.add_pair()
+        self.add_pair()
         carrier = self.add_signal(
             "backhaul_capacity", "Purnia", quantity=10, verified=True,
             extra_data={"origin": "Purnia", "destination": "Patna", "discount_fraction": 0.38},

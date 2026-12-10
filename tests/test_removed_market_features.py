@@ -1,4 +1,6 @@
+import os
 import unittest
+from unittest.mock import patch
 
 from app import app
 
@@ -35,6 +37,16 @@ class RemovedMarketFeatureTests(unittest.TestCase):
         self.assertIn('/api/markets', endpoints)
         self.assertIn('/api/satellite/seasonal', endpoints)
         self.assertIn('/api/satellite/export.xlsx', endpoints)
+
+    def test_weather_without_a_configured_provider_is_not_fabricated(self):
+        with patch.dict(os.environ, {'OPENWEATHER_API_KEY': ''}):
+            response = self.client.get('/api/weather')
+
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(
+            response.get_json(),
+            {'error': 'Weather data is not configured or is temporarily unavailable.'},
+        )
 
 
 if __name__ == '__main__':

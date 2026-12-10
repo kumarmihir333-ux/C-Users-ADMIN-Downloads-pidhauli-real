@@ -205,11 +205,26 @@ class GapEndpointTests(unittest.TestCase):
         self.assertIn(b'id="signalsView"', response.data)
         self.assertNotIn(b"Ghost patterns", response.data)
         self.assertNotIn(b"/gaps", response.data)
+        self.assertIn(b"data-collection.css", response.data)
+        self.assertNotIn(b"arbitrage-dashboard.css", response.data)
 
     def test_ghost_analysis_is_not_exposed_as_a_website_endpoint(self):
         response = self.client.get("/gaps")
 
         self.assertEqual(response.status_code, 404)
+
+    def test_collection_stylesheet_replaces_the_old_analysis_stylesheet(self):
+        current = self.client.get("/static/data-collection.css")
+        previous = self.client.get("/static/arbitrage-dashboard.css")
+
+        try:
+            self.assertEqual(current.status_code, 200)
+            self.assertEqual(previous.status_code, 404)
+            self.assertNotIn(b"gaps-panel", current.data)
+            self.assertNotIn(b"opportunity-grid", current.data)
+        finally:
+            current.close()
+            previous.close()
 
     def test_collection_health_does_not_return_analysis_metrics(self):
         response = self.client.get("/health")

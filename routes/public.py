@@ -39,8 +39,12 @@ def api_weather():
     try:
         payload = get_weather()
         return jsonify(payload)
-    except Exception as exc:
-        return jsonify({'error': str(exc)}), 500
+    except RuntimeError as exc:
+        app.logger.warning('Weather data is unavailable: %s', exc)
+        return jsonify({'error': 'Weather data is not configured or is temporarily unavailable.'}), 503
+    except Exception:
+        app.logger.exception('Weather data could not be loaded')
+        return jsonify({'error': 'Weather data is not configured or is temporarily unavailable.'}), 503
 
 
 @app.route('/api/chat', methods=['POST'])

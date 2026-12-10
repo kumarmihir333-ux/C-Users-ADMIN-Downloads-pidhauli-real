@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import hmac
 import os
-import time
 from datetime import datetime, timedelta, timezone
 from functools import wraps
 
-from flask import current_app, jsonify, request
+from flask import jsonify, request
 
 
 DAILY_GEMINI_LIMIT = max(1, int(os.getenv("MAX_DAILY_GEMINI_CALLS", "250")))

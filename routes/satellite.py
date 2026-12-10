@@ -201,7 +201,7 @@ def api_satellite_seasonal():
         if observations:
             selected = next(
                 item
-                for window, items in scenes_by_season
+                for _, items in scenes_by_season
                 for item in items
                 if item.id == observations[-1]['item_id']
             )
