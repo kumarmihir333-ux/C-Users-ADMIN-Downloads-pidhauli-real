@@ -274,7 +274,11 @@ async def _get(client: httpx.AsyncClient, url: str, params: dict | None = None):
                     if total > 2_000_000:
                         return None
                     chunks.append(chunk)
-                return httpx.Response(response.status_code, headers=response.headers,
+                decoded_headers = {
+                    name: value for name, value in response.headers.items()
+                    if name.lower() not in {"content-encoding", "content-length", "transfer-encoding"}
+                }
+                return httpx.Response(response.status_code, headers=decoded_headers,
                                       content=b"".join(chunks), request=response.request)
         except (httpx.HTTPError, ValueError, TypeError):
             return None

@@ -1,5 +1,6 @@
 import asyncio
 import unittest
+import zlib
 from unittest.mock import AsyncMock, patch
 
 import httpx
@@ -191,6 +192,24 @@ class PublicPageScraperTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.content, b"available")
         self.assertEqual(len(attempts), 2)
+
+    def test_http_fetch_decodes_compressed_response_once(self):
+        async def check():
+            payload = b'{"daily":{"time":["2026-12-10"]}}'
+            compressed = zlib.compress(payload)
+            transport = httpx.MockTransport(lambda request: httpx.Response(
+                200,
+                headers={"Content-Encoding": "deflate"},
+                content=compressed,
+                request=request,
+            ))
+            async with httpx.AsyncClient(transport=transport) as client:
+                return await _get(client, "https://example.test/forecast")
+
+        response = asyncio.run(check())
+
+        self.assertIsNotNone(response)
+        self.assertEqual(response.json(), {"daily": {"time": ["2026-12-10"]}})
 
 
 if __name__ == "__main__":
