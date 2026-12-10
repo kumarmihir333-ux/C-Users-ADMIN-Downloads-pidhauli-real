@@ -7,6 +7,8 @@
   let adminAuthRequired = false;
   let cachedSignals = [];
   let cachedOpportunities = [];
+  let cachedGaps = [];
+  let gapsError = null;
 
   function toast(message, timeout = 5000) {
     let node = document.querySelector('.toast');
@@ -144,6 +146,55 @@
     }
   }
 
+  function drawGaps(items, error = null) {
+    const root = $('gapsList'); root.replaceChildren();
+    if (error) {
+      $('gapCount').textContent = 'Unavailable';
+      root.appendChild(safe('div', 'empty-board', `Cross-source gap analysis is unavailable: ${error.message}`));
+      return;
+    }
+    const visibleItems = $('includeDemoData').checked
+      ? items
+      : items.filter((item) => !item.is_demo);
+    $('gapCount').textContent = `${visibleItems.length} pattern(s)`;
+    if (!visibleItems.length) {
+      const onlyHiddenDemos = items.length && !$('includeDemoData').checked
+        && items.every((item) => item.is_demo);
+      root.appendChild(safe('div', 'empty-board', onlyHiddenDemos
+        ? 'Only illustrative patterns are available. Turn on “Show illustrative demo examples” to view them.'
+        : 'No cross-source patterns in fresh cached records. Add current, location-specific signals to reveal gaps.'));
+      return;
+    }
+    for (const item of visibleItems) {
+      const card = safe('article', `gap-card${item.is_demo ? ' demo' : ''}`);
+      const head = safe('div', 'gap-head');
+      const title = safe('h3', 'gap-title', item.title);
+      head.appendChild(title);
+      head.appendChild(safe('span', `gap-kind${item.is_demo ? ' demo' : ''}`, item.kind.replaceAll('_', ' ')));
+      card.appendChild(head);
+      card.appendChild(safe('p', 'gap-summary', item.summary));
+      const evidenceMeta = `${item.evidence_count} matching record(s) · ${item.source_labels} source label(s) shown · ${item.verified_shown_count} verified in shown evidence`;
+      card.appendChild(safe('div', 'gap-meta', evidenceMeta));
+      const next = safe('div', 'gap-next');
+      next.appendChild(safe('strong', '', 'Next check'));
+      next.appendChild(safe('span', '', item.next_step));
+      card.appendChild(next);
+      const evidenceList = safe('div', 'gap-evidence');
+      for (const evidence of item.evidence || []) {
+        const row = safe('div', 'gap-evidence-row');
+        row.appendChild(safe('span', 'gap-evidence-title', evidence.title));
+        const values = [];
+        if (evidence.price_inr_per_tonne != null) values.push(`${currency(evidence.price_inr_per_tonne)}/t`);
+        if (evidence.quantity_tonnes != null) values.push(`${Number(evidence.quantity_tonnes).toLocaleString('en-IN')} t`);
+        row.appendChild(safe('span', 'gap-evidence-source',
+          `${evidence.source_name || 'Unknown source'} · ${evidence.location || 'Location missing'}${values.length ? ` · ${values.join(' · ')}` : ''} · ${evidence.verified ? 'verified' : 'unverified'}`));
+        evidenceList.appendChild(row);
+      }
+      card.appendChild(evidenceList);
+      root.appendChild(card);
+    }
+  }
+
   function renderOperationHistory(events) {
     const root = $('operationHistory'); root.replaceChildren();
     if (!events.length) {
@@ -272,8 +323,9 @@
 
   async function refresh() {
     try {
-      const [health, signals, opportunities, calibration] = await Promise.all([
+      const [health, signals, opportunities, calibration, gapsResult] = await Promise.all([
         api('/health'), api('/signals?limit=200'), api('/arbitrage/scan?limit=30'), api('/calibration-stats'),
+        api('/gaps').then((data) => ({ data }), (error) => ({ error })),
       ]);
       $('systemState').innerHTML = '<i class="good"></i> SYSTEM READY';
       adminAuthRequired = Boolean(health.admin_auth_required);
@@ -281,7 +333,10 @@
       $('signalCount').textContent = signals.count;
       cachedSignals = signals.signals || [];
       cachedOpportunities = opportunities.opportunities || [];
+      cachedGaps = gapsResult.data?.gaps || [];
+      gapsError = gapsResult.error || null;
       drawSignals(cachedSignals); drawOpportunities(cachedOpportunities); renderCalibration(calibration);
+      drawGaps(cachedGaps, gapsError);
       const accessNotice = adminAuthRequired
         ? 'Admin-key protection is enabled.'
         : 'PUBLIC ACCESS: anyone can submit and change records, run scans, and trigger harvests. Do not enter sensitive information.';
@@ -320,6 +375,7 @@
   $('includeDemoData').addEventListener('change', () => {
     drawOpportunities(cachedOpportunities);
     drawSignals(cachedSignals);
+    drawGaps(cachedGaps, gapsError);
   });
   ['districtFilter', 'commodityFilter'].forEach((id) => $(id).addEventListener('input', () => drawSignals(cachedSignals)));
   ['signalTypeFilter', 'signalStatusFilter'].forEach((id) => $(id).addEventListener('change', () => drawSignals(cachedSignals)));

@@ -23,6 +23,7 @@
 
       <nav class="dashboard-tabs" role="tablist" aria-label="Market intelligence views">
         <button class="dashboard-tab active" id="tabOpportunities" type="button" role="tab" aria-selected="true" aria-controls="opportunityView">Opportunities</button>
+        <button class="dashboard-tab" id="tabGaps" type="button" role="tab" aria-selected="false" aria-controls="gapsView">Cross-source gaps</button>
         <button class="dashboard-tab" id="tabSignals" type="button" role="tab" aria-selected="false" aria-controls="signalsView">Signals</button>
         <button class="dashboard-tab" id="tabData" type="button" role="tab" aria-selected="false" aria-controls="dataView">Add data</button>
       </nav>
@@ -32,6 +33,13 @@
       <section class="dashboard-view" id="opportunityView" role="tabpanel" aria-labelledby="tabOpportunities">
         <section class="toolbar"><div><span class="section-id">OPPORTUNITY BOARD</span><h2>Cross-market spreads</h2><p>Saved calculations only. A scan recalculates from cached signals.</p></div><div class="toolbar-actions"><button class="primary-button" id="scanButton" type="button">Run friction scan <span>↗</span></button></div></section>
         <section class="opportunity-grid" id="opportunities"><div class="loading-card"><span class="loader"></span><span>Loading saved opportunities…</span></div></section>
+      </section>
+
+      <section class="dashboard-view" id="gapsView" role="tabpanel" aria-labelledby="tabGaps" hidden>
+        <section class="panel gaps-panel">
+          <div class="panel-head"><div><span class="section-id">CROSS-SOURCE PATTERNS</span><h2>Gaps worth checking</h2><p class="panel-copy">Rule-based links across fresh cached signals. Patterns are leads, not verified deals; missing counterparts mean they were not found in this cache.</p></div><span id="gapCount" class="signal-results-count"></span></div>
+          <div id="gapsList" class="gaps-list"><div class="loading-card"><span class="loader"></span><span>Checking recent signals for gaps…</span></div></div>
+        </section>
       </section>
 
       <section class="dashboard-view" id="signalsView" role="tabpanel" aria-labelledby="tabSignals" hidden>

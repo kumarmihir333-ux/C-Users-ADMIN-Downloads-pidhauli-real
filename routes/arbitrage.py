@@ -17,6 +17,7 @@ from arbitrage_os.engine.cross_domain_matcher import (
     QUOTE_SIGNAL_TYPES, build_opportunities, cached_opportunities, opportunity_output,
     signal_is_fresh, signal_snapshot,
 )
+from arbitrage_os.engine.gap_analysis import analyze_signal_gaps
 from arbitrage_os.engine.friction_auditor import audit_opportunities
 from arbitrage_os.engine.self_learner import calibration_stats, record_outcome
 from arbitrage_os.ingestion.public_harvesters import harvest_public_signals
@@ -124,6 +125,29 @@ def signals():
     except Exception:
         logger.exception("Could not read cached market signals")
         return jsonify({"error": "Cached market signals are unavailable."}), 503
+
+
+@arbitrage.get("/gaps")
+@limiter.limit("30 per minute")
+def cross_source_gaps():
+    try:
+        with SessionLocal() as session:
+            signals = session.query(MarketSignal).order_by(
+                MarketSignal.created_at.desc()
+            ).limit(500).all()
+            gaps = analyze_signal_gaps(signals)
+        return jsonify({
+            "gaps": gaps,
+            "count": len(gaps),
+            "cached": True,
+            "notice": (
+                "Rule-based patterns from fresh cached records only. "
+                "A missing counterpart means it was not found in this cache."
+            ),
+        })
+    except Exception:
+        logger.exception("Could not analyze cross-source signal gaps")
+        return jsonify({"error": "Cross-source gap analysis is unavailable."}), 503
 
 
 @arbitrage.post("/signals/<signal_id>/verify")
