@@ -6,6 +6,7 @@ import httpx
 
 from arbitrage_os.ingestion.public_harvesters import (
     _allowed_by_robots,
+    _get,
     harvest_public_signals,
     _parse_html_tables,
     _safe_public_https_url,
@@ -165,6 +166,31 @@ class PublicPageScraperTests(unittest.TestCase):
         allowed, delay = asyncio.run(check())
         self.assertFalse(allowed)
         self.assertEqual(delay, 0)
+
+    def test_http_fetch_retries_once_after_a_transient_server_error(self):
+        async def check():
+            attempts = []
+
+            async def respond(request):
+                attempts.append(request)
+                status = 503 if len(attempts) == 1 else 200
+                return httpx.Response(status, content=b"available", request=request)
+
+            transport = httpx.MockTransport(respond)
+            async with httpx.AsyncClient(transport=transport) as client:
+                with patch(
+                    "arbitrage_os.ingestion.public_harvesters.asyncio.sleep",
+                    new_callable=AsyncMock,
+                ) as sleep:
+                    response = await _get(client, "https://example.test/feed.json")
+                    sleep.assert_awaited_once()
+            return response, attempts
+
+        response, attempts = asyncio.run(check())
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.content, b"available")
+        self.assertEqual(len(attempts), 2)
 
 
 if __name__ == "__main__":

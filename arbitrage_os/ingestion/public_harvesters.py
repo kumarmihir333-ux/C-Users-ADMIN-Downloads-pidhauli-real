@@ -254,22 +254,31 @@ def _parse_feed(payload: bytes, source: str, url: str) -> list[dict]:
 
 
 async def _get(client: httpx.AsyncClient, url: str, params: dict | None = None):
-    try:
-        async with client.stream("GET", url, params=params, headers={"User-Agent": USER_AGENT}) as response:
-            response.raise_for_status()
-            content_length = response.headers.get("content-length")
-            if content_length and int(content_length) > 2_000_000:
-                return None
-            chunks, total = [], 0
-            async for chunk in response.aiter_bytes():
-                total += len(chunk)
-                if total > 2_000_000:
+    for attempt in range(2):
+        try:
+            async with client.stream("GET", url, params=params, headers={"User-Agent": USER_AGENT}) as response:
+                if attempt == 0 and (response.status_code == 429 or response.status_code >= 500):
+                    try:
+                        retry_after = min(5.0, max(0.0, float(response.headers.get("retry-after", "1"))))
+                    except ValueError:
+                        retry_after = 1.0
+                    await asyncio.sleep(retry_after)
+                    continue
+                response.raise_for_status()
+                content_length = response.headers.get("content-length")
+                if content_length and int(content_length) > 2_000_000:
                     return None
-                chunks.append(chunk)
-            return httpx.Response(response.status_code, headers=response.headers,
-                                  content=b"".join(chunks), request=response.request)
-    except (httpx.HTTPError, ValueError, TypeError):
-        return None
+                chunks, total = [], 0
+                async for chunk in response.aiter_bytes():
+                    total += len(chunk)
+                    if total > 2_000_000:
+                        return None
+                    chunks.append(chunk)
+                return httpx.Response(response.status_code, headers=response.headers,
+                                      content=b"".join(chunks), request=response.request)
+        except (httpx.HTTPError, ValueError, TypeError):
+            return None
+    return None
 
 
 def _parse_html_tables(payload: bytes, source: dict) -> list[dict]:

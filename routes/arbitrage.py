@@ -21,6 +21,7 @@ from arbitrage_os.engine.gap_analysis import analyze_signal_gaps
 from arbitrage_os.engine.friction_auditor import audit_opportunities
 from arbitrage_os.engine.self_learner import calibration_stats, record_outcome
 from arbitrage_os.ingestion.public_harvesters import harvest_public_signals
+from arbitrage_os.ingestion.storage import store_harvested_signals
 from arbitrage_os.ingestion.universal_ingestor import (
     ALLOWED_MIME_TYPES, GeminiQuotaError, UnsafeInputError, ingest_anything,
 )
@@ -359,18 +360,10 @@ def ingest_route():
 def harvest_all():
     try:
         fetched = asyncio.run(harvest_public_signals())
-        added = 0
         with SessionLocal.begin() as session:
-            for item in fetched:
-                duplicate = session.query(MarketSignal).filter_by(
-                    title=item["title"], source_name=item["source_name"], source_url=item.get("source_url")
-                ).first()
-                if duplicate:
-                    continue
-                session.add(MarketSignal(**item))
-                added += 1
+            counts = store_harvested_signals(session, fetched)
         page_source_count = len(config.configured_public_pages())
-        return jsonify({"harvested": len(fetched), "new_signals": added,
+        return jsonify({"harvested": len(fetched), **counts,
                         "public_html_pages_configured": page_source_count,
                         "sources": ["PIB RSS", "configured RSS/JSON feeds", "configured robots-checked HTML tables",
                                     "data.gov.in Agmarknet (when configured)", "Open-Meteo"],

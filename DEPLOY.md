@@ -70,10 +70,15 @@ Production rate limits use Flask-Limiter with shared Redis. Set
 deploying; the app intentionally refuses per-process memory-only limiting in
 production. See [ARBITRAGE_OS.md](ARBITRAGE_OS.md) for route limits and setup.
 
-Run scheduled harvesting as one dedicated process with
-`python -m arbitrage_os.ingestion.scheduler`. Use shared PostgreSQL for the web
-and scheduler when they run as separate services; do not start APScheduler in
-every Gunicorn worker.
+For paid hosted automation, run scheduled harvesting as one dedicated process
+with `python -m arbitrage_os.ingestion.scheduler`. Use shared PostgreSQL for the
+web and scheduler when they run as separate services; do not start APScheduler
+in every Gunicorn worker. For a no-cost local Windows schedule, configure
+permitted feeds/pages in `.env` and run
+`.\scripts\register_local_harvester.ps1`. It runs every
+`HARVEST_INTERVAL_HOURS` while the current user is signed in; the computer must
+be awake and online. See [ARBITRAGE_OS.md](ARBITRAGE_OS.md) for the source
+allowlist and robots.txt behavior.
 
 ## Download seasonal satellite analysis
 

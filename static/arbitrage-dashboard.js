@@ -398,7 +398,7 @@
   $('harvestButton').addEventListener('click', async () => {
     if (adminAuthRequired && !token()) return openAdmin();
     $('harvestButton').disabled = true;
-    try { const data = await api('/harvest/all', { method: 'POST', headers: headers(true), body: '{}' }); showBanner(`Harvested ${data.harvested} public record(s), ${data.new_signals} new. ${data.notice}`); await refresh(); }
+    try { const data = await api('/harvest/all', { method: 'POST', headers: headers(true), body: '{}' }); showBanner(`Harvested ${data.harvested} public record(s): ${data.new_signals} new, ${data.updated_signals} refreshed, ${data.unchanged_signals} unchanged. ${data.notice}`); await refresh(); }
     catch (error) { toast(error.message); }
     finally { $('harvestButton').disabled = false; }
   });

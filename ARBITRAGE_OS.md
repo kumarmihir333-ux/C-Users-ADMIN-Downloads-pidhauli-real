@@ -17,6 +17,18 @@ python app.py
 
 Open `http://localhost:5000/dashboard`. The first startup creates the arbitrage database and inserts clearly labeled demo market signals and an illustrative spread. Those records are not live offers; they cannot be manually verified or sent as real deal alerts.
 
+### No-cost local harvest schedule
+
+The local Windows option uses Task Scheduler and the existing four-hour interval; it does not require a paid hosting worker. Configure permitted sources once in `.env`, then run:
+
+```powershell
+.\scripts\register_local_harvester.ps1
+```
+
+The task runs only for the current Windows user while signed in, starts missed runs when available, and writes rotating logs to `database/harvester.log`. The computer must be awake and connected for a run to execute. To run a one-time harvest manually, use `python -m arbitrage_os.ingestion.scheduler --once`. To remove the scheduled task, run `.\scripts\register_local_harvester.ps1 -Unregister`.
+
+The task harvests the built-in PIB feed, Open-Meteo forecasts, optional data.gov.in Agmarknet, and only the RSS/JSON feeds and exact HTML table pages configured in `PUBLIC_SOURCE_FEEDS_JSON` and `PUBLIC_SOURCE_PAGES_JSON`. This is not a crawler for every website: only use public sources you are authorized to collect, and the HTML page collector continues to enforce HTTPS and robots.txt. New sources can be added as feed/page configuration when formats fit, or as a connector in `public_harvesters.py` when they need source-specific API logic.
+
 With the default public-access setting, anyone who can reach the site can run scans, harvest configured sources, ingest files or text, verify signals with an HTTPS evidence link, and read/write deal-operation and outcome records. Do not enter confidential data; operator names are self-entered and are not authenticated identities. Set `ADMIN_AUTH_REQUIRED=true` to restore key protection. `scripts/check_rate_limits.py` smoke-checks the public chat limiter:
 
 ```powershell
@@ -53,7 +65,7 @@ The daily Gemini circuit breaker is stored atomically in the existing site SQLit
 - Keep `DATA_DIR` on persistent storage. The arbitrage SQLite database and Gemini-call counter need persistence. For a separate scheduler service or multiple app instances, set `ARBITRAGE_DATABASE_URL` to shared PostgreSQL instead of SQLite.
 - The app trusts one forwarded client address from its hosting reverse proxy. Keep this deployment behind the expected trusted proxy.
 - Configure edge limits/WAF, HTTPS, alerting, and admin-key rotation before public launch.
-- Run one dedicated scheduler with `python -m arbitrage_os.ingestion.scheduler`. Do not start APScheduler in each Gunicorn worker. The job harvests every `HARVEST_INTERVAL_HOURS` and sends Telegram alerts only for manually verified opportunities at or above the 12% net-margin threshold.
+- For a paid hosted deployment, run one dedicated scheduler with `python -m arbitrage_os.ingestion.scheduler` against the same shared database as the web service. Do not start APScheduler in each Gunicorn worker. The job harvests every `HARVEST_INTERVAL_HOURS` and sends Telegram alerts only for manually verified opportunities at or above the 12% net-margin threshold. For a no-cost local schedule, use the Windows Task Scheduler instructions above instead.
 
 ## Data and model behavior
 
@@ -65,6 +77,7 @@ The daily Gemini circuit breaker is stored atomically in the existing site SQLit
 - A backhaul discount is used only when a fresh, manually verified carrier signal matches the corridor and covers the deal quantity. There is no default discount.
 - Bihar-wide coverage means all 38 districts across agriculture/backhaul, auctions, and industrial overstock. Purnia → Patna is one pilot corridor, not the scope limit. The directory recognizes all 38 district names during local text extraction, but route coordinates and weather coverage are currently limited to selected hubs; district-wide freight estimates are not yet production-ready.
 - `/harvest/all` reads PIB RSS, Open-Meteo forecasts for selected hubs, optional data.gov.in resources, and administrator-configured RSS or JSON URLs in `PUBLIC_SOURCE_FEEDS_JSON`. Configure authorized Bihar-relevant endpoints for DGFT, BAANKNET/MSTC, Vahan, FOIS, and NHAI there; these services do not all expose stable public APIs. Harvested reports and forecasts are context, never auto-verified trade offers.
+- Repeated harvests refresh an existing record with the same title/source/URL. Changes to commodity, location, price, quantity, or signal type expire calculations that used the old values and clear any manual verification so the updated record must be checked again.
 - Public HTML tables may be configured as exact URLs in `PUBLIC_SOURCE_PAGES_JSON`, with optional `region`, `signal_type`, `price_unit`, `quantity_unit`, and `field_map` values. For the Bihar-first rollout, configure Bihar-scoped pages with `"region":"Bihar"` unless each row provides a mapped state/region column. The fetcher checks the site's `robots.txt`, uses HTTPS without redirects, limits each page to 2 MB and 100 table rows, and fails closed if robots rules are missing or disallow the page. It does not recursively crawl a site, click through links, or fetch linked PDFs; use the existing manual URL/file ingestion for individual public documents.
 - Example (replace the placeholder with a page you are authorized to access):
   ```json
