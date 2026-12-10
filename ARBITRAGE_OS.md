@@ -9,7 +9,7 @@ python -m pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-Set a random `ADMIN_API_KEY` with at least 32 characters in `.env`. `GEMINI_API_KEY` is optional: the dashboard and seeded example spread work without it, while images, audio, scanned PDF extraction, and Gemini audits need it. Start the existing site as usual:
+`ADMIN_AUTH_REQUIRED` defaults to `false`, so dashboard write actions are currently public and do not need an admin key. Set it to `true` and configure a random `ADMIN_API_KEY` with at least 32 characters to require the key again. `GEMINI_API_KEY` is optional: the dashboard and seeded example spread work without it, while images, audio, scanned PDF extraction, and Gemini audits need it. Start the existing site as usual:
 
 ```powershell
 python app.py
@@ -17,7 +17,7 @@ python app.py
 
 Open `http://localhost:5000/dashboard`. The first startup creates the arbitrage database and inserts clearly labeled demo market signals and an illustrative spread. Those records are not live offers; they cannot be manually verified or sent as real deal alerts.
 
-Enter the admin key in **Admin access** to run scans, harvest configured public sources, ingest files or text, verify signals with an HTTPS evidence link, and record outcomes. The key is stored only in the current browser tab. `scripts/check_rate_limits.py` smoke-checks the public chat limiter:
+With the default public-access setting, anyone who can reach the site can run scans, harvest configured sources, ingest files or text, verify signals with an HTTPS evidence link, and read/write deal-operation and outcome records. Do not enter confidential data; operator names are self-entered and are not authenticated identities. Set `ADMIN_AUTH_REQUIRED=true` to restore key protection. `scripts/check_rate_limits.py` smoke-checks the public chat limiter:
 
 ```powershell
 python scripts/check_rate_limits.py
@@ -32,21 +32,22 @@ python scripts/check_rate_limits.py
 | `GET /signals` | Public | 30/minute per IP | Reads cached signals only |
 | `GET /health` | Public | 30/minute per IP | Local database and integration status |
 | `GET /calibration-stats` | Public | 30/minute per IP | Reads stored EMA calibration and observed outcomes |
-| `POST /arbitrage/scan` | `X-Admin-Key` | 5/minute per IP | Recalculates market spreads and runs the Gemini auditor when available |
-| `POST /ingest/anything` | `X-Admin-Key` | 5/minute per IP | Text, public HTTPS URL, or PDF/JPEG/PNG/WebP/OGG/MPEG/CSV up to 5 MB |
-| `POST /harvest/all` | `X-Admin-Key` | 5/minute per IP | Fetches configured RSS/JSON feeds, robots-checked HTML tables, data.gov.in Agmarknet and Open-Meteo |
-| `POST /log-outcome` | `X-Admin-Key` | 5/minute per IP | Records outcome feedback and updates EMA calibration |
-| `POST /signals/<id>/verify` | `X-Admin-Key` | 5/minute per IP | Records HTTPS evidence and verifies a non-demo signal |
-| `GET/POST /opportunities/<id>/operations` | `X-Admin-Key` | 30/minute per IP | Reads or records field checks, written rates/fee terms, loading and payment events for a current non-demo opportunity |
+| `POST /arbitrage/scan` | Public by default; optional key | 5/minute per IP | Recalculates market spreads and runs the Gemini auditor when available |
+| `POST /ingest/anything` | Public by default; optional key | 5/minute per IP | Text, public HTTPS URL, or PDF/JPEG/PNG/WebP/OGG/MPEG/CSV up to 5 MB |
+| `POST /harvest/all` | Public by default; optional key | 5/minute per IP | Fetches configured RSS/JSON feeds, robots-checked HTML tables, data.gov.in Agmarknet and Open-Meteo |
+| `POST /log-outcome` | Public by default; optional key | 5/minute per IP | Records outcome feedback and updates EMA calibration |
+| `POST /signals/<id>/verify` | Public by default; optional key | 5/minute per IP | Records HTTPS evidence and verifies a non-demo signal |
+| `GET/POST /opportunities/<id>/operations` | Public by default; optional key | 30/minute per IP | Reads or records field checks, written rates/fee terms, loading and payment events for a current non-demo opportunity |
 | `POST /webhook/telegram` | Telegram secret header | 5/minute per IP | Handles Telegram text and inline outcome buttons |
 
-Admin write requests send `X-Admin-Key: <ADMIN_API_KEY>`. Rate-limit and daily Gemini quota responses include JSON and `Retry-After`. CORS allows only `https://pidhauli.in`, `https://www.pidhauli.in`, and `http://localhost` origins including development ports.
+When `ADMIN_AUTH_REQUIRED=true`, write requests send `X-Admin-Key: <ADMIN_API_KEY>`. Rate-limit and daily Gemini quota responses include JSON and `Retry-After`. CORS allows only `https://pidhauli.in`, `https://www.pidhauli.in`, and `http://localhost` origins including development ports; CORS is not an access-control mechanism.
 
 The daily Gemini circuit breaker is stored atomically in the existing site SQLite database. `MAX_DAILY_GEMINI_CALLS` defaults to 250 globally across chat, signal extraction, and scan auditing. When reached, the API returns HTTP 429 with: “Daily AI assistant quota reached. Please check live cached mandi prices or try again tomorrow.”
 
 ## Production configuration
 
-- Set strong, separate `FLASK_SECRET_KEY` and `ADMIN_API_KEY` secrets. Never commit `.env`.
+- Public write access is enabled by default for this temporary mode. Anyone can modify records and trigger configured operations; retain rate limits, do not store sensitive data, and set `ADMIN_AUTH_REQUIRED=true` before using the site for trusted or confidential workflows.
+- Set a strong `FLASK_SECRET_KEY`. If key protection is enabled, also set a separate `ADMIN_API_KEY` secret. Never commit `.env`.
 - Configure `RATELIMIT_STORAGE_URI` to a shared `redis://` or `rediss://` endpoint. Production startup refuses per-process memory-only limiting; `render.yaml` exposes this as a required secret variable.
 - Keep `DATA_DIR` on persistent storage. The arbitrage SQLite database and Gemini-call counter need persistence. For a separate scheduler service or multiple app instances, set `ARBITRAGE_DATABASE_URL` to shared PostgreSQL instead of SQLite.
 - The app trusts one forwarded client address from its hosting reverse proxy. Keep this deployment behind the expected trusted proxy.

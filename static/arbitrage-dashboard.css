@@ -22,3 +22,23 @@
 .calibration-details[open] summary{margin-bottom:10px}
 @media(max-width:900px){.signal-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.dashboard-tabs{margin-top:12px}.dashboard-tab{flex:1;padding:10px 6px;font-size:9px}.signal-filters{grid-template-columns:1fr 1fr}.dashboard-view{min-height:120px}.demo-toggle{margin-top:2px}}
+@media(max-width:620px){
+  .app-shell{display:block;min-height:100vh}
+  .rail{display:none}
+  .main{max-width:none;min-width:0;padding:0 16px}
+  .hero{display:block;padding:25px 0 21px;min-height:0}
+  .hero-art{display:none}
+  .hero h1{font-size:clamp(34px,10vw,40px);letter-spacing:-1.6px}
+  .hero p{max-width:100%;font-size:11px}
+  .header{gap:8px}
+  .header-right{gap:8px}
+  .crumb{font-size:7px;letter-spacing:.7px}
+  .signal-row{grid-template-columns:minmax(0,1fr) auto;gap:5px 8px;padding:12px 0}
+  .signal-row>.signal-title{grid-column:1;grid-row:1}
+  .signal-row>.signal-type{grid-column:1;grid-row:2}
+  .signal-row>.signal-source{display:none}
+  .signal-row>div:last-child{grid-column:2;grid-row:1 / span 2;text-align:right}
+  .signal-row .signal-price{font-size:8px}
+  .signals-panel>.panel-head{align-items:center}
+  .signals-panel .panel-copy{max-width:220px}
+}

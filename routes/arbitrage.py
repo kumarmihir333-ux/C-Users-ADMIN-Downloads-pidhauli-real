@@ -28,7 +28,7 @@ from arbitrage_os.models import (
 )
 from arbitrage_os.schemas import DealOperationsInput, OutcomeInput
 from arbitrage_os.seed import network_data, seed_demo_signals
-from security_controls import gemini_quota_response, require_admin
+from security_controls import admin_auth_required, gemini_quota_response, require_admin
 
 logger = logging.getLogger(__name__)
 arbitrage = Blueprint("arbitrage", __name__)
@@ -105,6 +105,7 @@ def health():
             stats = calibration_stats(session)
         return jsonify({"status": "ok", "database": "connected", "signals": signal_count,
                         "cached_opportunities": cached_count,
+                        "admin_auth_required": admin_auth_required(),
                         "gemini_configured": bool(config.GEMINI_API_KEY),
                         "telegram_configured": bool(config.TELEGRAM_BOT_TOKEN and config.TELEGRAM_CHAT_ID),
                         "calibration": stats})

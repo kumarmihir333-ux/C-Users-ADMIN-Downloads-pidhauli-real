@@ -21,7 +21,10 @@ class DealOperationsTests(unittest.TestCase):
         self.session_factory = sessionmaker(bind=self.engine, expire_on_commit=False)
         self.original_session_factory = arbitrage_routes.SessionLocal
         arbitrage_routes.SessionLocal = self.session_factory
-        self.env_patch = patch.dict(os.environ, {"ADMIN_API_KEY": ADMIN_KEY})
+        self.env_patch = patch.dict(os.environ, {
+            "ADMIN_API_KEY": ADMIN_KEY,
+            "ADMIN_AUTH_REQUIRED": "true",
+        })
         self.env_patch.start()
         self.client = app.test_client()
         self.opportunity_id = self.add_opportunity()
@@ -105,6 +108,18 @@ class DealOperationsTests(unittest.TestCase):
         self.assertEqual(payload["case"]["terms_reference"], "RATE-MZ-001")
         self.assertEqual(len(payload["events"]), 3)
         self.assertEqual(payload["events"][0]["snapshot"]["broker_fee_payer"], "seller")
+
+    def test_operations_are_public_when_admin_auth_is_disabled(self):
+        url = f"/opportunities/{self.opportunity_id}/operations"
+        with patch.dict(os.environ, {"ADMIN_AUTH_REQUIRED": "false"}):
+            read_response = self.client.get(url)
+            write_response = self.client.post(url, json={
+                "event_type": "stock_check", "operator_name": "Visitor",
+                "party": "seller", "stage": "stock_verified",
+                "verified_stock_tonnes": 12, "note": "Public-mode access test.",
+            })
+        self.assertEqual(read_response.status_code, 200)
+        self.assertEqual(write_response.status_code, 201)
 
     def test_terms_confirmation_requires_rates_and_written_fee_payer(self):
         url = f"/opportunities/{self.opportunity_id}/operations"

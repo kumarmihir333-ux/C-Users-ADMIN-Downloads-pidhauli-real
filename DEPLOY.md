@@ -58,10 +58,12 @@ is sent only after the visitor reviews and submits it.
 
 ## Enable the market intelligence dashboard
 
-The cross-market workspace is available at `/dashboard`. Configure a strong,
-unique `ADMIN_API_KEY`; operators use it for ingestion, harvests, scans, signal
-verification, and outcome logging. `MAX_DAILY_GEMINI_CALLS` controls the global
-Gemini request budget.
+The cross-market workspace is available at `/dashboard`. Dashboard write
+actions are public when `ADMIN_AUTH_REQUIRED` is unset or `false`, which is
+the current temporary mode; anyone can submit or change records and trigger
+harvests/scans. Set `ADMIN_AUTH_REQUIRED=true` and configure a strong, unique
+`ADMIN_API_KEY` to require operator access. `MAX_DAILY_GEMINI_CALLS` controls
+the global Gemini request budget.
 
 Production rate limits use Flask-Limiter with shared Redis. Set
 `RATELIMIT_STORAGE_URI` in Render to a `rediss://` connection URL before

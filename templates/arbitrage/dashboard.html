@@ -11,7 +11,7 @@
   <div class="app-shell">
     <aside class="rail"><a class="brand" href="/" aria-label="Back to Pidhauli">P</a><div class="rail-rule"></div><a class="rail-link active" href="/dashboard" title="Command center">⌂</a><a class="rail-link" href="/" title="Field map">⌖</a><div class="rail-bottom"><span class="rail-sun">✳</span><span>BIHAR · IN</span></div></aside>
     <main class="main">
-      <header class="header"><div class="crumb"><a href="/">PIDHAULI</a><span>/</span><b>MARKET INTELLIGENCE</b></div><div class="header-right"><span class="live-indicator" id="systemState"><i></i> CONNECTING</span><button id="adminOpen" class="key-button" type="button">Admin access <span>⌘</span></button></div></header>
+      <header class="header"><div class="crumb"><a href="/">PIDHAULI</a><span>/</span><b>MARKET INTELLIGENCE</b></div><div class="header-right"><span class="live-indicator" id="systemState"><i></i> CONNECTING</span><button id="adminOpen" class="key-button" type="button" hidden>Admin access <span>⌘</span></button></div></header>
       <section class="hero"><div><div class="eyebrow"><span></span> BIHAR · MARKET INTELLIGENCE</div><h1>Friction &amp; <em>opportunity.</em></h1><p>Find actionable supply-to-demand spreads across Bihar. Every margin is a planning estimate until quotes, stock, and route costs are verified.</p></div><div class="hero-art" aria-hidden="true"><span class="art-sun">☼</span><span class="art-line"></span><span class="art-dot one"></span><span class="art-dot two"></span><span class="art-dot three"></span><span class="art-caption">SUPPLY → ROUTE → DEMAND</span></div></section>
 
       <section class="metrics" aria-label="Calibration overview">
@@ -30,7 +30,7 @@
       <div class="notice" id="banner" role="status" hidden></div>
 
       <section class="dashboard-view" id="opportunityView" role="tabpanel" aria-labelledby="tabOpportunities">
-        <section class="toolbar"><div><span class="section-id">OPPORTUNITY BOARD</span><h2>Cross-market spreads</h2><p>Saved calculations only. Refresh analysis requires admin access.</p></div><div class="toolbar-actions"><button class="primary-button" id="scanButton" type="button">Run friction scan <span>↗</span></button></div></section>
+        <section class="toolbar"><div><span class="section-id">OPPORTUNITY BOARD</span><h2>Cross-market spreads</h2><p>Saved calculations only. A scan recalculates from cached signals.</p></div><div class="toolbar-actions"><button class="primary-button" id="scanButton" type="button">Run friction scan <span>↗</span></button></div></section>
         <section class="opportunity-grid" id="opportunities"><div class="loading-card"><span class="loader"></span><span>Loading saved opportunities…</span></div></section>
       </section>
 
@@ -62,7 +62,7 @@
   </div>
 
   <dialog id="operationsDialog" class="operations-dialog">
-    <div class="dialog-head"><span class="section-id">DEAL OPERATIONS · ADMIN ONLY</span><button class="close" id="operationsClose" type="button" aria-label="Close">×</button></div>
+    <div class="dialog-head"><span class="section-id">DEAL OPERATIONS</span><button class="close" id="operationsClose" type="button" aria-label="Close">×</button></div>
     <h2 id="operationsTitle">Deal operations</h2>
     <p id="operationsSummary">Record field checks, agreed terms, and payment progress.</p>
     <form id="operationsForm">
@@ -91,7 +91,7 @@
     <section class="operation-history"><h3>Recent audit history</h3><div id="operationHistory" class="operation-history-list"></div></section>
   </dialog>
 
-  <dialog id="adminDialog"><form method="dialog" id="adminForm"><div class="dialog-head"><span class="section-id">OPERATOR ACCESS</span><button class="close" value="cancel" aria-label="Close">×</button></div><h2>Admin key</h2><p>Enter the server’s ADMIN_API_KEY for ingestion, harvesting, scans, outcome logging, and deal operations. Stored for this tab only.</p><input id="adminKey" type="password" autocomplete="off" placeholder="X-Admin-Key"><div class="dialog-actions"><button class="quiet-button" type="button" id="clearAdmin">Clear key</button><button class="primary-button" value="save">Save for this tab <span>↗</span></button></div></form></dialog>
+  <dialog id="adminDialog"><form method="dialog" id="adminForm"><div class="dialog-head"><span class="section-id">OPERATOR ACCESS</span><button class="close" value="cancel" aria-label="Close">×</button></div><h2>Admin key</h2><p>Enter the server’s ADMIN_API_KEY. Stored for this tab only when key protection is enabled.</p><input id="adminKey" type="password" autocomplete="off" placeholder="X-Admin-Key"><div class="dialog-actions"><button class="quiet-button" type="button" id="clearAdmin">Clear key</button><button class="primary-button" value="save">Save for this tab <span>↗</span></button></div></form></dialog>
   <script src="{{ url_for('static', filename='arbitrage-dashboard.js') }}" defer></script>
 </body>
 </html>

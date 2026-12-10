@@ -4,6 +4,7 @@
   const quoteTypes = new Set(['surplus_supply', 'supply_offer', 'deficit_buyer', 'buyer_demand', 'demand_offer', 'backhaul_capacity', 'market_price']);
   const token = () => sessionStorage.getItem(KEY_NAME) || '';
   const headers = (json = false) => ({ ...(json ? { 'Content-Type': 'application/json' } : {}), ...(token() ? { 'X-Admin-Key': token() } : {}) });
+  let adminAuthRequired = false;
   let cachedSignals = [];
   let cachedOpportunities = [];
 
@@ -69,7 +70,7 @@
       const wa = safe('a', '', 'Share deal card ↗'); wa.href = `https://wa.me/?text=${encodeURIComponent(`${item.title}\n${item.origin} → ${item.destination}\nEstimated trade surplus ${currency(item.trade_surplus_after_fee_inr ?? item.net_profit_inr)} · broker fee ${currency(item.broker_fee_estimate_inr)}\nPlanning estimate only; verify all inputs.`)}`; wa.target = '_blank'; wa.rel = 'noopener noreferrer'; actions.appendChild(wa);
       const feedback = safe('button', 'feedback', 'Report outcome'); feedback.type = 'button';
       feedback.addEventListener('click', async () => {
-        if (!token()) return openAdmin();
+        if (adminAuthRequired && !token()) return openAdmin();
         const choice = window.prompt('Enter outcome: closed, fake_price, high_freight, or rejected');
         if (!['closed', 'fake_price', 'high_freight', 'rejected'].includes(choice)) return;
         const note = window.prompt('Optional note or actual price/freight details (up to 3000 characters):') || '';
@@ -128,9 +129,9 @@
       end.appendChild(safe('span', `signal-status ${item.is_demo ? '' : (staleQuote ? 'stale' : (item.verified ? 'verified' : ''))}`, item.is_demo ? 'DEMO' : (staleQuote ? 'STALE' : (item.verified ? 'VERIFIED' : 'REVIEW'))));
       if (item.price_inr_per_tonne) end.appendChild(safe('div', 'signal-price', `${currency(item.price_inr_per_tonne)}/t`));
       if (!item.verified && !item.is_demo && !staleQuote) {
-        const verify = safe('button', 'feedback', 'Verify'); verify.type = 'button'; verify.title = 'Requires admin key and HTTPS evidence';
+        const verify = safe('button', 'feedback', 'Verify'); verify.type = 'button'; verify.title = 'Records the supplied HTTPS evidence URL; independently check the source.';
         verify.addEventListener('click', async () => {
-          if (!token()) return openAdmin();
+          if (adminAuthRequired && !token()) return openAdmin();
           const evidence = item.source_url || window.prompt('Paste the HTTPS source or verification evidence URL');
           if (!evidence) return;
           const note = window.prompt('Optional verification note') || '';
@@ -169,13 +170,13 @@
   }
 
   async function openDealOperations(item) {
-    if (!token()) return openAdmin();
+    if (adminAuthRequired && !token()) return openAdmin();
     const dialog = $('operationsDialog');
     const form = $('operationsForm');
     form.reset();
     dialog.dataset.opportunityId = item.id;
     $('operationsTitle').textContent = `${item.commodity} · ${item.origin} → ${item.destination}`;
-    $('operationsSummary').textContent = `${Number(item.quantity_tonnes).toLocaleString('en-IN')} t · ${item.verification_status.toUpperCase()} opportunity. Operator names are self-entered; access is controlled only by the shared admin key.`;
+    $('operationsSummary').textContent = `${Number(item.quantity_tonnes).toLocaleString('en-IN')} t · ${item.verification_status.toUpperCase()} opportunity. Operator names are self-entered and are not authenticated identities.`;
     renderOperationHistory([]);
     dialog.showModal();
     try {
@@ -248,7 +249,7 @@
         renderOperationHistory(data.events || []);
         if (data.case) {
           $('operationOperator').value = data.case.assigned_operator || '';
-          $('operationsSummary').textContent = `${data.opportunity.commodity} · ${data.opportunity.origin} → ${data.opportunity.destination} · ${Number(data.opportunity.quantity_tonnes).toLocaleString('en-IN')} t. Current stage: ${data.case.stage.replaceAll('_', ' ')}. Operator names are self-entered; access is controlled only by the shared admin key.`;
+          $('operationsSummary').textContent = `${data.opportunity.commodity} · ${data.opportunity.origin} → ${data.opportunity.destination} · ${Number(data.opportunity.quantity_tonnes).toLocaleString('en-IN')} t. Current stage: ${data.case.stage.replaceAll('_', ' ')}. Operator names are self-entered and are not authenticated identities.`;
         }
       } catch (error) {
         toast(`Saved, but history refresh failed: ${error.message}`);
@@ -275,11 +276,19 @@
         api('/health'), api('/signals?limit=200'), api('/arbitrage/scan?limit=30'), api('/calibration-stats'),
       ]);
       $('systemState').innerHTML = '<i class="good"></i> SYSTEM READY';
+      adminAuthRequired = Boolean(health.admin_auth_required);
+      $('adminOpen').hidden = !adminAuthRequired;
       $('signalCount').textContent = signals.count;
       cachedSignals = signals.signals || [];
       cachedOpportunities = opportunities.opportunities || [];
       drawSignals(cachedSignals); drawOpportunities(cachedOpportunities); renderCalibration(calibration);
-      showBanner(health.gemini_configured ? 'Cached market data. Verify quotes, stock, and freight before acting.' : 'Cached market data. Local cost rules are active; verify quotes, stock, and freight before acting.');
+      const accessNotice = adminAuthRequired
+        ? 'Admin-key protection is enabled.'
+        : 'PUBLIC ACCESS: anyone can submit and change records, run scans, and trigger harvests. Do not enter sensitive information.';
+      const dataNotice = health.gemini_configured
+        ? 'Verify quotes, stock, and freight before acting.'
+        : 'Local cost rules are active; verify quotes, stock, and freight before acting.';
+      showBanner(`${accessNotice} ${dataNotice}`);
     } catch (error) {
       $('systemState').innerHTML = '<i class="bad"></i> CONNECTION ISSUE';
       $('opportunities').replaceChildren(safe('div', 'empty-board', error.message));
@@ -320,7 +329,7 @@
   $('clearAdmin').addEventListener('click', () => { sessionStorage.removeItem(KEY_NAME); $('adminKey').value = ''; $('adminDialog').close(); toast('Admin key cleared from this tab.'); });
   $('reloadButton').addEventListener('click', refresh);
   $('scanButton').addEventListener('click', async () => {
-    if (!token()) return openAdmin();
+    if (adminAuthRequired && !token()) return openAdmin();
     $('scanButton').disabled = true; $('scanButton').firstChild.textContent = 'Checking friction…';
     try {
       const data = await api('/arbitrage/scan', { method: 'POST', headers: headers(true), body: '{}' });
@@ -331,7 +340,7 @@
     finally { $('scanButton').disabled = false; $('scanButton').firstChild.textContent = 'Run friction scan '; }
   });
   $('harvestButton').addEventListener('click', async () => {
-    if (!token()) return openAdmin();
+    if (adminAuthRequired && !token()) return openAdmin();
     $('harvestButton').disabled = true;
     try { const data = await api('/harvest/all', { method: 'POST', headers: headers(true), body: '{}' }); showBanner(`Harvested ${data.harvested} public record(s), ${data.new_signals} new. ${data.notice}`); await refresh(); }
     catch (error) { toast(error.message); }
@@ -349,7 +358,7 @@
   });
   $('ingestForm').addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (!token()) return openAdmin();
+    if (adminAuthRequired && !token()) return openAdmin();
     const form = new FormData(event.currentTarget);
     if (!form.get('text')?.trim() && !form.get('url')?.trim() && !form.get('file')?.size) return toast('Add text, a public HTTPS URL, or a supported file.');
     try { const result = await api('/ingest/anything', { method: 'POST', headers: headers(), body: form }); toast(result.message || 'Signal ingested for review.'); event.currentTarget.reset(); $('selectedFile').textContent = 'PDF · image · voice · CSV · max 5 MB'; await refresh(); }
