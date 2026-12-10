@@ -1,8 +1,11 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const KEY_NAME = 'pidhauli-arbitrage-admin';
+  const quoteTypes = new Set(['surplus_supply', 'supply_offer', 'deficit_buyer', 'buyer_demand', 'demand_offer', 'backhaul_capacity', 'market_price']);
   const token = () => sessionStorage.getItem(KEY_NAME) || '';
   const headers = (json = false) => ({ ...(json ? { 'Content-Type': 'application/json' } : {}), ...(token() ? { 'X-Admin-Key': token() } : {}) });
+  let cachedSignals = [];
+  let cachedOpportunities = [];
 
   function toast(message, timeout = 5000) {
     let node = document.querySelector('.toast');
@@ -29,11 +32,18 @@
 
   function drawOpportunities(items) {
     const root = $('opportunities'); root.replaceChildren();
-    if (!items.length) {
-      const blank = safe('div', 'empty-board', 'No current opportunities. Ingest fresh seller-supply and buyer-demand quotes, then run a friction scan. First-run demo examples expire with the quote window.');
+    const visibleItems = $('includeDemoData').checked
+      ? items
+      : items.filter((item) => item.verification_status !== 'demo');
+    $('opportunityCount').textContent = visibleItems.length;
+    if (!visibleItems.length) {
+      const message = items.length
+        ? 'Only illustrative examples are available. Turn on “Show illustrative demo examples” to view them.'
+        : 'No current opportunities. Add fresh seller-supply and buyer-demand quotes, then run a friction scan.';
+      const blank = safe('div', 'empty-board', message);
       root.appendChild(blank); return;
     }
-    for (const item of items) {
+    for (const item of visibleItems) {
       const card = safe('article', `op-card ${item.verification_status === 'demo' ? 'demo' : ''}`);
       const head = safe('div', 'op-head');
       const title = safe('div', '');
@@ -80,9 +90,34 @@
 
   function drawSignals(items) {
     const root = $('signalList'); root.replaceChildren();
-    if (!items.length) { root.appendChild(safe('div', 'empty-board', 'No signals in the cache yet. Use the seeded demo signal set or harvest public feeds.')); return; }
-    const quoteTypes = new Set(['surplus_supply', 'supply_offer', 'deficit_buyer', 'buyer_demand', 'demand_offer', 'backhaul_capacity', 'market_price']);
-    for (const item of items.slice(0, 30)) {
+    const district = $('districtFilter').value.trim().toLocaleLowerCase();
+    const commodity = $('commodityFilter').value.trim().toLocaleLowerCase();
+    const type = $('signalTypeFilter').value;
+    const status = $('signalStatusFilter').value;
+    const filtered = items.filter((item) => {
+      if (!$('includeDemoData').checked && item.is_demo) return false;
+      if (district && !(item.location || '').toLocaleLowerCase().includes(district)) return false;
+      if (commodity && !(item.commodity || '').toLocaleLowerCase().includes(commodity)) return false;
+      if (type && item.signal_type !== type) return false;
+      const stale = quoteTypes.has(item.signal_type) && !item.is_fresh;
+      if (status === 'fresh' && (!quoteTypes.has(item.signal_type) || stale)) return false;
+      if (status === 'stale' && !stale) return false;
+      if (status === 'verified' && !item.verified) return false;
+      if (status === 'review' && (item.verified || stale || item.is_demo)) return false;
+      return true;
+    });
+    $('signalResultsCount').textContent = `${filtered.length} matching · ${items.length} cached records`;
+    if (!filtered.length) {
+      const onlyHiddenDemos = items.length && !$('includeDemoData').checked
+        && items.every((item) => item.is_demo);
+      const message = onlyHiddenDemos
+        ? 'Only illustrative demo records are cached. Turn on “Show illustrative demo examples” to view them.'
+        : items.length ? 'No signals match these filters.'
+        : 'No cached signals yet. Use Add data to harvest configured sources or submit a record.';
+      root.appendChild(safe('div', 'empty-board', message));
+      return;
+    }
+    for (const item of filtered) {
       const staleQuote = quoteTypes.has(item.signal_type) && !item.is_fresh;
       const row = safe('article', 'signal-row');
       const title = safe('div', ''); title.appendChild(safe('div', 'signal-title', item.title));
@@ -237,20 +272,48 @@
   async function refresh() {
     try {
       const [health, signals, opportunities, calibration] = await Promise.all([
-        api('/health'), api('/signals?limit=60'), api('/arbitrage/scan?limit=30'), api('/calibration-stats'),
+        api('/health'), api('/signals?limit=200'), api('/arbitrage/scan?limit=30'), api('/calibration-stats'),
       ]);
       $('systemState').innerHTML = '<i class="good"></i> SYSTEM READY';
       $('signalCount').textContent = signals.count;
-      $('opportunityCount').textContent = opportunities.count;
-      drawSignals(signals.signals || []); drawOpportunities(opportunities.opportunities || []); renderCalibration(calibration);
-      const demoCount = (opportunities.opportunities || []).filter((item) => item.verification_status === 'demo').length;
-      showBanner(demoCount ? `${demoCount} illustrative scenario(s) shown. Values and margins are placeholders, not live market offers or verified freight. Confirm all inputs before acting.` : health.gemini_configured ? 'Market reads are served from cache. Admin-only actions refresh sources and analysis.' : 'Analysis runs with local cost rules because no Gemini key is configured.');
+      cachedSignals = signals.signals || [];
+      cachedOpportunities = opportunities.opportunities || [];
+      drawSignals(cachedSignals); drawOpportunities(cachedOpportunities); renderCalibration(calibration);
+      showBanner(health.gemini_configured ? 'Cached market data. Verify quotes, stock, and freight before acting.' : 'Cached market data. Local cost rules are active; verify quotes, stock, and freight before acting.');
     } catch (error) {
       $('systemState').innerHTML = '<i class="bad"></i> CONNECTION ISSUE';
       $('opportunities').replaceChildren(safe('div', 'empty-board', error.message));
     }
   }
   function showBanner(text) { const node = $('banner'); node.textContent = text; node.hidden = false; }
+  function activateTab(tab) {
+    document.querySelectorAll('.dashboard-tab').forEach((item) => {
+      const selected = item === tab;
+      item.classList.toggle('active', selected);
+      item.setAttribute('aria-selected', String(selected));
+      item.tabIndex = selected ? 0 : -1;
+      $(item.getAttribute('aria-controls')).hidden = !selected;
+    });
+  }
+  const tabs = [...document.querySelectorAll('.dashboard-tab')];
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => activateTab(tab));
+    tab.addEventListener('keydown', (event) => {
+      const next = event.key === 'ArrowRight' ? (index + 1) % tabs.length
+        : event.key === 'ArrowLeft' ? (index + tabs.length - 1) % tabs.length
+          : event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : -1;
+      if (next < 0) return;
+      event.preventDefault();
+      tabs[next].focus();
+      activateTab(tabs[next]);
+    });
+  });
+  $('includeDemoData').addEventListener('change', () => {
+    drawOpportunities(cachedOpportunities);
+    drawSignals(cachedSignals);
+  });
+  ['districtFilter', 'commodityFilter'].forEach((id) => $(id).addEventListener('input', () => drawSignals(cachedSignals)));
+  ['signalTypeFilter', 'signalStatusFilter'].forEach((id) => $(id).addEventListener('change', () => drawSignals(cachedSignals)));
   function openAdmin() { $('adminKey').value = token(); $('adminDialog').showModal(); }
   $('adminOpen').addEventListener('click', openAdmin);
   $('adminForm').addEventListener('submit', () => { const value = $('adminKey').value.trim(); if (value) sessionStorage.setItem(KEY_NAME, value); });

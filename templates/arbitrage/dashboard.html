@@ -12,7 +12,7 @@
     <aside class="rail"><a class="brand" href="/" aria-label="Back to Pidhauli">P</a><div class="rail-rule"></div><a class="rail-link active" href="/dashboard" title="Command center">⌂</a><a class="rail-link" href="/" title="Field map">⌖</a><div class="rail-bottom"><span class="rail-sun">✳</span><span>BIHAR · IN</span></div></aside>
     <main class="main">
       <header class="header"><div class="crumb"><a href="/">PIDHAULI</a><span>/</span><b>MARKET INTELLIGENCE</b></div><div class="header-right"><span class="live-indicator" id="systemState"><i></i> CONNECTING</span><button id="adminOpen" class="key-button" type="button">Admin access <span>⌘</span></button></div></header>
-      <section class="hero"><div><div class="eyebrow"><span></span> EASTERN INDIA · CROSS-MARKET SIGNALS</div><h1>Friction &amp; <em>opportunity.</em></h1><p>Connect supply, buyer demand, backhaul capacity, policy shifts, and weather context. Every margin is a planning estimate until verified.</p></div><div class="hero-art" aria-hidden="true"><span class="art-sun">☼</span><span class="art-line"></span><span class="art-dot one"></span><span class="art-dot two"></span><span class="art-dot three"></span><span class="art-caption">SUPPLY → ROUTE → DEMAND</span></div></section>
+      <section class="hero"><div><div class="eyebrow"><span></span> BIHAR · MARKET INTELLIGENCE</div><h1>Friction &amp; <em>opportunity.</em></h1><p>Find actionable supply-to-demand spreads across Bihar. Every margin is a planning estimate until quotes, stock, and route costs are verified.</p></div><div class="hero-art" aria-hidden="true"><span class="art-sun">☼</span><span class="art-line"></span><span class="art-dot one"></span><span class="art-dot two"></span><span class="art-dot three"></span><span class="art-caption">SUPPLY → ROUTE → DEMAND</span></div></section>
 
       <section class="metrics" aria-label="Calibration overview">
         <article class="metric"><span class="metric-label">MARKET SIGNALS</span><strong id="signalCount">—</strong><small>cached records</small></article>
@@ -21,18 +21,42 @@
         <article class="metric"><span class="metric-label">FAVORABLE CLOSE RATE</span><strong id="accuracy">—</strong><small>directional · small samples</small></article>
       </section>
 
-      <section class="toolbar"><div><span class="section-id">01 / OPPORTUNITY BOARD</span><h2>Cross-market spreads</h2><p>Public view uses saved calculations. Refresh analysis requires admin access.</p></div><div class="toolbar-actions"><button class="quiet-button" id="harvestButton" type="button">↻ Harvest sources</button><button class="primary-button" id="scanButton" type="button">Run friction scan <span>↗</span></button></div></section>
+      <nav class="dashboard-tabs" role="tablist" aria-label="Market intelligence views">
+        <button class="dashboard-tab active" id="tabOpportunities" type="button" role="tab" aria-selected="true" aria-controls="opportunityView">Opportunities</button>
+        <button class="dashboard-tab" id="tabSignals" type="button" role="tab" aria-selected="false" aria-controls="signalsView">Signals</button>
+        <button class="dashboard-tab" id="tabData" type="button" role="tab" aria-selected="false" aria-controls="dataView">Add data</button>
+      </nav>
+      <label class="demo-toggle"><input id="includeDemoData" type="checkbox"> Show illustrative demo examples</label>
       <div class="notice" id="banner" role="status" hidden></div>
-      <section class="opportunity-grid" id="opportunities"><div class="loading-card"><span class="loader"></span><span>Loading saved opportunities…</span></div></section>
 
-      <section class="lower-grid">
-        <article class="panel ingest-panel"><div class="panel-head"><div><span class="section-id">02 / UNIVERSAL INGEST</span><h2>Bring in a signal</h2></div><span class="panel-sun">✳</span></div><p class="panel-copy">Paste a forwarded note, public HTTPS link, mandi listing, or drop a PDF, image, audio note, or CSV. New submissions stay unverified until reviewed.</p>
-          <form id="ingestForm"><label for="signalText">Text or WhatsApp message</label><textarea id="signalText" name="text" maxlength="8000" placeholder="Paste the offer, demand, policy notice, or local update…"></textarea><label for="signalUrl">Public HTTPS link <span class="muted">optional</span></label><input id="signalUrl" name="url" type="url" placeholder="https://…"><div class="file-row"><label class="file-pick" for="signalFile">＋ Attach supported file</label><input id="signalFile" name="file" type="file" accept="application/pdf,image/jpeg,image/png,image/webp,audio/ogg,audio/mpeg,text/csv"><span id="selectedFile">PDF · image · voice · CSV · max 5 MB</span></div><button class="primary-button full" type="submit">Ingest for review <span>↗</span></button></form>
-        </article>
-        <article class="panel learning-panel"><div class="panel-head"><div><span class="section-id">03 / CLOSED-LOOP CALIBRATION</span><h2>What the system is learning</h2></div><span class="panel-sun">↗</span></div><div class="learning-body"><div class="learning-row"><span>Freight route factors</span><strong id="freightFactors">—</strong></div><div class="learning-row"><span>Source trust scores</span><strong id="sourceScores">—</strong></div><div class="learning-row"><span>Price haircuts</span><strong id="priceHaircuts">—</strong></div><div class="learning-row"><span>Mean price error</span><strong id="marginError">—</strong></div></div><div class="learning-note">Calibration updates when an authorized operator records an outcome. It is a learning aid, not a forecast or a guarantee.</div></article>
+      <section class="dashboard-view" id="opportunityView" role="tabpanel" aria-labelledby="tabOpportunities">
+        <section class="toolbar"><div><span class="section-id">OPPORTUNITY BOARD</span><h2>Cross-market spreads</h2><p>Saved calculations only. Refresh analysis requires admin access.</p></div><div class="toolbar-actions"><button class="primary-button" id="scanButton" type="button">Run friction scan <span>↗</span></button></div></section>
+        <section class="opportunity-grid" id="opportunities"><div class="loading-card"><span class="loader"></span><span>Loading saved opportunities…</span></div></section>
       </section>
 
-      <section class="panel signals-panel"><div class="panel-head"><div><span class="section-id">04 / RECENT SIGNALS</span><h2>Market and context feed</h2></div><button id="reloadButton" class="quiet-button" type="button">Refresh cached view ↻</button></div><div class="signal-list" id="signalList"><div class="loading-card"><span class="loader"></span><span>Loading cached signals…</span></div></div></section>
+      <section class="dashboard-view" id="signalsView" role="tabpanel" aria-labelledby="tabSignals" hidden>
+        <section class="panel signals-panel">
+          <div class="panel-head"><div><span class="section-id">CACHED SOURCE RECORDS</span><h2>Signals</h2><p class="panel-copy">Filter the latest cached records; this view does not fetch live data.</p></div><button id="reloadButton" class="quiet-button" type="button">Refresh ↻</button></div>
+          <div class="signal-filters" aria-label="Filter signals">
+            <label>District<select id="districtFilter"><option value="">All Bihar districts</option>{% for district in bihar_districts %}<option value="{{ district }}">{{ district }}</option>{% endfor %}</select></label>
+            <label>Commodity<input id="commodityFilter" type="search" placeholder="Any commodity"></label>
+            <label>Signal type<select id="signalTypeFilter"><option value="">All types</option><option value="surplus_supply">Seller supply</option><option value="supply_offer">Supply offer</option><option value="deficit_buyer">Buyer demand</option><option value="buyer_demand">Buyer demand</option><option value="demand_offer">Demand offer</option><option value="market_price">Market price</option><option value="auction_asset">Auction lot</option><option value="backhaul_capacity">Backhaul capacity</option><option value="market_update">Market update</option><option value="policy_tailwind">Policy</option><option value="weather_tailwind">Weather</option><option value="rail_tariff">Rail tariff</option><option value="toll_disruption">Toll / road disruption</option><option value="logistics_vehicle_trend">Vehicle trend</option></select></label>
+            <label>Record status<select id="signalStatusFilter"><option value="">All statuses</option><option value="fresh">Fresh quote</option><option value="stale">Stale quote</option><option value="verified">Verified</option><option value="review">Needs review</option></select></label>
+          </div>
+          <div class="signal-results-count" id="signalResultsCount" aria-live="polite"></div>
+          <div class="signal-list" id="signalList"><div class="loading-card"><span class="loader"></span><span>Loading cached signals…</span></div></div>
+        </section>
+      </section>
+
+      <section class="dashboard-view" id="dataView" role="tabpanel" aria-labelledby="tabData" hidden>
+        <section class="toolbar"><div><span class="section-id">SOURCE INTAKE</span><h2>Add or refresh data</h2><p>Harvest configured sources or submit a record for review.</p></div><div class="toolbar-actions"><button class="quiet-button" id="harvestButton" type="button">↻ Harvest sources</button></div></section>
+        <section class="lower-grid">
+        <article class="panel ingest-panel"><div class="panel-head"><div><span class="section-id">MANUAL INGEST</span><h2>Bring in a signal</h2></div><span class="panel-sun">✳</span></div><p class="panel-copy">Paste a forwarded note, public HTTPS link, mandi listing, or drop a PDF, image, audio note, or CSV. New submissions stay unverified until reviewed.</p>
+          <form id="ingestForm"><label for="signalText">Text or WhatsApp message</label><textarea id="signalText" name="text" maxlength="8000" placeholder="Paste the offer, demand, policy notice, or local update…"></textarea><label for="signalUrl">Public HTTPS link <span class="muted">optional</span></label><input id="signalUrl" name="url" type="url" placeholder="https://…"><div class="file-row"><label class="file-pick" for="signalFile">＋ Attach supported file</label><input id="signalFile" name="file" type="file" accept="application/pdf,image/jpeg,image/png,image/webp,audio/ogg,audio/mpeg,text/csv"><span id="selectedFile">PDF · image · voice · CSV · max 5 MB</span></div><button class="primary-button full" type="submit">Ingest for review <span>↗</span></button></form>
+        </article>
+        <details class="panel learning-panel calibration-details"><summary><span class="section-id">CALIBRATION</span><strong>What the system is learning</strong></summary><div class="learning-body"><div class="learning-row"><span>Freight route factors</span><strong id="freightFactors">—</strong></div><div class="learning-row"><span>Source trust scores</span><strong id="sourceScores">—</strong></div><div class="learning-row"><span>Price haircuts</span><strong id="priceHaircuts">—</strong></div><div class="learning-row"><span>Mean price error</span><strong id="marginError">—</strong></div></div><div class="learning-note">Calibration updates when an authorized operator records an outcome. It is a learning aid, not a forecast or a guarantee.</div></details>
+      </section>
+      </section>
       <footer><span>PIDHAULI · MARKET INTELLIGENCE</span><span>Illustrative data is labeled · Verify before acting</span><a href="/">← Return to field map</a></footer>
     </main>
   </div>

@@ -27,7 +27,7 @@ from arbitrage_os.models import (
     ArbitrageOpportunity, DealOperationLog, DealOperationsCase, MarketSignal,
 )
 from arbitrage_os.schemas import DealOperationsInput, OutcomeInput
-from arbitrage_os.seed import seed_demo_signals
+from arbitrage_os.seed import network_data, seed_demo_signals
 from security_controls import gemini_quota_response, require_admin
 
 logger = logging.getLogger(__name__)
@@ -89,7 +89,10 @@ def _is_operable_opportunity(session, opportunity: ArbitrageOpportunity) -> bool
 
 @arbitrage.get("/dashboard")
 def dashboard():
-    return render_template("arbitrage/dashboard.html")
+    return render_template(
+        "arbitrage/dashboard.html",
+        bihar_districts=network_data().get("districts", []),
+    )
 
 
 @arbitrage.get("/health")
