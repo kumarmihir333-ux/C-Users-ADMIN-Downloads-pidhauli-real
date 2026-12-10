@@ -19,8 +19,37 @@
               <button id="checkSatellite" type="button" disabled>Compare seasons</button>
             </div>
             <span id="measureInstructions" role="status">Start measuring, then click corners or press and drag along the field edge.</span>
-            <small class="satellite-privacy">Analysis sends this boundary to Microsoft Planetary Computer and its center/date range to Open-Meteo. This app saves field data only when you choose “Save field + analysis” while signed in.</small>
+            <small class="satellite-privacy">Analysis sends this boundary to Microsoft Planetary Computer and its center/date range to Open-Meteo. The sample pack stays in this browser until you export it.</small>
           </div>
+          <section class="sample-pack" aria-labelledby="samplePackTitle">
+            <div>
+              <strong id="samplePackTitle">Build a Begusarai–Patna field sample</strong>
+              <p>Map a field (up to 200 hectares), label the district and reported crop, then add it to a GeoJSON pack for repeat satellite collection. Packs hold up to 50 fields.</p>
+            </div>
+            <div class="sample-pack-fields">
+              <label>District
+                <select id="sampleDistrict">
+                  <option value="Begusarai">Begusarai</option>
+                  <option value="Patna">Patna</option>
+                </select>
+              </label>
+              <label>Reported crop
+                <select id="sampleCrop">
+                  <option value="unknown">Unknown / not reported</option>
+                  <option value="maize">Maize</option>
+                  <option value="potato">Potato</option>
+                  <option value="other">Other</option>
+                </select>
+              </label>
+            </div>
+            <div class="measure-actions sample-pack-actions">
+              <button id="addSampleField" type="button" disabled>Add mapped field to sample</button>
+              <button id="exportSamplePack" type="button" disabled>Download sample GeoJSON</button>
+              <button id="clearSamplePack" type="button" disabled>Clear browser sample</button>
+            </div>
+            <span id="samplePackStatus" role="status" aria-live="polite">No sample fields saved in this browser.</span>
+            <small class="satellite-privacy">Sample boundaries stay in this browser until exported. Crop labels are user-reported, not satellite-identified. Do not include names, phone numbers, or other personal details.</small>
+          </section>
           <div id="measureResult" class="measure-result" hidden aria-live="polite">
             <div><strong id="areaAcres">0</strong><span>acres</span></div>
             <div><strong id="areaHectares">0</strong><span>hectares</span></div>

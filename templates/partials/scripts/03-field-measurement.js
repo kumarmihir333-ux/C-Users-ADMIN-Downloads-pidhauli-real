@@ -8,6 +8,7 @@
         const finishMeasure = document.querySelector('#finishMeasure');
         const clearMeasure = document.querySelector('#clearMeasure');
         const checkSatellite = document.querySelector('#checkSatellite');
+        const addSampleField = document.querySelector('#addSampleField');
         const measureInstructions = document.querySelector('#measureInstructions');
         const measureResult = document.querySelector('#measureResult');
         const satelliteResult = document.querySelector('#satelliteResult');
@@ -63,6 +64,7 @@
           analysisExportStatus.textContent = '';
           checkSatellite.disabled = true;
           checkSatellite.textContent = 'Compare seasons';
+          addSampleField.disabled = true;
           measureInstructions.textContent = 'Start measuring, then click corners or press and drag along the field edge.';
           startMeasure.textContent = '＋ Measure land';
           undoMeasure.disabled = true;
@@ -181,6 +183,7 @@
           calculateBoundaryArea();
           clearMeasure.disabled = false;
           checkSatellite.disabled = false;
+          addSampleField.disabled = false;
           startMeasure.textContent = '＋ Measure again';
           undoMeasure.disabled = true;
           finishMeasure.disabled = true;

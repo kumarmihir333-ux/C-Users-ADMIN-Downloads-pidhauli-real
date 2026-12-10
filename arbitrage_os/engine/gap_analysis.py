@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from ..models import MarketSignal
 from .cross_domain_matcher import signal_is_fresh
@@ -14,6 +14,9 @@ CONTEXT_TYPES = frozenset({
 })
 JOINABLE_TYPES = QUOTE_TYPES | {"market_price"}
 MIN_BENCHMARK_VARIANCE_PCT = 2
+MIN_MARKET_SPREAD_PCT = 2
+MIN_WEATHER_SPREAD_MM = 5
+MAX_MARKET_OBSERVATION_DELTA_HOURS = 24
 
 
 def _norm(value: str | None) -> str:
@@ -37,7 +40,7 @@ def _evidence(signal: MarketSignal) -> dict:
         "source_name": signal.source_name,
         "price_inr_per_tonne": signal.price_inr_per_tonne,
         "quantity_tonnes": signal.quantity_tonnes,
-        "observed_at": signal.observed_at.isoformat() if signal.observed_at else None,
+        "observed_at": _observed_at(signal).isoformat(),
         "verified": signal.verified,
         "is_demo": signal.is_demo,
     }
@@ -79,6 +82,27 @@ def _location_scope_matches(left: MarketSignal, right: MarketSignal) -> bool:
     return bool(left_region and left_region == right_region)
 
 
+def _weather_forecast(signal: MarketSignal) -> tuple[tuple[str, ...], float] | None:
+    metadata = signal.extra_data
+    if not isinstance(metadata, dict):
+        return None
+    forecast = metadata.get("forecast")
+    if not isinstance(forecast, dict):
+        return None
+    dates = forecast.get("time")
+    if not isinstance(dates, list) or not dates or not all(
+        isinstance(date, str) and date for date in dates
+    ):
+        return None
+    try:
+        rainfall = float(metadata["seven_day_precipitation_mm"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    if rainfall < 0:
+        return None
+    return tuple(dates), rainfall
+
+
 def analyze_signal_gaps(
     signals: list[MarketSignal],
     *,
@@ -92,6 +116,94 @@ def analyze_signal_gaps(
         reverse=True,
     )
     results: list[dict] = []
+
+    market_groups: dict[tuple[bool, str, str], list[MarketSignal]] = {}
+    weather_groups: dict[
+        tuple[bool, str, tuple[str, ...]], list[tuple[MarketSignal, float]]
+    ] = {}
+    for signal in current:
+        if signal.signal_type == "market_price":
+            commodity, region, location = (
+                _norm(signal.commodity), _norm(signal.region), _norm(signal.location)
+            )
+            if (
+                commodity and region and location
+                and signal.price_inr_per_tonne is not None
+                and signal.price_inr_per_tonne > 0
+            ):
+                market_groups.setdefault(
+                    (signal.is_demo, commodity, region), [],
+                ).append(signal)
+        elif signal.signal_type == "weather_tailwind":
+            region = _norm(signal.region)
+            location = _norm(signal.location)
+            forecast = _weather_forecast(signal)
+            if region and location and forecast:
+                dates, rainfall = forecast
+                weather_groups.setdefault(
+                    (signal.is_demo, region, dates), [],
+                ).append((signal, rainfall))
+
+    for (is_demo, _commodity, _region), records in market_groups.items():
+        latest_by_location: dict[str, MarketSignal] = {}
+        for signal in records:
+            latest_by_location.setdefault(_norm(signal.location), signal)
+        locations = list(latest_by_location.values())
+        if len(locations) < 2:
+            continue
+        low = min(locations, key=lambda signal: signal.price_inr_per_tonne or 0)
+        high = max(locations, key=lambda signal: signal.price_inr_per_tonne or 0)
+        if abs(_observed_at(high) - _observed_at(low)) > timedelta(
+            hours=MAX_MARKET_OBSERVATION_DELTA_HOURS
+        ):
+            continue
+        low_price = low.price_inr_per_tonne
+        high_price = high.price_inr_per_tonne
+        if low_price is None or high_price is None:
+            continue
+        spread_pct = (high_price - low_price) / ((high_price + low_price) / 2) * 100
+        if spread_pct < MIN_MARKET_SPREAD_PCT:
+            continue
+        results.append(_gap(
+            "market_reference_dispersion",
+            f"Market references diverge · {low.commodity} · {low.location}–{high.location}",
+            f"Recent cached reference prices differ by {spread_pct:.1f}%: "
+            f"{low.location} is INR {low_price:,.0f}/tonne and "
+            f"{high.location} is INR {high_price:,.0f}/tonne. This is spatial "
+            "price dispersion, not arbitrage profit; grade, market basis, "
+            "observation time, and freight may differ.",
+            "Match grade and market basis, confirm both prices with current sources, "
+            "then check freight and executable buyer/seller terms.",
+            [low, high],
+            is_demo=is_demo,
+        ))
+
+    for (is_demo, _region, dates), records in weather_groups.items():
+        latest_by_location: dict[str, tuple[MarketSignal, float]] = {}
+        for signal, rainfall in records:
+            latest_by_location.setdefault(_norm(signal.location), (signal, rainfall))
+        locations = list(latest_by_location.values())
+        if len(locations) < 2:
+            continue
+        low, high = min(locations, key=lambda row: row[1]), max(
+            locations, key=lambda row: row[1],
+        )
+        spread_mm = high[1] - low[1]
+        if spread_mm < MIN_WEATHER_SPREAD_MM:
+            continue
+        results.append(_gap(
+            "regional_weather_divergence",
+            f"Rainfall forecast diverges · {low[0].location}–{high[0].location}",
+            f"For the same forecast dates ({dates[0]} to {dates[-1]}), "
+            f"cumulative rainfall differs by {spread_mm:.1f} mm: "
+            f"{low[0].location} {low[1]:.1f} mm vs {high[0].location} "
+            f"{high[1]:.1f} mm. This is a forecast contrast, not evidence of "
+            "crop damage, reduced supply, or price movement.",
+            "Check the latest forecast and local field/road conditions; verify "
+            "market and transport signals before changing sourcing or timing.",
+            [low[0], high[0]],
+            is_demo=is_demo,
+        ))
 
     supply_groups: dict[tuple[bool, str, str], list[MarketSignal]] = {}
     buyer_groups: dict[tuple[bool, str, str], list[MarketSignal]] = {}

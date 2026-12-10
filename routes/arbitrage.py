@@ -17,7 +17,6 @@ from arbitrage_os.engine.cross_domain_matcher import (
     QUOTE_SIGNAL_TYPES, build_opportunities, cached_opportunities, opportunity_output,
     signal_is_fresh, signal_snapshot,
 )
-from arbitrage_os.engine.gap_analysis import analyze_signal_gaps
 from arbitrage_os.engine.friction_auditor import audit_opportunities
 from arbitrage_os.engine.self_learner import calibration_stats, record_outcome
 from arbitrage_os.ingestion.public_harvesters import harvest_public_signals
@@ -92,7 +91,7 @@ def _is_operable_opportunity(session, opportunity: ArbitrageOpportunity) -> bool
 @arbitrage.get("/dashboard")
 def dashboard():
     return render_template(
-        "arbitrage/dashboard.html",
+        "arbitrage/collector.html",
         bihar_districts=network_data().get("districts", []),
     )
 
@@ -103,14 +102,12 @@ def health():
     try:
         with SessionLocal() as session:
             signal_count = session.query(MarketSignal).count()
-            cached_count = len(cached_opportunities(session, 1000))
-            stats = calibration_stats(session)
-        return jsonify({"status": "ok", "database": "connected", "signals": signal_count,
-                        "cached_opportunities": cached_count,
-                        "admin_auth_required": admin_auth_required(),
-                        "gemini_configured": bool(config.GEMINI_API_KEY),
-                        "telegram_configured": bool(config.TELEGRAM_BOT_TOKEN and config.TELEGRAM_CHAT_ID),
-                        "calibration": stats})
+        return jsonify({
+            "status": "ok",
+            "database": "connected",
+            "signals": signal_count,
+            "admin_auth_required": admin_auth_required(),
+        })
     except Exception:
         logger.exception("Arbitrage health check failed")
         return jsonify({"status": "degraded", "database": "unavailable"}), 503
@@ -126,29 +123,6 @@ def signals():
     except Exception:
         logger.exception("Could not read cached market signals")
         return jsonify({"error": "Cached market signals are unavailable."}), 503
-
-
-@arbitrage.get("/gaps")
-@limiter.limit("30 per minute")
-def cross_source_gaps():
-    try:
-        with SessionLocal() as session:
-            signals = session.query(MarketSignal).order_by(
-                MarketSignal.created_at.desc()
-            ).limit(500).all()
-            gaps = analyze_signal_gaps(signals)
-        return jsonify({
-            "gaps": gaps,
-            "count": len(gaps),
-            "cached": True,
-            "notice": (
-                "Rule-based patterns from fresh cached records only. "
-                "A missing counterpart means it was not found in this cache."
-            ),
-        })
-    except Exception:
-        logger.exception("Could not analyze cross-source signal gaps")
-        return jsonify({"error": "Cross-source gap analysis is unavailable."}), 503
 
 
 @arbitrage.post("/signals/<signal_id>/verify")

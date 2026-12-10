@@ -5,7 +5,7 @@ import planetary_computer
 import requests
 from pystac_client import Client
 
-from app import PLANETARY_COMPUTER_STAC_URL, app
+PLANETARY_COMPUTER_STAC_URL = 'https://planetarycomputer.microsoft.com/api/stac/v1'
 
 
 def parse_satellite_geometry(payload):

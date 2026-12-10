@@ -20,6 +20,7 @@ DATA_DIR = os.environ.get('DATA_DIR') or os.path.join(BASE_DIR, 'database')
 os.makedirs(DATA_DIR, exist_ok=True)
 DB_PATH = os.path.join(DATA_DIR, 'pidhauli.db')
 SCHEMA_PATH = os.path.join(BASE_DIR, 'database', 'schema.sql')
+SATELLITE_SAMPLE_SCHEMA_PATH = os.path.join(BASE_DIR, 'database', 'satellite_samples.sql')
 PLANETARY_COMPUTER_STAC_URL = 'https://planetarycomputer.microsoft.com/api/stac/v1'
 
 app = Flask(__name__)
@@ -91,6 +92,8 @@ def get_db_connection():
 def init_db():
     conn = get_db_connection()
     with open(SCHEMA_PATH, 'r', encoding='utf-8') as fh:
+        conn.executescript(fh.read())
+    with open(SATELLITE_SAMPLE_SCHEMA_PATH, 'r', encoding='utf-8') as fh:
         conn.executescript(fh.read())
     inquiry_columns = {
         row['name'] for row in conn.execute('PRAGMA table_info(inquiries)').fetchall()

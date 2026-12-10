@@ -1,6 +1,6 @@
-# Pidhauli Market Intelligence
+# Pidhauli Data Collection and Separate Analysis
 
-The arbitrage and market-signal workspace is integrated into the existing Flask site. It uses an isolated SQLAlchemy database (`database/arbitrage.sqlite` by default), so it does not alter the existing Pidhauli tables beyond the shared Gemini daily-usage counter. The dashboard is at `/dashboard` and links back to the field map.
+The Flask website is for collecting, labeling, and reviewing evidence. Its `/dashboard` page links to the field map and the browser-local sample-pack builder; it does not display Ghost Pattern or arbitrage analysis. The separate analysis code remains available for local or cloud runs. Market-signal records use an isolated SQLAlchemy database (`database/arbitrage.sqlite` by default), so they do not alter the existing Pidhauli tables beyond the shared Gemini daily-usage counter.
 
 ## Local setup
 
@@ -37,13 +37,14 @@ python scripts/check_rate_limits.py
 
 ## API routes
 
+The collection page uses source intake, cached-record review, and verification. The separate analysis and operations APIs listed below are not linked from that page.
+
 | Route | Access | Limit | Behavior |
 |---|---|---:|---|
 | `POST /api/chat` | Public | 10/minute and 60/day per IP | Message content max 800 characters; spends one global Gemini call from the daily budget |
 | `GET /arbitrage/scan` | Public | 30/minute per IP | Reads saved calculations only; no scrape or model call |
 | `GET /signals` | Public | 30/minute per IP | Reads cached signals only |
-| `GET /gaps` | Public | 30/minute per IP | Finds explainable patterns and missing join fields in up to 500 recent cached signals; no scrape or model call |
-| `GET /health` | Public | 30/minute per IP | Local database and integration status |
+| `GET /health` | Public | 30/minute per IP | Local database, signal count, and admin-auth status |
 | `GET /calibration-stats` | Public | 30/minute per IP | Reads stored EMA calibration and observed outcomes |
 | `POST /arbitrage/scan` | Public by default; optional key | 5/minute per IP | Recalculates market spreads and runs the Gemini auditor when available |
 | `POST /ingest/anything` | Public by default; optional key | 5/minute per IP | Text, public HTTPS URL, or PDF/JPEG/PNG/WebP/OGG/MPEG/CSV up to 5 MB |
@@ -79,6 +80,7 @@ The daily Gemini circuit breaker is stored atomically in the existing site SQLit
 - `/harvest/all` reads PIB RSS, Open-Meteo forecasts for selected hubs, optional data.gov.in resources, and administrator-configured RSS or JSON URLs in `PUBLIC_SOURCE_FEEDS_JSON`. Configure authorized Bihar-relevant endpoints for DGFT, BAANKNET/MSTC, Vahan, FOIS, and NHAI there; these services do not all expose stable public APIs. Harvested reports and forecasts are context, never auto-verified trade offers.
 - Repeated harvests refresh an existing record with the same title/source/URL. Changes to commodity, location, price, quantity, or signal type expire calculations that used the old values and clear any manual verification so the updated record must be checked again.
 - Public HTML tables may be configured as exact URLs in `PUBLIC_SOURCE_PAGES_JSON`, with optional `region`, `signal_type`, `price_unit`, `quantity_unit`, and `field_map` values. For the Bihar-first rollout, configure Bihar-scoped pages with `"region":"Bihar"` unless each row provides a mapped state/region column. The fetcher checks the site's `robots.txt`, uses HTTPS without redirects, limits each page to 2 MB and 100 table rows, and fails closed if robots rules are missing or disallow the page. It does not recursively crawl a site, click through links, or fetch linked PDFs; use the existing manual URL/file ingestion for individual public documents.
+- The field map's Begusarai–Patna sample builder keeps up to 50 mapped polygons in browser `localStorage` and exports a GeoJSON file; it does not upload field boundaries. Crop labels are user-reported. Run `python -m routes.satellite_sample_collector --input <sample.geojson>` to store Sentinel-2 L2A NDVI observations in `DATA_DIR/pidhauli.db`; repeat with `--watch --interval-hours 24` for a dedicated collector process. Each run inspects up to two latest clear scenes per field by default, excludes scenes above 40% cloud cover, and deduplicates by sample ID and scene ID. Fields are limited to 200 hectares; use a new sample ID if a boundary or crop label changes. NDVI measures greenness only and cannot identify maize/potato or estimate yield. Keep the database on persistent storage and do not ingest private visitor boundaries without explicit permission. The current Render Blueprint starts only the web service; do not run the watcher inside Gunicorn workers. Hosted scheduling needs a dedicated worker and shared persistent database.
 - Example (replace the placeholder with a page you are authorized to access):
   ```json
   [{"name":"Authorized Bihar mandi table","url":"https://your-authorized-source.example/markets","region":"Bihar","signal_type":"market_price","field_map":{"commodity":"Commodity","location":"Market","price_inr_per_quintal":"Modal Price","observed_at":"Date"}}]
@@ -87,10 +89,10 @@ The daily Gemini circuit breaker is stored atomically in the existing site SQLit
 - Site terms still apply even where `robots.txt` allows access. OLX's listing/API paths and several IndiaMART/TradeIndia search or lead paths are disallowed by their current robots rules; do not scrape those paths. Prefer official/licensed APIs or an authorized feed. Public pages without a clear offer/demand type are stored as context, not executable supply or buyer signals.
 - Configured JSON records retain source observation timestamps; the harvester does not make old quotes fresh. Actionable records without a source timestamp are marked stale and excluded until a current, dated quote is ingested. Explicit per-quintal prices are normalized to INR/tonne.
 - Agmarknet mandi prices are normalized from INR/quintal to INR/tonne. A mandi observation alone is never treated as buyer demand. Matching needs distinct supply and buyer-demand signals.
-- The dashboard's Cross-source gaps view applies deterministic rules to up to 500 recent cached records. It highlights unmatched cross-location supply/demand, quote-versus-market-reference differences of at least 2%, local context overlaps, and joinability gaps such as missing commodity, location, price, or quantity. Results exclude stale records, keep demo and live records separate, show their evidence, and are leads for verification—not predicted or confirmed deals. A missing counterpart means only that none was found in the records currently cached.
+- Ghost-pattern rules remain in `arbitrage_os/engine/gap_analysis.py` for separate local/cloud analysis and are not exposed by the website dashboard. They are evidence contrasts, not predicted or confirmed deals; price dispersion is not arbitrage profit, and forecast divergence does not establish crop or price impact.
 - Route calculations use the explicit assumptions in `arbitrage_os/data/eastern_india_network.json`, OSRM when available, and an approximate distance fallback. They cannot know every route rule or current tariff. Confirm route, truck/rake availability, freight, toll, GST, mandi cess, grade, shrinkage, broker fee, insurance, finance, loading/unloading, payment risk, and counterparty.
 - User-submitted signals begin unverified with low trust. Admin evidence is required for verified status. Seeded examples are permanently excluded from verified deal alerts.
 - Gemini extraction and risk review are aids; server-side arithmetic remains authoritative. The auditor cannot upgrade demo data into a real deal. Gemini requests are counted before calls to prevent concurrent usage overshooting the cap.
 - The original request named Gemini 2.5, but those API IDs are retired as of December 1, 2026 and now route to successor models. Defaults use `gemini-3.5-flash-lite` for extraction and `gemini-3.8-flash` for audit. See Google's [model deprecations](https://ai.google.dev/gemini-api/docs/deprecations) and [official Python SDK](https://googleapis.github.io/python-genai/).
 
-This is a discovery and calibration tool, not financial, legal, logistics, or agricultural advice. No seed data is a current quote.
+The website is a data collection and review tool. Separate analysis code is not financial, legal, logistics, or agricultural advice. No seed data is a current quote.

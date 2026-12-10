@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111713"><title>Data Collection · Pidhauli</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='arbitrage-dashboard.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail">
+      <a class="brand" href="/" aria-label="Back to Pidhauli">P</a><div class="rail-rule"></div>
+      <a class="rail-link active" href="/dashboard" title="Data collection">＋</a>
+      <a class="rail-link" href="/" title="Field map">⌖</a>
+      <div class="rail-bottom"><span class="rail-sun">✳</span><span>BIHAR · IN</span></div>
+    </aside>
+    <main class="main">
+      <header class="header">
+        <div class="crumb"><a href="/">PIDHAULI</a><span>/</span><b>DATA COLLECTION</b></div>
+        <div class="header-right">
+          <span class="live-indicator" id="systemState"><i></i> CONNECTING</span>
+          <button id="adminOpen" class="key-button" type="button" hidden>Admin access <span>⌘</span></button>
+        </div>
+      </header>
+      <section class="hero">
+        <div>
+          <div class="eyebrow"><span></span> BIHAR · FIELD EVIDENCE</div>
+          <h1>Collect and label <em>evidence.</em></h1>
+          <p>Bring in source records, field observations, and satellite sample boundaries. Keep source, place, date, and labels attached; new records remain unverified until reviewed.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true"><span class="art-sun">☼</span><span class="art-line"></span><span class="art-dot one"></span><span class="art-dot two"></span><span class="art-dot three"></span><span class="art-caption">COLLECT → LABEL → REVIEW</span></div>
+      </section>
+
+      <nav class="dashboard-tabs" role="tablist" aria-label="Data collection views">
+        <button class="dashboard-tab active" id="tabData" type="button" role="tab" aria-selected="true" aria-controls="dataView">Collect data</button>
+        <button class="dashboard-tab" id="tabSignals" type="button" role="tab" aria-selected="false" aria-controls="signalsView">Review records</button>
+      </nav>
+      <div class="notice" id="banner" role="status" hidden></div>
+
+      <section class="dashboard-view" id="dataView" role="tabpanel" aria-labelledby="tabData">
+        <section class="toolbar">
+          <div><span class="section-id">SOURCE INTAKE</span><h2>Add or refresh data</h2><p>Harvest configured sources or submit evidence for review.</p></div>
+          <div class="toolbar-actions">
+            <a class="quiet-button" href="/">Open field map ↗</a>
+            <button class="primary-button" id="harvestButton" type="button">Harvest sources <span>↻</span></button>
+          </div>
+        </section>
+        <div class="notice" id="collectionNotice">Only submit public or consented information. Avoid personal contact details. Harvested and submitted records are evidence to review, not confirmed facts.</div>
+        <section class="lower-grid">
+          <article class="panel ingest-panel">
+            <div class="panel-head"><div><span class="section-id">MANUAL INGEST</span><h2>Bring in a record</h2></div><span class="panel-sun">✳</span></div>
+            <p class="panel-copy">Paste a source note or public HTTPS link, or attach a PDF, image, audio note, or CSV. New submissions stay unverified until reviewed.</p>
+            <form id="ingestForm">
+              <label for="signalText">Text or field note</label>
+              <textarea id="signalText" name="text" maxlength="8000" placeholder="Include the observation, place, date, crop or commodity, and source…"></textarea>
+              <label for="signalUrl">Public HTTPS source link <span class="muted">optional</span></label>
+              <input id="signalUrl" name="url" type="url" placeholder="https://…">
+              <div class="file-row"><label class="file-pick" for="signalFile">＋ Attach supported file</label><input id="signalFile" name="file" type="file" accept="application/pdf,image/jpeg,image/png,image/webp,audio/ogg,audio/mpeg,text/csv"><span id="selectedFile">PDF · image · voice · CSV · max 5 MB</span></div>
+              <button class="primary-button full" type="submit">Submit for review <span>↗</span></button>
+            </form>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><div><span class="section-id">FIELD SAMPLES</span><h2>Map and label fields</h2></div><span class="panel-sun">⌖</span></div>
+            <p class="panel-copy">Use the field map to draw boundaries and label district and crop. Export a GeoJSON sample pack for the separate Planetary Computer collector.</p>
+            <a class="primary-button full" href="/">Open field map and sample pack <span>↗</span></a>
+            <div class="learning-note">Satellite indices describe vegetation conditions; they do not independently confirm crop type, yield, or ground conditions.</div>
+          </article>
+        </section>
+      </section>
+
+      <section class="dashboard-view" id="signalsView" role="tabpanel" aria-labelledby="tabSignals" hidden>
+        <section class="panel signals-panel">
+          <div class="panel-head"><div><span class="section-id">CACHED SOURCE RECORDS</span><h2>Review and verify records</h2><p class="panel-copy">Browse saved evidence; this view does not fetch live data.</p></div><button id="reloadButton" class="quiet-button" type="button">Refresh ↻</button></div>
+          <div class="signal-filters" aria-label="Filter records">
+            <label>District<select id="districtFilter"><option value="">All Bihar districts</option>{% for district in bihar_districts %}<option value="{{ district }}">{{ district }}</option>{% endfor %}</select></label>
+            <label>Crop / commodity<input id="commodityFilter" type="search" placeholder="Any crop or commodity"></label>
+            <label>Record type<select id="signalTypeFilter"><option value="">All types</option><option value="surplus_supply">Seller supply</option><option value="supply_offer">Supply offer</option><option value="deficit_buyer">Buyer demand</option><option value="buyer_demand">Buyer demand</option><option value="demand_offer">Demand offer</option><option value="market_price">Market price</option><option value="auction_asset">Auction lot</option><option value="backhaul_capacity">Backhaul capacity</option><option value="market_update">Market update</option><option value="policy_tailwind">Policy</option><option value="weather_tailwind">Weather</option><option value="rail_tariff">Rail tariff</option><option value="toll_disruption">Road disruption</option><option value="logistics_vehicle_trend">Vehicle trend</option></select></label>
+            <label>Review status<select id="signalStatusFilter"><option value="">All statuses</option><option value="verified">Verified</option><option value="review">Needs review</option></select></label>
+          </div>
+          <div class="signal-results-count" id="signalResultsCount" aria-live="polite"></div>
+          <div class="signal-list" id="signalList"><div class="loading-card"><span class="loader"></span><span>Loading saved records…</span></div></div>
+        </section>
+      </section>
+      <footer><span>PIDHAULI · DATA COLLECTION</span><span>Unverified records are not confirmed evidence</span><a href="/">← Return to field map</a></footer>
+    </main>
+  </div>
+
+  <dialog id="adminDialog"><form method="dialog" id="adminForm"><div class="dialog-head"><span class="section-id">OPERATOR ACCESS</span><button class="close" value="cancel" aria-label="Close">×</button></div><h2>Admin key</h2><p>Enter the server’s ADMIN_API_KEY. Stored for this tab only when key protection is enabled.</p><input id="adminKey" type="password" autocomplete="off" placeholder="X-Admin-Key"><div class="dialog-actions"><button class="quiet-button" type="button" id="clearAdmin">Clear key</button><button class="primary-button" value="save">Save for this tab <span>↗</span></button></div></form></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="{{ url_for('static', filename='data-collection.js') }}" defer></script>
+</body>
+</html>

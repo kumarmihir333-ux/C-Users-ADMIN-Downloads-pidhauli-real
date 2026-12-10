@@ -129,6 +129,17 @@ h1 { font: 500 clamp(48px, 6.1vw, 84px)/.98 Georgia, serif; letter-spacing: -0.0
 .measure-actions button:hover:not(:disabled) { color: var(--lime); border-color: var(--lime); }
 .measure-actions button:disabled { opacity: .42; cursor: not-allowed; }
 .measure-actions button:disabled:hover { color: #c9d1c0; border-color: #586657; }
+.sample-pack {
+  display: grid; grid-template-columns: minmax(220px, 1fr) minmax(230px, .8fr);
+  gap: 10px 16px; padding: 14px 18px; border-top: 1px solid rgba(255,255,255,.07);
+  background: #19231e; color: #c9d1c0;
+}
+.sample-pack p, #samplePackStatus { margin: 5px 0 0; color: #899487; font-size: 9px; line-height: 1.5; }
+.sample-pack-fields { display: flex; flex-wrap: wrap; gap: 8px; }
+.sample-pack-fields label { display: grid; gap: 4px; color: #9ea6aa; font-size: 9px; }
+.sample-pack-fields select { min-width: 150px; padding: 7px; color: #e4e9e1; background: #141a16; border: 1px solid #586657; }
+.sample-pack-actions { grid-column: 1 / -1; }
+.sample-pack > span, .sample-pack > small { grid-column: 1 / -1; }
 .measure-result {
   display: flex; align-items: center; flex-wrap: wrap; gap: 22px;
   padding: 13px 20px; border-top: 1px solid rgba(255,255,255,0.07);
@@ -317,6 +328,8 @@ h1 { font: 500 clamp(48px, 6.1vw, 84px)/.98 Georgia, serif; letter-spacing: -0.0
   .measure-tools { padding: 10px; }
   .measure-actions { width: 100%; }
   .measure-actions button { min-height: 40px; }
+  .sample-pack { grid-template-columns: 1fr; padding: 12px; }
+  .sample-pack-actions { width: 100%; }
   .map-wrap { height: 340px; }
   .map-footer { flex-direction: column; gap: 6px; line-height: 1.5; overflow-wrap: anywhere; }
   .map-status { left: 10px; right: 10px; bottom: 10px; font-size: 8px; }

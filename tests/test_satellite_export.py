@@ -10,6 +10,14 @@ class SatelliteExportTests(unittest.TestCase):
     def setUp(self):
         self.client = app.test_client()
 
+    def test_field_map_offers_local_sample_pack_controls(self):
+        response = self.client.get("/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b'id="sampleDistrict"', response.data)
+        self.assertIn(b'id="addSampleField"', response.data)
+        self.assertIn(b'id="exportSamplePack"', response.data)
+
     def test_xlsx_download_contains_separate_analysis_sheets(self):
         response = self.client.post('/api/satellite/export.xlsx', json={
             'sheets': [

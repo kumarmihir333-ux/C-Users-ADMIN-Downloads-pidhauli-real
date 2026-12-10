@@ -83,6 +83,69 @@ class GapAnalysisTests(unittest.TestCase):
         self.assertIn("not a confirmed", variance["summary"])
         self.assertEqual(variance["evidence_count"], 2)
 
+    def test_market_reference_dispersion_is_not_reported_as_profit(self):
+        begusarai = self.make_signal(
+            "market_price", location="Begusarai", price=20000,
+            observed_at=self.now - timedelta(hours=2), source_name="Source A",
+        )
+        patna = self.make_signal(
+            "market_price", location="Patna", price=24000,
+            observed_at=self.now - timedelta(hours=1), source_name="Source B",
+        )
+
+        patterns = analyze_signal_gaps([begusarai, patna], now=self.now)
+        dispersion = next(
+            pattern for pattern in patterns
+            if pattern["kind"] == "market_reference_dispersion"
+        )
+
+        self.assertIn("not arbitrage profit", dispersion["summary"])
+        self.assertEqual(dispersion["evidence_count"], 2)
+        self.assertEqual(dispersion["source_labels"], 2)
+        self.assertTrue(all(
+            evidence["observed_at"].endswith("+00:00")
+            for evidence in dispersion["evidence"]
+        ))
+
+    def test_weather_divergence_requires_same_forecast_dates_and_disclaims_impact(self):
+        forecast_dates = ["2026-12-10", "2026-12-11", "2026-12-12"]
+        begusarai = self.make_signal(
+            "weather_tailwind", commodity=None, location="Begusarai", price=None,
+            source_name="Open-Meteo",
+        )
+        begusarai.extra_data = {
+            "forecast": {"time": forecast_dates},
+            "seven_day_precipitation_mm": 10.5,
+        }
+        patna = self.make_signal(
+            "weather_tailwind", commodity=None, location="Patna", price=None,
+            source_name="Open-Meteo",
+        )
+        patna.extra_data = {
+            "forecast": {"time": forecast_dates},
+            "seven_day_precipitation_mm": 0.2,
+        }
+        other_horizon = self.make_signal(
+            "weather_tailwind", commodity=None, location="Muzaffarpur", price=None,
+            source_name="Open-Meteo",
+        )
+        other_horizon.extra_data = {
+            "forecast": {"time": ["2026-12-11", "2026-12-12", "2026-12-13"]},
+            "seven_day_precipitation_mm": 0.1,
+        }
+
+        patterns = analyze_signal_gaps(
+            [begusarai, patna, other_horizon], now=self.now,
+        )
+        divergence = next(
+            pattern for pattern in patterns
+            if pattern["kind"] == "regional_weather_divergence"
+        )
+
+        self.assertIn("10.3 mm", divergence["summary"])
+        self.assertIn("not evidence of", divergence["summary"])
+        self.assertEqual(divergence["evidence_count"], 2)
+
     def test_context_overlap_requires_matching_location_and_disclaims_causality(self):
         quote = self.make_signal("supply_offer", location="Purnia")
         context = self.make_signal(
@@ -133,33 +196,29 @@ class GapEndpointTests(unittest.TestCase):
         arbitrage_routes.SessionLocal = self.original_session_factory
         self.engine.dispose()
 
-    def test_dashboard_renders_the_cross_source_view(self):
+    def test_dashboard_is_for_data_collection_not_pattern_analysis(self):
         response = self.client.get("/dashboard")
 
         self.assertEqual(response.status_code, 200)
-        self.assertIn(b"Cross-source gaps", response.data)
-        self.assertIn(b'id="gapsView"', response.data)
+        self.assertIn(b"Data collection", response.data)
+        self.assertIn(b'id="dataView"', response.data)
+        self.assertIn(b'id="signalsView"', response.data)
+        self.assertNotIn(b"Ghost patterns", response.data)
+        self.assertNotIn(b"/gaps", response.data)
 
-    def test_gaps_endpoint_returns_cached_explainable_results(self):
-        with self.session_factory.begin() as session:
-            session.add(MarketSignal(
-                title="Supply record missing its market",
-                signal_type="supply_offer",
-                domain="agriculture",
-                commodity="maize",
-                location=None,
-                region="Bihar",
-                source_name="test source",
-                observed_at=datetime.now(timezone.utc),
-            ))
-
+    def test_ghost_analysis_is_not_exposed_as_a_website_endpoint(self):
         response = self.client.get("/gaps")
+
+        self.assertEqual(response.status_code, 404)
+
+    def test_collection_health_does_not_return_analysis_metrics(self):
+        response = self.client.get("/health")
 
         self.assertEqual(response.status_code, 200)
         body = response.get_json()
-        self.assertTrue(body["cached"])
-        self.assertEqual(body["count"], 1)
-        self.assertEqual(body["gaps"][0]["kind"], "joinability_gap")
+        self.assertIn("admin_auth_required", body)
+        self.assertNotIn("calibration", body)
+        self.assertNotIn("cached_opportunities", body)
 
 
 if __name__ == "__main__":
