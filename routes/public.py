@@ -3,7 +3,7 @@ import re
 import requests
 from flask import jsonify, render_template, request
 
-from app import app, get_db_connection, get_markets, get_weather, limiter
+from app import app, get_db_connection, limiter
 from security_controls import gemini_quota_response, reserve_gemini_call
 
 
@@ -25,26 +25,6 @@ def index():
         'index.html',
         hero_greeting=setting['setting_value'] if setting else 'किसान शक्ति',
     )
-
-
-@app.route('/api/markets')
-@limiter.limit('30 per minute')
-def api_markets():
-    return jsonify(get_markets())
-
-
-@app.route('/api/weather')
-@limiter.limit('30 per minute')
-def api_weather():
-    try:
-        payload = get_weather()
-        return jsonify(payload)
-    except RuntimeError as exc:
-        app.logger.warning('Weather data is unavailable: %s', exc)
-        return jsonify({'error': 'Weather data is not configured or is temporarily unavailable.'}), 503
-    except Exception:
-        app.logger.exception('Weather data could not be loaded')
-        return jsonify({'error': 'Weather data is not configured or is temporarily unavailable.'}), 503
 
 
 @app.route('/api/chat', methods=['POST'])
@@ -94,7 +74,7 @@ def api_chat():
 
     system_instruction = (
         'You are Pidhauli, a friendly agricultural information assistant for visitors to the '
-        'Pidhauli farming and agricultural market website in Begusarai, Bihar, India. '
+        'Pidhauli satellite map and field-analysis website in Bihar, India. '
         'Answer clearly and simply, and use Hindi if the visitor writes in Hindi. '
         'You can explain how to use the site and provide general farming information. '
         'Do not claim to see live weather, current market prices, a visitor account, or satellite '

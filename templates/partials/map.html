@@ -1,8 +1,8 @@
         <section class="satellite">
           <div class="sat-head">
             <div>
-              <h3 class="sat-title">Field map</h3>
-              <p>Gold pin: Sudha Milk Dairy, Pidhauli · coral pin: your device</p>
+              <h3 class="sat-title">Satellite field map</h3>
+              <p>Explore satellite imagery and analyze seasonal greenness for a mapped area.</p>
             </div>
             <div class="layer-switch">
               <button class="active" data-layer="satellite" type="button">Satellite</button>
@@ -16,63 +16,11 @@
               <button id="undoMeasure" type="button" disabled>Undo point</button>
               <button id="finishMeasure" type="button" disabled>Finish boundary</button>
               <button id="clearMeasure" type="button" disabled>Clear</button>
-              <button id="checkSatellite" type="button" disabled>Compare seasons</button>
+              <button id="checkSatellite" type="button" disabled>Analyze Sentinel-2 seasons</button>
             </div>
             <span id="measureInstructions" role="status">Start measuring, then click corners or press and drag along the field edge.</span>
-            <small class="satellite-privacy">Analysis sends this boundary to Microsoft Planetary Computer and its center/date range to Open-Meteo. The sample pack stays in this browser until you export it.</small>
+            <small class="satellite-privacy">Seasonal analysis uses Sentinel-2 imagery from Microsoft Planetary Computer with nearby rainfall and temperature context.</small>
           </div>
-          <section class="sample-pack" aria-labelledby="samplePackTitle">
-            <div>
-              <strong id="samplePackTitle">Build a Begusarai–Patna field sample</strong>
-              <p>Map a field (up to 200 hectares), label the district and reported crop, then add it to a GeoJSON pack for repeat satellite collection. Packs hold up to 50 fields.</p>
-            </div>
-            <div class="sample-pack-fields">
-              <label>District
-                <select id="sampleDistrict">
-                  <option value="Begusarai">Begusarai</option>
-                  <option value="Patna">Patna</option>
-                </select>
-              </label>
-              <label>Reported crop
-                <select id="sampleCrop">
-                  <option value="unknown">Unknown / not reported</option>
-                  <option value="maize">Maize</option>
-                  <option value="potato">Potato</option>
-                  <option value="other">Other</option>
-                </select>
-              </label>
-            </div>
-            <div class="measure-actions sample-pack-actions">
-              <button id="addSampleField" type="button" disabled>Add mapped field to sample</button>
-              <button id="exportSamplePack" type="button" disabled>Download sample GeoJSON</button>
-              <button id="clearSamplePack" type="button" disabled>Clear browser sample</button>
-            </div>
-            <span id="samplePackStatus" role="status" aria-live="polite">No sample fields saved in this browser.</span>
-            <small class="satellite-privacy">Sample boundaries stay in this browser until exported. Crop labels are user-reported, not satellite-identified. Do not include names, phone numbers, or other personal details.</small>
-          </section>
-          <section class="sample-pack farm-label-tool" aria-labelledby="farmLabelTitle">
-            <div>
-              <strong id="farmLabelTitle">Teach the map what farmland looks like</strong>
-              <p>Draw a land boundary above, choose a label, and save it. Farm examples are compared with the saved grid using monthly NDVI shape and 2021 land cover.</p>
-            </div>
-            <div class="sample-pack-fields">
-              <label>Land label
-                <select id="farmLandLabel">
-                  <option value="farm">Farm land</option>
-                  <option value="not_farm">Not farm land</option>
-                </select>
-              </label>
-              <label>Optional note
-                <input id="farmLandNote" type="text" maxlength="500" placeholder="e.g. locally verified field" />
-              </label>
-            </div>
-            <div class="measure-actions sample-pack-actions">
-              <button id="saveFarmLabel" type="button" disabled>Save land label & find similar</button>
-            </div>
-            <span id="farmLabelStatus" role="status" aria-live="polite">Labels are saved to the Pidhauli database.</span>
-            <div id="farmSimilarResults" class="farm-similar-results" hidden></div>
-            <small class="satellite-privacy">Similarity is a screening result, not automatic crop confirmation. Map labels are user-reported reference data.</small>
-          </section>
           <div id="measureResult" class="measure-result" hidden aria-live="polite">
             <div><strong id="areaAcres">0</strong><span>acres</span></div>
             <div><strong id="areaHectares">0</strong><span>hectares</span></div>
@@ -94,13 +42,12 @@
           </div>
           <div class="map-wrap">
             <div class="map-compass" aria-label="Map north indicator"><span>N</span><i></i></div>
-{% include 'partials/field_conditions.html' %}
-            <div id="map" aria-label="Agricultural market map"></div>
-            <div id="mapStatus" class="map-status">Loading market geography…</div>
+            <div id="map" aria-label="Satellite map of Bihar"></div>
+            <div id="mapStatus" class="map-status">Loading satellite map…</div>
           </div>
           <div class="map-footer">
-            <span>Market layer: India supply atlas</span>
-            <span id="mapStatusFooter">Sudha Milk Dairy · 25.5302806, 85.9195789</span>
+            <span>Satellite basemap</span>
+            <span id="mapStatusFooter">Pidhauli, Begusarai, Bihar</span>
           </div>
         </section>
 

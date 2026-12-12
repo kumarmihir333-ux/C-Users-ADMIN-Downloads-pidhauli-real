@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Pidhauli — Field mapping and satellite analysis</title>
+    <title>Pidhauli — Satellite map and field analysis</title>
     <link rel="preconnect" href="https://unpkg.com" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,15 +21,15 @@
         <section class="dashboard-heading">
           <div>
             <p class="dashboard-kicker">PIDHAULI · BEGUSARAI, BIHAR</p>
-            <h1>Field operations</h1>
-            <p class="dashboard-subtitle">Live conditions, land measurement, and seasonal satellite analysis.</p>
+            <h1>Satellite field map</h1>
+            <p class="dashboard-subtitle">Explore land and compare seasons with Sentinel-2 through Microsoft Planetary Computer.</p>
           </div>
-          <div class="dashboard-live"><span class="dot"></span> LIVE OVERVIEW</div>
+          <div class="dashboard-live"><span class="dot"></span> SATELLITE ANALYSIS</div>
         </section>
-        <div class="dashboard-chips" aria-label="Dashboard overview">
-          <span><i>⌖</i> Pidhauli, Bihar</span>
-          <span><i>◉</i> Satellite imagery</span>
-          <span><i>↗</i> Field analysis</span>
+        <div class="dashboard-chips" aria-label="Pidhauli tools">
+          <span><i>◉</i> Satellite map</span>
+          <span><i>↗</i> Microsoft Planetary Computer</span>
+          <span><i>✦</i> Gemini assistant</span>
         </div>
 {% include 'partials/map.html' %}      </main>
     </div>
@@ -38,7 +38,7 @@
 {% include 'partials/chatbot.html' %}
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-    <script>{% include 'partials/scripts/01-dashboard-data.js' %}{% include 'partials/scripts/02-market-map.js' %}{% include 'partials/scripts/03-field-measurement.js' %}{% include 'partials/scripts/04-satellite-analysis.js' %}{% include 'partials/scripts/05-map-interactions.js' %}{% include 'partials/scripts/06-satellite-sample-pack.js' %}{% include 'partials/scripts/07-farm-labels.js' %}</script>
+    <script>{% include 'partials/scripts/01-dashboard-data.js' %}{% include 'partials/scripts/02-market-map.js' %}{% include 'partials/scripts/03-field-measurement.js' %}{% include 'partials/scripts/04-satellite-analysis.js' %}{% include 'partials/scripts/05-map-interactions.js' %}</script>
     <script src="{{ url_for('static', filename='chatbot.js') }}" defer></script>
   </body>
 </html>

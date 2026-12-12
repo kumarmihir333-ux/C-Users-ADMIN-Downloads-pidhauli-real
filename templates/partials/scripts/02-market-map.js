@@ -1,4 +1,5 @@
-      const map = L.map('map', { center: dairyCenter, zoom: 16, zoomControl: true, scrollWheelZoom: true });
+      const mapCenter = [25.5302806, 85.9195789];
+      const map = L.map('map', { center: mapCenter, zoom: 15, zoomControl: true, scrollWheelZoom: true });
 
         const layers = {
           satellite: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
@@ -11,16 +12,6 @@
           })
         };
         layers.satellite.addTo(map);
-
-        markets.forEach((market) => {
-          const marker = L.marker([market.latitude, market.longitude]).addTo(map);
-          marker.bindPopup(`<strong>${market.name}</strong><br>${market.location}, ${market.state}`);
-        });
-
-        const dairyMarker = L.marker(dairyCenter, {
-          icon: L.divIcon({ className: '', html: '<span class="dairy-marker"></span>', iconSize: [28, 28], iconAnchor: [14, 14] })
-        }).addTo(map).bindPopup('<strong>Sudha milk dairy pidhauli</strong><br>Pidhauli, Begusarai, Bihar<br>25.5302806, 85.9195789');
-        dairyMarker.openPopup();
 
         document.querySelectorAll('[data-layer]').forEach((button) => {
           button.addEventListener('click', () => {

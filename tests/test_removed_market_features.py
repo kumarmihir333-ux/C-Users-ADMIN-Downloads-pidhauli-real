@@ -1,6 +1,4 @@
-import os
 import unittest
-from unittest.mock import patch
 
 from app import app
 
@@ -31,22 +29,23 @@ class RemovedMarketFeatureTests(unittest.TestCase):
         self.assertEqual(self.client.get('/admin').status_code, 404)
         self.assertEqual(self.client.get('/admin/reset-password').status_code, 404)
 
-    def test_requested_endpoints_remain_available(self):
+    def test_only_map_satellite_and_gemini_endpoints_remain_available(self):
         endpoints = {rule.rule for rule in app.url_map.iter_rules()}
         self.assertIn('/api/chat', endpoints)
-        self.assertIn('/api/markets', endpoints)
         self.assertIn('/api/satellite/seasonal', endpoints)
         self.assertIn('/api/satellite/export.xlsx', endpoints)
+        for path in ('/api/markets', '/api/weather', '/dashboard', '/signals', '/arbitrage/scan'):
+            with self.subTest(path=path):
+                self.assertEqual(self.client.get(path).status_code, 404)
 
-    def test_weather_without_a_configured_provider_is_not_fabricated(self):
-        with patch.dict(os.environ, {'OPENWEATHER_API_KEY': ''}):
-            response = self.client.get('/api/weather')
-
-        self.assertEqual(response.status_code, 503)
-        self.assertEqual(
-            response.get_json(),
-            {'error': 'Weather data is not configured or is temporarily unavailable.'},
-        )
+    def test_map_page_keeps_satellite_analysis_and_gemini_but_removes_saving_controls(self):
+        response = self.client.get('/')
+        self.assertEqual(response.status_code, 200)
+        page = response.get_data(as_text=True)
+        self.assertIn('Microsoft Planetary Computer', page)
+        self.assertIn('Gemini assistant', page)
+        self.assertNotIn('Save land label', page)
+        self.assertNotIn('Add mapped field to sample', page)
 
 
 if __name__ == '__main__':

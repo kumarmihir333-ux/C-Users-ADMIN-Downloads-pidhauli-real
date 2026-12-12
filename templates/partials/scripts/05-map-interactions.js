@@ -63,9 +63,9 @@
           });
         }
 
-        document.querySelector('#mapStatus').textContent = 'Pinned location: Sudha milk dairy pidhauli · select “Use my device location” to switch to your live device position.';
-        document.querySelector('#mapStatusFooter').textContent = 'Sudha Milk Dairy · 25.5302806, 85.9195789';
+        document.querySelector('#mapStatus').textContent = 'Satellite imagery centered on Pidhauli, Begusarai.';
+        document.querySelector('#mapStatusFooter').textContent = 'Pidhauli · 25.5302806, 85.9195789';
       }
 
-      loadData();
+      initializeMap();
     
