@@ -21,6 +21,7 @@ os.makedirs(DATA_DIR, exist_ok=True)
 DB_PATH = os.path.join(DATA_DIR, 'pidhauli.db')
 SCHEMA_PATH = os.path.join(BASE_DIR, 'database', 'schema.sql')
 SATELLITE_SAMPLE_SCHEMA_PATH = os.path.join(BASE_DIR, 'database', 'satellite_samples.sql')
+FARM_LABEL_SCHEMA_PATH = os.path.join(BASE_DIR, 'database', 'farm_labels.sql')
 PLANETARY_COMPUTER_STAC_URL = 'https://planetarycomputer.microsoft.com/api/stac/v1'
 
 app = Flask(__name__)
@@ -95,6 +96,8 @@ def init_db():
         conn.executescript(fh.read())
     with open(SATELLITE_SAMPLE_SCHEMA_PATH, 'r', encoding='utf-8') as fh:
         conn.executescript(fh.read())
+    with open(FARM_LABEL_SCHEMA_PATH, 'r', encoding='utf-8') as fh:
+        conn.executescript(fh.read())
     inquiry_columns = {
         row['name'] for row in conn.execute('PRAGMA table_info(inquiries)').fetchall()
     }
@@ -161,6 +164,7 @@ if __name__ == '__main__':
 
 import routes.public
 import routes.satellite
+import routes.farm_labels
 import routes.arbitrage
 
 # WSGI servers import this module without executing the __main__ block.

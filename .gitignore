@@ -9,6 +9,12 @@ database/*.db
 database/*.db-*
 database/*.sqlite
 database/*.sqlite-*
+database/osm_bihar_district_boundaries.geojson
+database/osm_bihar_district_boundaries.geojson.tmp
+database/satellite_sample_observations.csv
+database/satellite_sample_cells.geojson
+database/ganga_seasonal_water_greenness.csv
+database/ganga_seasonal_sites.geojson
 *.log
 
 # Android build output and local signing material

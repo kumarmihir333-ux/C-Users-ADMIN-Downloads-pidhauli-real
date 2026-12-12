@@ -1,0 +1,15 @@
+﻿location,region,forecast_date,precipitation_mm,temperature_max_c,temperature_min_c,collected_at_utc,source,record_status
+Begusarai,Bihar,2026-12-10,0.0,23.5,13.6,2026-12-10T14:40:48.558030+00:00,Open-Meteo forecast,unverified_forecast_context
+Begusarai,Bihar,2026-12-11,0.0,23.7,13.9,2026-12-10T14:40:48.558030+00:00,Open-Meteo forecast,unverified_forecast_context
+Begusarai,Bihar,2026-12-12,0.1,25.0,15.4,2026-12-10T14:40:48.558030+00:00,Open-Meteo forecast,unverified_forecast_context
+Begusarai,Bihar,2026-12-13,0.7,22.9,16.6,2026-12-10T14:40:48.558030+00:00,Open-Meteo forecast,unverified_forecast_context
+Begusarai,Bihar,2026-12-14,0.0,22.5,13.0,2026-12-10T14:40:48.558030+00:00,Open-Meteo forecast,unverified_forecast_context
+Begusarai,Bihar,2026-12-15,0.0,20.1,11.5,2026-12-10T14:40:48.558030+00:00,Open-Meteo forecast,unverified_forecast_context
+Begusarai,Bihar,2026-12-16,0.0,20.3,10.2,2026-12-10T14:40:48.558030+00:00,Open-Meteo forecast,unverified_forecast_context
+Patna,Bihar,2026-12-10,0.0,23.5,14.1,2026-12-10T14:40:48.558030+00:00,Open-Meteo forecast,unverified_forecast_context
+Patna,Bihar,2026-12-11,0.0,24.0,14.3,2026-12-10T14:40:48.558030+00:00,Open-Meteo forecast,unverified_forecast_context
+Patna,Bihar,2026-12-12,0.2,24.4,16.1,2026-12-10T14:40:48.558030+00:00,Open-Meteo forecast,unverified_forecast_context
+Patna,Bihar,2026-12-13,0.2,23.1,16.2,2026-12-10T14:40:48.558030+00:00,Open-Meteo forecast,unverified_forecast_context
+Patna,Bihar,2026-12-14,0.0,22.3,12.7,2026-12-10T14:40:48.558030+00:00,Open-Meteo forecast,unverified_forecast_context
+Patna,Bihar,2026-12-15,0.0,20.3,11.0,2026-12-10T14:40:48.558030+00:00,Open-Meteo forecast,unverified_forecast_context
+Patna,Bihar,2026-12-16,0.0,20.6,9.9,2026-12-10T14:40:48.558030+00:00,Open-Meteo forecast,unverified_forecast_context

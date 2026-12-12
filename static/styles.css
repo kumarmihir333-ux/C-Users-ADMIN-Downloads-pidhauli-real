@@ -140,6 +140,11 @@ h1 { font: 500 clamp(48px, 6.1vw, 84px)/.98 Georgia, serif; letter-spacing: -0.0
 .sample-pack-fields select { min-width: 150px; padding: 7px; color: #e4e9e1; background: #141a16; border: 1px solid #586657; }
 .sample-pack-actions { grid-column: 1 / -1; }
 .sample-pack > span, .sample-pack > small { grid-column: 1 / -1; }
+.farm-label-tool { margin-top: 10px; }
+.farm-label-tool input { min-width: 220px; padding: 7px; color: #e4e9e1; background: #141a16; border: 1px solid #586657; }
+.farm-similar-results { display: grid; gap: 4px; max-height: 180px; overflow: auto; }
+.farm-match-row { width: 100%; padding: 7px 9px; color: #d7dfd2; background: #171d19; border: 1px solid #39463d; text-align: left; font: inherit; font-size: 9px; cursor: pointer; }
+.farm-match-row:hover { border-color: #c5df7a; color: #c5df7a; }
 .measure-result {
   display: flex; align-items: center; flex-wrap: wrap; gap: 22px;
   padding: 13px 20px; border-top: 1px solid rgba(255,255,255,0.07);

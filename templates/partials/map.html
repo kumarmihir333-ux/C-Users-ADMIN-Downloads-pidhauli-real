@@ -50,6 +50,29 @@
             <span id="samplePackStatus" role="status" aria-live="polite">No sample fields saved in this browser.</span>
             <small class="satellite-privacy">Sample boundaries stay in this browser until exported. Crop labels are user-reported, not satellite-identified. Do not include names, phone numbers, or other personal details.</small>
           </section>
+          <section class="sample-pack farm-label-tool" aria-labelledby="farmLabelTitle">
+            <div>
+              <strong id="farmLabelTitle">Teach the map what farmland looks like</strong>
+              <p>Draw a land boundary above, choose a label, and save it. Farm examples are compared with the saved grid using monthly NDVI shape and 2021 land cover.</p>
+            </div>
+            <div class="sample-pack-fields">
+              <label>Land label
+                <select id="farmLandLabel">
+                  <option value="farm">Farm land</option>
+                  <option value="not_farm">Not farm land</option>
+                </select>
+              </label>
+              <label>Optional note
+                <input id="farmLandNote" type="text" maxlength="500" placeholder="e.g. locally verified field" />
+              </label>
+            </div>
+            <div class="measure-actions sample-pack-actions">
+              <button id="saveFarmLabel" type="button" disabled>Save land label & find similar</button>
+            </div>
+            <span id="farmLabelStatus" role="status" aria-live="polite">Labels are saved to the Pidhauli database.</span>
+            <div id="farmSimilarResults" class="farm-similar-results" hidden></div>
+            <small class="satellite-privacy">Similarity is a screening result, not automatic crop confirmation. Map labels are user-reported reference data.</small>
+          </section>
           <div id="measureResult" class="measure-result" hidden aria-live="polite">
             <div><strong id="areaAcres">0</strong><span>acres</span></div>
             <div><strong id="areaHectares">0</strong><span>hectares</span></div>
