@@ -5,6 +5,8 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import math
+from functools import lru_cache
 import threading
 import time
 import uuid
@@ -28,6 +30,12 @@ _worker_guard = threading.Lock()
 _worker_thread = None
 
 
+@lru_cache(maxsize=1)
+def _district_boundaries():
+    cache_path = Path(BASE_DIR) / "database" / "osm_bihar_district_boundaries.geojson"
+    return load_district_boundaries(cache_path=cache_path)
+
+
 def _canonical_geometry(geometry):
     return json.dumps(geometry, sort_keys=True, separators=(",", ":"))
 
@@ -37,8 +45,7 @@ def _geometry_digest(geometry_json):
 
 
 def _district_for_geometry(geometry):
-    cache_path = Path(BASE_DIR) / "database" / "osm_bihar_district_boundaries.geojson"
-    boundaries = load_district_boundaries(cache_path=cache_path)
+    boundaries = _district_boundaries()
     ring = geometry["coordinates"][0]
     longitude = sum(point[0] for point in ring[:-1]) / max(1, len(ring) - 1)
     latitude = sum(point[1] for point in ring[:-1]) / max(1, len(ring) - 1)
@@ -64,22 +71,30 @@ def _grid_for_location(location):
     width = GRID_WIDTH_DEGREES
     center_lon = round(round(longitude / width) * width, 6)
     center_lat = round(round(latitude / width) * width, 6)
-    half = width / 2
+    geometry = _grid_geometry(center_lon, center_lat)
+    boundaries = _district_boundaries()
+    for district, polygon in boundaries.items():
+        polygons = polygon["coordinates"] if polygon["type"] == "MultiPolygon" else [polygon["coordinates"]]
+        rings = [ring for item in polygons for ring in item]
+        if _cell_is_inside_geometry(center_lon, center_lat, width / 2, polygon, rings):
+            return district, geometry
+    raise ValueError("That map point is outside the Patna and Begusarai research area.")
+
+
+def _grid_geometry(center_lon, center_lat):
+    half = GRID_WIDTH_DEGREES / 2
     boundary = [
         [round(center_lon - half, 6), round(center_lat - half, 6)],
         [round(center_lon + half, 6), round(center_lat - half, 6)],
         [round(center_lon + half, 6), round(center_lat + half, 6)],
         [round(center_lon - half, 6), round(center_lat + half, 6)],
     ]
-    geometry = parse_satellite_geometry({"boundary": boundary})
-    cache_path = Path(BASE_DIR) / "database" / "osm_bihar_district_boundaries.geojson"
-    boundaries = load_district_boundaries(cache_path=cache_path)
-    for district, polygon in boundaries.items():
-        polygons = polygon["coordinates"] if polygon["type"] == "MultiPolygon" else [polygon["coordinates"]]
-        rings = [ring for item in polygons for ring in item]
-        if _cell_is_inside_geometry(center_lon, center_lat, half, polygon, rings):
-            return district, geometry
-    raise ValueError("That map point is outside the Patna and Begusarai research area.")
+    return parse_satellite_geometry({"boundary": boundary})
+
+
+def _grid_sample_id(district, geometry):
+    prefix = "PAT" if district == "Patna" else "BEG"
+    return f"{prefix}-GRID-{_geometry_digest(_canonical_geometry(geometry))}"
 
 
 def _resolve_requested_area(payload):
@@ -384,3 +399,79 @@ def api_satellite_analysis_job_status(job_id):
     result_json = response.pop("result_json")
     response["result"] = json.loads(result_json) if result_json else None
     return jsonify(response)
+
+
+@app.route("/api/satellite/research-grids", methods=["GET"])
+@limiter.limit("30 per minute")
+def api_satellite_research_grids():
+    try:
+        bbox_values = [float(value) for value in (request.args.get("bbox") or "").split(",")]
+        if len(bbox_values) != 4:
+            raise ValueError
+        west, south, east, north = bbox_values
+        if not all(map(math.isfinite, bbox_values)) or west >= east or south >= north:
+            raise ValueError
+        if east - west > 0.2 or north - south > 0.2:
+            return jsonify({"error": "Zoom in to see the approximately 500 m research grid cells."}), 400
+    except (TypeError, ValueError):
+        return jsonify({"error": "A valid, zoomed-in map view is required."}), 400
+
+    try:
+        boundaries = _district_boundaries()
+    except Exception:
+        logger.exception("Could not load official district boundaries for grid display")
+        return jsonify({"error": "Research grid boundaries are temporarily unavailable."}), 503
+
+    width = GRID_WIDTH_DEGREES
+    half = width / 2
+    first_column = math.ceil((west - half) / width)
+    last_column = math.floor((east + half) / width)
+    first_row = math.ceil((south - half) / width)
+    last_row = math.floor((north + half) / width)
+    features = []
+    for district, polygon in boundaries.items():
+        polygons = polygon["coordinates"] if polygon["type"] == "MultiPolygon" else [polygon["coordinates"]]
+        boundary_rings = [ring for item in polygons for ring in item]
+        ring_bounds = [
+            (ring, min(point[0] for point in ring), min(point[1] for point in ring),
+             max(point[0] for point in ring), max(point[1] for point in ring))
+            for ring in boundary_rings
+        ]
+        for row in range(first_row, last_row + 1):
+            center_lat = round(row * width, 6)
+            for column in range(first_column, last_column + 1):
+                center_lon = round(column * width, 6)
+                if not (west - half <= center_lon <= east + half and south - half <= center_lat <= north + half):
+                    continue
+                if not _point_in_geometry(center_lon, center_lat, polygon):
+                    continue
+                min_lon, max_lon = center_lon - half, center_lon + half
+                min_lat, max_lat = center_lat - half, center_lat + half
+                nearby_rings = [
+                    ring for ring, ring_min_lon, ring_min_lat, ring_max_lon, ring_max_lat in ring_bounds
+                    if ring_min_lon <= max_lon and ring_max_lon >= min_lon
+                    and ring_min_lat <= max_lat and ring_max_lat >= min_lat
+                ]
+                if not _cell_is_inside_geometry(
+                    center_lon, center_lat, half, polygon, nearby_rings
+                ):
+                    continue
+                geometry = _grid_geometry(center_lon, center_lat)
+                features.append({
+                    "type": "Feature",
+                    "geometry": geometry,
+                    "properties": {
+                        "sample_id": _grid_sample_id(district, geometry),
+                        "district": district,
+                        "center_longitude": center_lon,
+                        "center_latitude": center_lat,
+                    },
+                })
+                if len(features) > 2500:
+                    return jsonify({"error": "Zoom in further to load the research grid cells."}), 400
+    return jsonify({
+        "type": "FeatureCollection",
+        "features": features,
+        "grid_cell_width_degrees": width,
+        "summary": {"visible_cells": len(features)},
+    })

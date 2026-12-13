@@ -3,6 +3,10 @@
         const gridAnalysisStatus = document.querySelector('#gridAnalysisStatus');
         const selectNewGridButton = document.querySelector('#selectNewGrid');
         let selectingNewGrid = false;
+        let researchGridLayer = null;
+        let gridLoadTimer = null;
+        let gridLoadController = null;
+        let lastGridBoundsKey = '';
 
         const waitForAnalysisJob = (milliseconds) =>
           new Promise((resolve) => window.setTimeout(resolve, milliseconds));
@@ -64,6 +68,68 @@
             if (button) button.disabled = false;
           }
         }
+
+        async function loadResearchGridTiles() {
+          if (map.getZoom() < 14) {
+            if (researchGridLayer && map.hasLayer(researchGridLayer)) map.removeLayer(researchGridLayer);
+            lastGridBoundsKey = '';
+            if (gridLoadController) gridLoadController.abort();
+            return;
+          }
+          const bounds = map.getBounds();
+          const bboxValues = [bounds.getWest(), bounds.getSouth(), bounds.getEast(), bounds.getNorth()];
+          const boundsKey = bboxValues.map((value) => value.toFixed(3)).join(',');
+          if (boundsKey === lastGridBoundsKey) return;
+          lastGridBoundsKey = boundsKey;
+          if (gridLoadController) gridLoadController.abort();
+          gridLoadController = new AbortController();
+          try {
+            const response = await fetch(`/api/satellite/research-grids?bbox=${encodeURIComponent(boundsKey)}`, {
+              signal: gridLoadController.signal
+            });
+            const collection = await response.json();
+            if (!response.ok) throw new Error(collection.error || 'Could not load this map grid.');
+            if (researchGridLayer) map.removeLayer(researchGridLayer);
+            researchGridLayer = L.geoJSON(collection, {
+              style: { color: '#c8e98a', weight: 1, opacity: 0.68, fillColor: '#b4d477', fillOpacity: 0.035 },
+              onEachFeature: (feature, layer) => {
+                const properties = feature.properties || {};
+                layer.bindTooltip(`${properties.district} · 500 m grid · click to analyze`);
+                layer.on('click', (event) => {
+                  if (drawingBoundary) return;
+                  L.DomEvent.stopPropagation(event);
+                  if (event.originalEvent) L.DomEvent.stopPropagation(event.originalEvent);
+                  event.target.setStyle({ weight: 2, fillOpacity: 0.16 });
+                  selectingNewGrid = false;
+                  selectNewGridButton.classList.remove('active');
+                  selectNewGridButton.textContent = 'Select a new grid';
+                  selectedWeatherMismatchCellId = properties.sample_id;
+                  satelliteResult.hidden = false;
+                  satelliteTitle.textContent = `${properties.district} grid selected`;
+                  satelliteDetails.textContent = 'Checking for a recent saved analysis; otherwise the server will download and process Sentinel-2 scenes.';
+                  queueSatelliteAnalysis({
+                    location: {
+                      latitude: properties.center_latitude,
+                      longitude: properties.center_longitude
+                    }
+                  }, null, analysisJobProgress);
+                });
+              }
+            }).addTo(map);
+            researchGridLayer.bringToBack();
+          } catch (error) {
+            if (error.name !== 'AbortError') {
+              lastGridBoundsKey = '';
+              mapStatus.textContent = error.message;
+            }
+          }
+        }
+
+        map.on('moveend zoomend', () => {
+          window.clearTimeout(gridLoadTimer);
+          gridLoadTimer = window.setTimeout(loadResearchGridTiles, 250);
+        });
+        loadResearchGridTiles();
 
         analyzeSelectedGridButton.addEventListener('click', () => {
           if (!selectedWeatherMismatchCellId) {
