@@ -215,6 +215,13 @@ h1 { font: 500 clamp(48px, 6.1vw, 84px)/.98 Georgia, serif; letter-spacing: -0.0
 .crop-observation-report { padding: 8px; background: #202a24; border-left: 2px solid #a8c576; }
 .crop-observation-report strong { font-size: 9px; }
 .crop-observation-report p, .crop-observation-report small { display: block; margin: 4px 0 0; color: #a4afa5; font-size: 8px; line-height: 1.4; }
+.field-diary-details { margin: 12px 0; padding: 10px; border: 1px solid rgba(231,173,82,.3); border-radius: 9px; background: rgba(32,42,36,.55); }
+.field-diary-details > summary { cursor: pointer; color: #e8d7aa; font-weight: 700; }
+.field-diary-purpose { max-width: 820px; margin: 12px 0; padding: 11px 13px; border-left: 3px solid #d59b4c; background: rgba(20,26,22,.72); }
+.field-diary-purpose h4 { margin: 0 0 6px; color: #f0dfa9; }
+.field-diary-purpose p { margin: 6px 0; color: #bdc7bc; font-size: 10px; line-height: 1.6; }
+.field-diary-purpose strong { color: #eee5c9; }
+.field-diary-details #fieldDiaryStatus { display: block; margin: 8px 0; color: #a6b29f; }
 .weather-mismatch-legend { padding: 9px 11px; background: rgba(16,24,20,.94); color: #e4e9e1; border: 1px solid #59685c; font: 9px 'DM Mono',monospace; }
 .weather-mismatch-legend strong, .weather-mismatch-legend span { display: block; margin: 3px 0; }
 .weather-mismatch-legend i { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; }
@@ -733,6 +740,12 @@ body {
 .crop-observation-form input, .crop-observation-form select { background: #fffdf7; border-color: rgba(93,80,63,.28); color: #29243a; }
 .crop-observation-form button { background: #4f754a; border-color: #4f754a; color: white; border-radius: 7px; }
 .sale-report-details { grid-column: 1 / -1; padding: 11px; border: 1px solid rgba(164,66,50,.23); border-radius: 9px; background: #f7eee0; }
+.field-diary-details { border-color: rgba(164,66,50,.25); background: #f7efdf; }
+.field-diary-details > summary { color: #7c4637; }
+.field-diary-purpose { border-left-color: #a44232; background: #fffaf0; }
+.field-diary-purpose h4, .field-diary-purpose strong { color: #463c34; }
+.field-diary-purpose p { color: #625d57; font-size: 12px; }
+.field-diary-details #fieldDiaryStatus { color: #4f754a; }
 .sale-report-details > summary { cursor: pointer; color: #903c31; font-size: 13px; font-weight: 700; }
 .sale-report-details > p { max-width: 760px; color: #625d57; font-size: 11px; line-height: 1.55; }
 .sale-report-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); gap: 10px; margin-top: 10px; }

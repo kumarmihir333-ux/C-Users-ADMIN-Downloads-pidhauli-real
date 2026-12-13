@@ -45,5 +45,23 @@ CREATE TABLE IF NOT EXISTS custom_field_grid_cells (
 CREATE INDEX IF NOT EXISTS idx_custom_field_grid_cells_grid
     ON custom_field_grid_cells(grid_sample_id);
 
+CREATE TABLE IF NOT EXISTS field_activity_log (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    sample_id TEXT NOT NULL,
+    event_type TEXT NOT NULL CHECK (event_type IN ('sowing', 'irrigation', 'fertilizer', 'manure', 'harvest', 'sale', 'other')),
+    event_date TEXT NOT NULL,
+    crop_type TEXT,
+    item_name TEXT NOT NULL DEFAULT '',
+    quantity REAL,
+    unit TEXT NOT NULL DEFAULT '',
+    sale_channel TEXT NOT NULL DEFAULT '',
+    note TEXT NOT NULL DEFAULT '',
+    consent_to_research INTEGER NOT NULL CHECK (consent_to_research = 1),
+    submitted_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_field_activity_log_field_date
+    ON field_activity_log(sample_id, event_date DESC, id DESC);
+
 CREATE INDEX IF NOT EXISTS idx_satellite_analysis_history_field
     ON satellite_analysis_history(sample_id, id DESC);

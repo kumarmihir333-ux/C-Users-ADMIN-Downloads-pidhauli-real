@@ -115,6 +115,87 @@
           }
         }
 
+        const fieldDiaryForm = document.querySelector('#fieldDiaryForm');
+        const fieldDiaryStatus = document.querySelector('#fieldDiaryStatus');
+        const fieldDiaryEntries = document.querySelector('#fieldDiaryEntries');
+        const fieldDiaryEventLabels = {
+          sowing: 'Sowing', irrigation: 'Irrigation', fertilizer: 'Fertilizer',
+          manure: 'Manure / compost', harvest: 'Harvest', sale: 'Sale', other: 'Field activity'
+        };
+        const diaryDateInput = fieldDiaryForm.querySelector('[name="event_date"]');
+        diaryDateInput.max = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+        async function loadFieldDiary(sampleId) {
+          fieldDiaryEntries.replaceChildren();
+          try {
+            const response = await fetch(`/api/satellite/field-diary?sample_id=${encodeURIComponent(sampleId)}`);
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.error || 'Could not load field activities.');
+            fieldDiaryStatus.textContent = `${data.activities.length} farmer-reported activity record(s).`;
+            data.activities.forEach((activity) => {
+              const card = document.createElement('article');
+              card.className = 'crop-observation-report';
+              const heading = document.createElement('strong');
+              const dateLabel = new Date(`${activity.event_date}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+              heading.textContent = `${fieldDiaryEventLabels[activity.event_type] || 'Field activity'} · ${dateLabel}`;
+              const details = [activity.crop_type, activity.item_name, activity.quantity !== null ? `${Number(activity.quantity).toLocaleString('en-IN')} ${activity.unit}` : null, activity.sale_channel ? activity.sale_channel.replaceAll('_', ' ') : null].filter(Boolean);
+              const detail = document.createElement('p');
+              detail.textContent = details.join(' · ') || 'No extra details provided.';
+              card.append(heading, detail);
+              if (activity.note) {
+                const note = document.createElement('small');
+                note.textContent = activity.note;
+                card.append(note);
+              }
+              fieldDiaryEntries.append(card);
+            });
+          } catch (error) {
+            fieldDiaryStatus.textContent = error.message;
+          }
+        }
+
+        fieldDiaryForm.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          const sampleId = selectedWeatherMismatchCellId;
+          if (!sampleId) {
+            fieldDiaryStatus.textContent = 'Save or select a field before adding an activity.';
+            return;
+          }
+          const submitButton = fieldDiaryForm.querySelector('button[type="submit"]');
+          const formData = new FormData(fieldDiaryForm);
+          const payload = {
+            sample_id: sampleId,
+            event_type: formData.get('event_type'),
+            event_date: formData.get('event_date'),
+            crop_type: formData.get('crop_type'),
+            item_name: String(formData.get('item_name') || '').trim(),
+            quantity: formData.get('quantity') || null,
+            unit: formData.get('unit') || '',
+            sale_channel: formData.get('sale_channel') || '',
+            note: String(formData.get('note') || '').trim(),
+            consent_to_research: formData.get('consent_to_research') === 'on'
+          };
+          submitButton.disabled = true;
+          fieldDiaryStatus.textContent = 'Saving this activity…';
+          try {
+            const response = await fetch('/api/satellite/field-diary', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.error || 'Could not save this activity.');
+            fieldDiaryForm.reset();
+            fieldDiaryStatus.textContent = data.message;
+            await loadFieldDiary(sampleId);
+          } catch (error) {
+            fieldDiaryStatus.textContent = error.message;
+          } finally {
+            submitButton.disabled = false;
+            diaryDateInput.max = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+          }
+        });
+
         function showCustomFieldObservations(feature) {
           selectedWeatherMismatchCellId = feature.properties.sample_id;
           window.pidhauliSetSelectedField(selectedWeatherMismatchCellId);
@@ -129,6 +210,7 @@
           loadCropObservations(selectedWeatherMismatchCellId);
           loadFieldAnalysisHistory(selectedWeatherMismatchCellId);
           loadFieldGridHistory(selectedWeatherMismatchCellId);
+          loadFieldDiary(selectedWeatherMismatchCellId);
         }
 
         recordCustomField.addEventListener('click', async () => {
@@ -161,6 +243,7 @@
             await loadCropObservations(data.sample_id);
             await loadFieldAnalysisHistory(data.sample_id);
             await loadFieldGridHistory(data.sample_id);
+            await loadFieldDiary(data.sample_id);
             loadCustomResearchFields();
             document.querySelector('#cropObservationSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
           } catch (error) {

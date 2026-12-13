@@ -16,6 +16,9 @@ from routes.satellite_services import parse_satellite_geometry
 CROP_TYPES = {"wheat", "maize", "rice", "potato", "lentil", "mustard", "other"}
 IRRIGATION_TYPES = {"yes", "no", "unknown"}
 EVIDENCE_TYPES = {"farmer_report", "field_visit", "official_record", "other"}
+FIELD_ACTIVITY_TYPES = {"sowing", "irrigation", "fertilizer", "manure", "harvest", "sale", "other"}
+FIELD_ACTIVITY_UNITS = {"kg", "kg_per_acre", "litre", "litre_per_acre", "quintal", "mm", "bag", "other"}
+FIELD_SALE_CHANNELS = {"village_buyer", "mandi", "fpo", "processor", "other"}
 
 
 def _known_grid_cell(sample_id):
@@ -202,6 +205,111 @@ def api_research_field_observations(sample_id):
         "observations_truncated": counts["linked_observation_count"] > len(rows),
         "note": "Observations are from intersecting research cells; values are not copied or field-level measurements.",
     })
+
+
+@app.route("/api/satellite/field-diary", methods=["GET", "POST"])
+@limiter.limit("30 per minute", methods=["GET"])
+@limiter.limit("10 per hour", methods=["POST"])
+def api_field_diary():
+    if request.method == "GET":
+        sample_id = (request.args.get("sample_id") or "").strip()
+        if not sample_id or len(sample_id) > 60:
+            return jsonify({"error": "Choose a saved field first."}), 400
+        connection = get_db_connection()
+        try:
+            if not (_known_custom_field(connection, sample_id) or _known_grid_cell(sample_id)):
+                return jsonify({"error": "Saved field not found."}), 404
+            rows = connection.execute(
+                "SELECT id, event_type, event_date, crop_type, item_name, quantity, unit, "
+                "sale_channel, note, submitted_at "
+                "FROM field_activity_log WHERE sample_id = ? "
+                "ORDER BY event_date DESC, id DESC LIMIT 100",
+                (sample_id,),
+            ).fetchall()
+        finally:
+            connection.close()
+        return jsonify({"sample_id": sample_id, "activities": [dict(row) for row in rows]})
+
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        return jsonify({"error": "Activity details are required."}), 400
+    sample_id = payload.get("sample_id")
+    if not isinstance(sample_id, str) or not 1 <= len(sample_id) <= 60:
+        return jsonify({"error": "Save or select a field before adding an activity."}), 400
+    event_type = payload.get("event_type")
+    if not isinstance(event_type, str) or event_type not in FIELD_ACTIVITY_TYPES:
+        return jsonify({"error": "Choose a valid field activity."}), 400
+    try:
+        event_date = datetime.strptime(payload.get("event_date", ""), "%Y-%m-%d").date()
+    except (TypeError, ValueError):
+        return jsonify({"error": "Choose the date this activity happened."}), 400
+    today_in_bihar = datetime.now(ZoneInfo("Asia/Kolkata")).date()
+    if not date(2000, 1, 1) <= event_date <= today_in_bihar:
+        return jsonify({"error": "Activity date must be between 2000 and today."}), 400
+
+    crop_type = payload.get("crop_type", "") or ""
+    if crop_type and (not isinstance(crop_type, str) or crop_type not in CROP_TYPES):
+        return jsonify({"error": "Choose a crop from the list."}), 400
+    item_name = payload.get("item_name", "")
+    note = payload.get("note", "")
+    unit = payload.get("unit", "")
+    sale_channel = payload.get("sale_channel", "")
+    if not isinstance(item_name, str) or len(item_name.strip()) > 100:
+        return jsonify({"error": "Item or variety must be 100 characters or fewer."}), 400
+    if not isinstance(note, str) or len(note.strip()) > 300:
+        return jsonify({"error": "The note must be 300 characters or fewer."}), 400
+    if unit and (not isinstance(unit, str) or unit not in FIELD_ACTIVITY_UNITS):
+        return jsonify({"error": "Choose a valid quantity unit."}), 400
+    if sale_channel and (not isinstance(sale_channel, str) or sale_channel not in FIELD_SALE_CHANNELS):
+        return jsonify({"error": "Choose a valid selling channel."}), 400
+
+    def optional_amount(key, label, maximum):
+        raw = payload.get(key)
+        if raw in (None, ""):
+            return None
+        if isinstance(raw, bool):
+            raise ValueError(f"{label} must be a number.")
+        try:
+            value = float(raw)
+        except (TypeError, ValueError):
+            raise ValueError(f"{label} must be a number.") from None
+        if not math.isfinite(value) or not 0 <= value <= maximum:
+            raise ValueError(f"{label} must be between 0 and {maximum:g}.")
+        return value
+
+    try:
+        quantity = optional_amount("quantity", "Quantity", 100_000_000)
+    except ValueError as error:
+        return jsonify({"error": str(error)}), 400
+    if (quantity is None) != (not unit):
+        return jsonify({"error": "Choose a unit when you enter a quantity."}), 400
+    if sale_channel and event_type != "sale":
+        return jsonify({"error": "Selling place can only be added to a sale activity."}), 400
+    if payload.get("consent_to_research") is not True:
+        return jsonify({"error": "Please review and agree to how field records are used."}), 400
+
+    connection = get_db_connection()
+    try:
+        known = _known_custom_field(connection, sample_id) or _known_grid_cell(sample_id)
+        if not known:
+            return jsonify({"error": "Saved field not found."}), 404
+        cursor = connection.execute(
+            "INSERT INTO field_activity_log "
+            "(sample_id, event_type, event_date, crop_type, item_name, quantity, unit, "
+            "sale_channel, note, consent_to_research) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1)",
+            (sample_id, event_type, event_date.isoformat(), crop_type or None,
+             item_name.strip(), quantity, unit, sale_channel,
+             note.strip()),
+        )
+        connection.commit()
+        activity_id = cursor.lastrowid
+    finally:
+        connection.close()
+    return jsonify({
+        "id": activity_id, "sample_id": sample_id,
+        "message": "Field activity saved as a farmer-reported record for local learning.",
+    }), 201
 
 
 @app.route("/api/satellite/crop-observations", methods=["GET", "POST"])

@@ -10,8 +10,12 @@ from app import get_db_connection
 
 def _intent_for(question: str) -> str:
     text = question.casefold()
-    if re.search(r"export|buyer|shipment|quality|traceab|market access|procure", text):
+    if re.search(r"export|shipment|quality|traceab|market access|procure", text):
         return "export_readiness"
+    if re.search(r"sell|selling|buyer|price|market|bech|बिक|मंडी", text):
+        return "market_decision"
+    if re.search(r"sow|sowing|plant|irrigat|fertili|manure|बीज|बुआई|सिंच|खाद", text):
+        return "season_planning"
     if re.search(r"inspect|watch|next|action|what should|check", text):
         return "next_steps"
     if re.search(r"why|explain|signal|change|unusual|weather|compare", text):
@@ -59,6 +63,31 @@ def _latest_analysis(connection, sample_id):
         "weather_context": raw.get("weather_context"),
         "weather_error": raw.get("weather_error"),
     }
+
+
+def _regional_activity_patterns(connection, sample_id):
+    """Return coarse, privacy-thresholded timing counts from overlapping field records."""
+    patterns = connection.execute(
+        "WITH related_cells(grid_sample_id) AS ("
+        "SELECT grid_sample_id FROM custom_field_grid_cells WHERE field_id = ? "
+        "UNION SELECT ? WHERE EXISTS ("
+        "SELECT 1 FROM satellite_sample_fields WHERE sample_id = ?)"
+        "), cohort(sample_id) AS ("
+        "SELECT ? UNION SELECT grid_sample_id FROM related_cells "
+        "UNION SELECT field_id FROM custom_field_grid_cells "
+        "WHERE grid_sample_id IN (SELECT grid_sample_id FROM related_cells)"
+        ") "
+        "SELECT event_type, COALESCE(crop_type, 'unspecified') AS crop_type, "
+        "CAST(strftime('%m', event_date) AS INTEGER) AS month, "
+        "COUNT(DISTINCT sample_id) AS field_record_count, "
+        "COUNT(DISTINCT substr(event_date, 1, 4)) AS reported_year_count "
+        "FROM field_activity_log WHERE sample_id IN (SELECT sample_id FROM cohort) "
+        "GROUP BY event_type, COALESCE(crop_type, 'unspecified'), month "
+        "HAVING COUNT(DISTINCT sample_id) >= 5 "
+        "ORDER BY field_record_count DESC, event_type LIMIT 20",
+        (sample_id, sample_id, sample_id, sample_id),
+    ).fetchall()
+    return [dict(row) for row in patterns]
 
 
 def _confidence_audit(analysis, crop_reports):
@@ -114,10 +143,19 @@ def prepare_field_intelligence(sample_id: str, question: str) -> dict:
             "FROM crop_observations WHERE sample_id = ? ORDER BY id DESC LIMIT 10",
             (sample_id,),
         ).fetchall()
+        activities = connection.execute(
+            "SELECT event_type, event_date, crop_type, item_name, quantity, unit, "
+            "sale_channel, note "
+            "FROM field_activity_log WHERE sample_id = ? "
+            "ORDER BY event_date DESC, id DESC LIMIT 30",
+            (sample_id,),
+        ).fetchall()
+        regional_patterns = _regional_activity_patterns(connection, sample_id)
     finally:
         connection.close()
 
     crop_reports = [dict(row) for row in reports]
+    field_activity = [dict(row) for row in activities]
     mismatch = None
     if "-AUTO-" in sample_id:
         try:
@@ -150,11 +188,15 @@ def prepare_field_intelligence(sample_id: str, question: str) -> dict:
         "latest_satellite_analysis": analysis,
         "weather_adjusted_grid_comparison": mismatch,
         "crop_reports": crop_reports,
+        "farmer_reported_activity_timeline": field_activity,
+        "nearby_reported_timing_patterns": regional_patterns,
         "evidence_audit": _confidence_audit(analysis, crop_reports),
     }
     return {
         "intent": intent,
         "tools_used": ["saved_field_history", "crop_reports", "evidence_quality_audit"]
+        + (["farmer_activity_diary"] if field_activity else [])
+        + (["nearby_field_activity_patterns"] if regional_patterns else [])
         + (["weather_analog_comparison"] if mismatch else []),
         "evidence": evidence,
     }
@@ -166,6 +208,21 @@ def field_agent_instruction(plan: dict) -> str:
             "Give an export-readiness checklist. Separate observed data from user reports. "
             "List missing verification such as actual crop identity, harvest quantity, grade, "
             "residue/food-safety evidence, aggregation, and buyer requirements. Never infer these from NDVI."
+        ),
+        "season_planning": (
+            "Use saved sowing, irrigation, manure and fertilizer dates as farmer-reported history. "
+            "If nearby timing patterns are present, describe them only as counts from distinct field IDs "
+            "(not distinct farmers), never as the best or optimal window. "
+            "Do not call a date perfect or infer causal yield effects from this record. Explain what this "
+            "field's history shows, state evidence limits, and direct the farmer to a current local "
+            "Krishi Vigyan Kendra or Agriculture Department advisory for a crop-specific action."
+        ),
+        "market_decision": (
+            "Use farmer-reported sale dates, quantities and channels as local context only. Do not claim to "
+            "know live mandi prices, current buyer demand, or a best time to sell. Nearby timing counts "
+            "are not verified outcomes. Never promise a buyer "
+            "or a higher price. Explain what information is missing and suggest checking current quotes, "
+            "storage and transport costs, and buyer terms before deciding."
         ),
         "next_steps": (
             "Give a short, practical field-check plan. Suggest what a person should verify on the ground "
@@ -182,7 +239,8 @@ def field_agent_instruction(plan: dict) -> str:
         "Begusarai, Bihar. You are the synthesis agent in a bounded workflow: a field-history retriever "
         "and evidence-quality auditor have already run. Do not claim access to live imagery, markets, "
         "export buyers, or user identity. NDVI is greenness only; it does not confirm crop type, health, "
-        "yield, harvest volume, or export quality. Crop reports are user-reported and may be unverified. "
+        "yield, harvest volume, or export quality. Crop reports and activity dates are farmer-reported "
+        "and may be unverified. "
         "State when evidence is missing or limited. Use simple Hindi by default for farmers in Bihar, "
         "avoid technical terms, and give short everyday explanations. Match the user's language when "
         "they use another language. Never ask for passwords, API keys, or personal contact details. "

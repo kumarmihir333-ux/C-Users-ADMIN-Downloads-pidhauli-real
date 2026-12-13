@@ -136,6 +136,54 @@
                 </label>
                 <button type="submit">जानकारी सुरक्षित करें · Save field details</button>
               </form>
+              <details class="field-diary-details">
+                <summary>खेत का काम और तारीख़ दर्ज करें · Record field activity</summary>
+                <div class="field-diary-purpose">
+                  <h4>हम यह जानकारी क्यों पूछते हैं? · Why Pidhauli asks</h4>
+                  <p>आपकी बताई तारीख़ों को इस जगह के उपग्रह और मौसम के पुराने रिकॉर्ड के साथ समझने के लिए। बहुत-से मौसमों के रिकॉर्ड से आगे चलकर स्थानीय जानकारी बेहतर हो सकती है। · These dates help compare reported farm activity with this place’s satellite and weather history.</p>
+                  <p><strong>अभी यह सीखने और शोध का रिकॉर्ड है।</strong> यह खाद की पक्की मात्रा, बुआई की सही तारीख़, सही भाव या खरीदार नहीं बताता। · <strong>Today this is a learning and research record.</strong> It does not calculate a verified fertilizer dose, promise a perfect sowing window or price, or connect you to a live buyer.</p>
+                  <p><strong>साझा जानकारी · Sharing:</strong> खेत की मेड़ सार्वजनिक नक्शे पर दिखती है। यहाँ की गतिविधि भी यह खेत खोलने वाले लोग देख सकते हैं। नाम, फोन या खरीदार का निजी संपर्क न लिखें। अभी दर्ज जानकारी को इस पेज से हटाने का विकल्प नहीं है—तभी साझा करें जब आप सहज हों। आप इसे छोड़ सकते हैं। · This field boundary and diary entries are visible to people viewing this field. Do not enter names, phone numbers or private buyer contacts. Entries cannot yet be removed from this page, so share only if you are comfortable. You can skip this.</p>
+                </div>
+                <form id="fieldDiaryForm" class="crop-observation-form">
+                  <label>कौन-सा काम? · Activity
+                    <select name="event_type" required>
+                      <option value="">एक चुनें · Choose one</option>
+                      <option value="sowing">बुआई · Sowing</option>
+                      <option value="irrigation">सिंचाई · Irrigation</option>
+                      <option value="fertilizer">रासायनिक खाद · Fertilizer</option>
+                      <option value="manure">गोबर खाद / कम्पोस्ट · Manure</option>
+                      <option value="harvest">कटाई · Harvest</option>
+                      <option value="sale">बिक्री · Sale</option>
+                      <option value="other">दूसरा काम · Other</option>
+                    </select>
+                  </label>
+                  <label>किस तारीख़ को? · Date<input name="event_date" type="date" required /></label>
+                  <label>फसल (वैकल्पिक) · Crop
+                    <select name="crop_type">
+                      <option value="">Choose crop if known</option>
+                      <option value="wheat">Wheat</option><option value="maize">Maize</option>
+                      <option value="rice">Rice</option><option value="potato">Potato</option>
+                      <option value="lentil">Lentil</option><option value="mustard">Mustard</option>
+                      <option value="other">Other / mixed</option>
+                    </select>
+                  </label>
+                  <label>क्या डाला या बेचा? (वैकल्पिक) · What was used or sold?
+                    <input name="item_name" type="text" maxlength="100" placeholder="For example: urea, farmyard manure, wheat" />
+                  </label>
+                  <label>मात्रा (वैकल्पिक) · Amount<input name="quantity" type="number" min="0" max="100000000" step="0.01" inputmode="decimal" /></label>
+                  <label>मात्रा की इकाई · Unit
+                    <select name="unit"><option value="">No amount</option><option value="kg">kg</option><option value="kg_per_acre">kg per acre</option><option value="litre">litre</option><option value="litre_per_acre">litre per acre</option><option value="quintal">quintal</option><option value="mm">mm of irrigation</option><option value="bag">bag</option><option value="other">Other</option></select>
+                  </label>
+                  <label>कहाँ बेचा? (बिक्री पर) · Selling place
+                    <select name="sale_channel"><option value="">Not a sale / not recorded</option><option value="village_buyer">Village buyer</option><option value="mandi">Mandi</option><option value="fpo">Farmer group / FPO</option><option value="processor">Processor</option><option value="other">Other</option></select>
+                  </label>
+                  <label>छोटी जानकारी (वैकल्पिक) · Note<input name="note" type="text" maxlength="300" placeholder="खेत की बात लिखें; नाम या फोन न लिखें" /></label>
+                  <label class="crop-contact-consent"><input name="consent_to_research" type="checkbox" required />मैं समझता/समझती हूँ कि इस खेत को देखने वाले लोग यह जानकारी देख सकते हैं। मैं स्थानीय खेती की जानकारी के लिए इसे साझा करने पर सहमत हूँ। · I understand people viewing this public field can see these details, and agree to share them for local agricultural learning.</label>
+                  <button type="submit">काम दर्ज करें · Save activity</button>
+                </form>
+                <span id="fieldDiaryStatus" role="status" aria-live="polite"></span>
+                <div id="fieldDiaryEntries" class="crop-observation-reports"></div>
+              </details>
               <span id="cropObservationStatus" role="status" aria-live="polite"></span>
               <div id="cropObservationReports" class="crop-observation-reports"></div>
               <div class="field-analysis-history">

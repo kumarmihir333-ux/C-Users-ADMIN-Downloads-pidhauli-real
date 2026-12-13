@@ -29,6 +29,7 @@
           document.querySelector('#cropObservationStatus').textContent = '';
           loadCropObservations(selectedWeatherMismatchCellId);
           loadFieldAnalysisHistory(selectedWeatherMismatchCellId);
+          loadFieldDiary(selectedWeatherMismatchCellId);
           const events = properties.events || [];
           if (!events.length) {
             const empty = document.createElement('p');
