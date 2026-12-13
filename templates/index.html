@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Pidhauli — Satellite map and field analysis</title>
+    <title>Pidhauli — Every field has a story</title>
     <link rel="preconnect" href="https://unpkg.com" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,13 +18,22 @@
   <body>
     <div class="shell">
 {% include 'partials/navigation.html' %}      <main class="page-content">
-        <section class="dashboard-heading">
-          <div>
-            <p class="dashboard-kicker">PIDHAULI · BEGUSARAI, BIHAR</p>
-            <h1>Measure your field</h1>
-            <p class="dashboard-subtitle">Find your location, mark the edges of your land, and see its approximate size.</p>
+        <section class="dashboard-heading aspiration-hero">
+          <div class="aspiration-copy">
+            <p class="dashboard-kicker">आपकी ज़मीन · आपका अनुभव · आपकी कहानी</p>
+            <h1>हर खेत की अपनी कहानी।<span>Every field has a story.</span></h1>
+            <p class="dashboard-subtitle">अपने खेत का नक्शा बनाएँ, उसका रकबा जानें और हर मौसम की फसल का रिकॉर्ड रखें।<br />Map your land, learn its approximate area, and keep a record of each crop season.</p>
+            <a class="hero-map-link" href="#map">अपने खेत से शुरू करें <span aria-hidden="true">↓</span> · Start with your field</a>
           </div>
-          <div class="dashboard-live"><span class="dot"></span> FIELD MEASUREMENT</div>
+          <div class="hero-art" aria-hidden="true">
+            <span class="hero-sun"></span><span class="hero-field-line line-one"></span><span class="hero-field-line line-two"></span><span class="hero-field-line line-three"></span>
+            <p>आपकी मेहनत<br /><small>deserves a record</small></p>
+          </div>
+          <ol class="field-journey" aria-label="How to begin">
+            <li><span>१</span> Find your land</li>
+            <li><span>२</span> Mark its edges</li>
+            <li><span>३</span> Save your crop</li>
+          </ol>
         </section>
 {% include 'partials/map.html' %}      </main>
     </div>
