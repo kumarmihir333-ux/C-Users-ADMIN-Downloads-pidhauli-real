@@ -2,6 +2,9 @@
         const cropObservationStatus = document.querySelector('#cropObservationStatus');
         const cropObservationReports = document.querySelector('#cropObservationReports');
         const cropYearSelect = document.querySelector('#cropObservationYear');
+        const saleDateInput = cropObservationForm.querySelector('[name="sale_date"]');
+        const today = new Date();
+        saleDateInput.max = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
         const cropMonths = [
           'January', 'February', 'March', 'April', 'May', 'June',
           'July', 'August', 'September', 'October', 'November', 'December'
@@ -122,8 +125,14 @@
           const submitButton = cropObservationForm.querySelector('button[type="submit"]');
           const formData = new FormData(cropObservationForm);
           const monthValue = (name) => formData.get(name) ? Number(formData.get(name)) : null;
+          const optionalNumber = (name) => formData.get(name) ? Number(formData.get(name)) : null;
           const yieldInput = formData.get('yield_quintal_per_hectare');
           const contactPhone = String(formData.get('contact_phone') || '').trim();
+          const saleFieldNames = [
+            'sale_date', 'price_per_kg', 'quantity_quintal', 'sale_channel', 'market_name',
+            'stored_before_sale', 'storage_cost_per_quintal', 'transport_cost_per_quintal'
+          ];
+          const hasSaleReport = saleFieldNames.some((name) => String(formData.get(name) || '').trim());
           const payload = {
             ...(selectedWeatherMismatchCellId ? { sample_id: selectedWeatherMismatchCellId } : { boundary: selectedCropObservationBoundary }),
             crop_type: formData.get('crop_type'),
@@ -137,6 +146,18 @@
             contact_phone: contactPhone,
             contact_consent: formData.get('contact_consent') === 'on'
           };
+          if (hasSaleReport) {
+            payload.sale_report = {
+              sale_date: formData.get('sale_date'),
+              price_per_kg: optionalNumber('price_per_kg'),
+              quantity_quintal: optionalNumber('quantity_quintal'),
+              sale_channel: formData.get('sale_channel'),
+              market_name: formData.get('market_name'),
+              stored_before_sale: formData.get('stored_before_sale'),
+              storage_cost_per_quintal: optionalNumber('storage_cost_per_quintal'),
+              transport_cost_per_quintal: optionalNumber('transport_cost_per_quintal')
+            };
+          }
           submitButton.disabled = true;
           cropObservationStatus.textContent = 'Saving this crop-season report…';
           try {

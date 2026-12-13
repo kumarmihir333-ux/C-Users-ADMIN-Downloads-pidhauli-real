@@ -19,6 +19,7 @@ DB_PATH = os.path.join(DATA_DIR, 'pidhauli.db')
 SCHEMA_PATH = os.path.join(BASE_DIR, 'database', 'schema.sql')
 SATELLITE_SAMPLE_SCHEMA_PATH = os.path.join(BASE_DIR, 'database', 'satellite_samples.sql')
 CROP_OBSERVATIONS_SCHEMA_PATH = os.path.join(BASE_DIR, 'database', 'crop_observations.sql')
+FARMER_SALE_REPORTS_SCHEMA_PATH = os.path.join(BASE_DIR, 'database', 'farmer_sale_reports.sql')
 SATELLITE_ANALYSIS_JOBS_SCHEMA_PATH = os.path.join(BASE_DIR, 'database', 'satellite_analysis_jobs.sql')
 PLANETARY_COMPUTER_STAC_URL = 'https://planetarycomputer.microsoft.com/api/stac/v1'
 
@@ -87,6 +88,8 @@ def init_db():
     with open(SATELLITE_SAMPLE_SCHEMA_PATH, 'r', encoding='utf-8') as fh:
         conn.executescript(fh.read())
     with open(CROP_OBSERVATIONS_SCHEMA_PATH, 'r', encoding='utf-8') as fh:
+        conn.executescript(fh.read())
+    with open(FARMER_SALE_REPORTS_SCHEMA_PATH, 'r', encoding='utf-8') as fh:
         conn.executescript(fh.read())
     with open(SATELLITE_ANALYSIS_JOBS_SCHEMA_PATH, 'r', encoding='utf-8') as fh:
         conn.executescript(fh.read())

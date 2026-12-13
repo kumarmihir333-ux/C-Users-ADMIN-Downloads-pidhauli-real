@@ -4,6 +4,8 @@ import math
 import json
 import re
 import uuid
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 
 from flask import jsonify, request
 
@@ -138,6 +140,8 @@ def api_crop_observations():
     note = payload.get("note", "")
     contact_phone = payload.get("contact_phone", "")
     contact_consent = payload.get("contact_consent") is True
+    sale_payload = payload.get("sale_report")
+    sale_report = None
     if not isinstance(irrigation, str) or irrigation not in IRRIGATION_TYPES:
         return jsonify({"error": "Choose a valid irrigation response."}), 400
     if not isinstance(evidence_type, str) or evidence_type not in EVIDENCE_TYPES:
@@ -159,6 +163,56 @@ def api_crop_observations():
     if contact_phone:
         contact_phone = "+91" + phone_digits[-10:]
 
+    if sale_payload is not None:
+        if not isinstance(sale_payload, dict):
+            return jsonify({"error": "Sale details must be sent as an object."}), 400
+        try:
+            sale_date = datetime.strptime(sale_payload.get("sale_date"), "%Y-%m-%d").date()
+        except (TypeError, ValueError):
+            return jsonify({"error": "Enter the date you sold this crop."}), 400
+        today_in_bihar = datetime.now(ZoneInfo("Asia/Kolkata")).date()
+        if sale_date < date(2016, 1, 1) or sale_date > today_in_bihar:
+            return jsonify({"error": "Sale date must be between 2016 and today."}), 400
+
+        def sale_number(key, label, minimum, maximum, required=False):
+            raw = sale_payload.get(key)
+            if raw in (None, ""):
+                if required:
+                    raise ValueError(f"Enter {label} to save this sale record.")
+                return None
+            if isinstance(raw, bool):
+                raise ValueError(f"{label.capitalize()} must be a number.")
+            try:
+                value = float(raw)
+            except (TypeError, ValueError):
+                raise ValueError(f"{label.capitalize()} must be a number.") from None
+            if not math.isfinite(value) or not minimum <= value <= maximum:
+                raise ValueError(f"{label.capitalize()} must be between {minimum:g} and {maximum:g}.")
+            return value
+
+        try:
+            quantity_quintal = sale_number("quantity_quintal", "quantity in quintals", 0.01, 100000, True)
+            price_per_kg = sale_number("price_per_kg", "sale price per kilogram", 0, 1000, True)
+            storage_cost = sale_number("storage_cost_per_quintal", "storage cost per quintal", 0, 100000)
+            transport_cost = sale_number("transport_cost_per_quintal", "transport cost per quintal", 0, 100000)
+        except ValueError as error:
+            return jsonify({"error": str(error)}), 400
+        sale_channel = sale_payload.get("sale_channel")
+        if not isinstance(sale_channel, str) or sale_channel not in {"village_buyer", "mandi", "fpo", "processor", "other"}:
+            return jsonify({"error": "Choose where you sold this crop."}), 400
+        stored_before_sale = sale_payload.get("stored_before_sale")
+        if not isinstance(stored_before_sale, str) or stored_before_sale not in {"yes", "no", "unknown"}:
+            return jsonify({"error": "Choose whether the crop was stored before sale."}), 400
+        market_name = sale_payload.get("market_name", "")
+        if not isinstance(market_name, str) or len(market_name.strip()) > 100:
+            return jsonify({"error": "Market or buyer name must be 100 characters or fewer."}), 400
+        sale_report = {
+            "sale_date": sale_date.isoformat(), "quantity_quintal": quantity_quintal,
+            "price_per_kg": price_per_kg, "sale_channel": sale_channel,
+            "market_name": market_name.strip(), "stored_before_sale": stored_before_sale,
+            "storage_cost_per_quintal": storage_cost, "transport_cost_per_quintal": transport_cost,
+        }
+
     connection = get_db_connection()
     try:
         if geometry is None and not (_known_grid_cell(sample_id) or _known_custom_field(connection, sample_id)):
@@ -176,6 +230,18 @@ def api_crop_observations():
             (sample_id, crop_type, year, sowing_month, harvest_month, yield_value,
              irrigation, evidence_type, note.strip(), contact_phone or None),
         )
+        if sale_report:
+            connection.execute(
+                "INSERT INTO farmer_sale_reports "
+                "(sample_id, crop_type, crop_year, sale_date, quantity_quintal, price_per_kg, "
+                "sale_channel, market_name, stored_before_sale, storage_cost_per_quintal, "
+                "transport_cost_per_quintal) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (sample_id, crop_type, year, sale_report["sale_date"],
+                 sale_report["quantity_quintal"], sale_report["price_per_kg"],
+                 sale_report["sale_channel"], sale_report["market_name"],
+                 sale_report["stored_before_sale"], sale_report["storage_cost_per_quintal"],
+                 sale_report["transport_cost_per_quintal"]),
+            )
         connection.commit()
         observation_id = cursor.lastrowid
     finally:
@@ -184,5 +250,10 @@ def api_crop_observations():
         "id": observation_id,
         "sample_id": sample_id,
         "status": "user_reported_unverified",
-        "message": "\u0906\u092a\u0915\u0947 \u0916\u0947\u0924 \u0915\u0940 \u091c\u093e\u0928\u0915\u093e\u0930\u0940 \u0938\u0941\u0930\u0915\u094d\u0937\u093f\u0924 \u0939\u094b \u0917\u0908\u0964 \u0906\u092a\u0915\u093e \u0928\u0902\u092c\u0930 \u0938\u093e\u0930\u094d\u0935\u091c\u0928\u093f\u0915 \u0928\u0939\u0940\u0902 \u0926\u093f\u0916\u0947\u0917\u093e\u0964 · Field details saved. Your number is not shown publicly.",
+        "sale_report_saved": bool(sale_report),
+        "message": (
+            "Crop and sale record saved. The sale price will not appear on the public map."
+            if sale_report else
+            "Field details saved. Your phone number is not shown publicly."
+        ),
     }), 201

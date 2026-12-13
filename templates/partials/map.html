@@ -72,8 +72,8 @@
             <summary>Your field and crop details</summary>
             <button id="recordCustomField" type="button" disabled hidden>Add crop details</button>
             <section id="cropObservationSection" class="crop-observation-section" hidden aria-labelledby="cropObservationTitle">
-              <h4 id="cropObservationTitle">अपने खेत की जानकारी दें · Tell us about your crop</h4>
-              <p id="cropObservationContext">यह जानकारी खेत के नक्शे से जुड़ेगी। आपका फोन नंबर दूसरों को नहीं दिखेगा।</p>
+              <h4 id="cropObservationTitle">अपनी फसल की कहानी दर्ज करें · Add to your field’s story</h4>
+              <p id="cropObservationContext">फसल और बुआई-कटाई का समय दर्ज करें। चाहें तो बिक्री का भाव भी बताएँ—कम भाव भी मायने रखता है। बिक्री का दाम सार्वजनिक नक्शे पर नहीं दिखेगा। · Record the crop and its season. If you choose, share what you received when you sold it; low prices matter too. Sale prices are not shown on the public map.</p>
               <form id="cropObservationForm" class="crop-observation-form">
                 <label>फसल · Crop
                   <select name="crop_type" required>
@@ -110,6 +110,24 @@
                       <option value="other">अन्य · Other</option>
                     </select>
                   </label>
+                </details>
+                <details class="sale-report-details">
+                  <summary>बिक्री का भाव क्या मिला? · What did you receive when you sold? (optional)</summary>
+                  <p>कम भाव भी गिनी जाने वाली बात है। तारीख, मात्रा, बिक्री की जगह और भंडारण या ढुलाई का खर्च बताएगा कि किसान के पास कौन से विकल्प थे। यह किसान की बताई जानकारी है, मंडी का सत्यापित भाव नहीं; सार्वजनिक नक्शे पर नहीं दिखेगी। · A low price deserves to count. Date, quantity, selling place, and storage or transport costs help us study which choices were available. This is a farmer-reported record, not a verified mandi quote, and won’t appear on the public map.</p>
+                  <div class="sale-report-grid">
+                    <label>बिक्री की तारीख · Sale date<input name="sale_date" type="date" /></label>
+                    <label>आपको कितना मिला? · Price received (₹ per kg)<input name="price_per_kg" type="number" min="0" max="1000" step="0.01" inputmode="decimal" placeholder="e.g. 3.00" /></label>
+                    <label>कितना बेचा? · Quantity sold (quintals)<input name="quantity_quintal" type="number" min="0.01" max="100000" step="0.01" inputmode="decimal" placeholder="e.g. 12" /></label>
+                    <label>कहाँ बेचा? · Where did you sell?
+                      <select name="sale_channel"><option value="">Choose a selling place</option><option value="village_buyer">गाँव में व्यापारी · Village buyer</option><option value="mandi">मंडी · Mandi</option><option value="fpo">किसान समूह / FPO · Farmer group</option><option value="processor">प्रोसेसर · Processor</option><option value="other">अन्य · Other</option></select>
+                    </label>
+                    <label>मंडी या खरीदार का नाम · Mandi or buyer (optional)<input name="market_name" type="text" maxlength="100" /></label>
+                    <label>बेचने से पहले रखा था? · Stored before sale?
+                      <select name="stored_before_sale"><option value="">Choose one</option><option value="yes">हाँ · Yes</option><option value="no">नहीं · No</option><option value="unknown">पता नहीं · Not sure</option></select>
+                    </label>
+                    <label>भंडारण खर्च · Storage cost (₹ per quintal)<input name="storage_cost_per_quintal" type="number" min="0" max="100000" step="0.01" inputmode="decimal" /></label>
+                    <label>ढुलाई खर्च · Transport cost (₹ per quintal)<input name="transport_cost_per_quintal" type="number" min="0" max="100000" step="0.01" inputmode="decimal" /></label>
+                  </div>
                 </details>
                 <label>मोबाइल नंबर (वैकल्पिक) · Phone number (optional)<input name="contact_phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="10 अंकों का नंबर · 10-digit number" /></label>
                 <label class="crop-contact-consent"><input name="contact_consent" type="checkbox" />इस नंबर पर खेत के बारे में संपर्क करने की अनुमति है। · I agree to be contacted about this field.</label>
