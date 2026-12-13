@@ -1,0 +1,116 @@
+"""Small community crop-season reports attached to selected research grid cells."""
+
+import math
+
+from flask import jsonify, request
+
+from app import app, get_db_connection, limiter
+from routes.environmental_anomalies import _load_mismatch_collection
+
+CROP_TYPES = {"wheat", "maize", "rice", "potato", "lentil", "mustard", "other"}
+IRRIGATION_TYPES = {"yes", "no", "unknown"}
+EVIDENCE_TYPES = {"farmer_report", "field_visit", "official_record", "other"}
+
+
+def _known_grid_cell(sample_id):
+    collection = _load_mismatch_collection()
+    return any(
+        feature.get("properties", {}).get("sample_id") == sample_id
+        for feature in collection.get("features", [])
+    )
+
+
+@app.route("/api/satellite/crop-observations", methods=["GET", "POST"])
+@limiter.limit("30 per minute", methods=["GET"])
+@limiter.limit("5 per hour", methods=["POST"])
+def api_crop_observations():
+    if request.method == "GET":
+        sample_id = (request.args.get("sample_id") or "").strip()
+        if not sample_id or len(sample_id) > 60:
+            return jsonify({"error": "Choose a grid cell first."}), 400
+        if not _known_grid_cell(sample_id):
+            return jsonify({"error": "That grid cell is not in the research map."}), 404
+        connection = get_db_connection()
+        try:
+            total = connection.execute(
+                "SELECT COUNT(*) FROM crop_observations WHERE sample_id = ?", (sample_id,)
+            ).fetchone()[0]
+            rows = connection.execute(
+                "SELECT crop_type, crop_year, sowing_month, harvest_month, "
+                "yield_quintal_per_hectare, irrigation, evidence_type, note, submitted_at "
+                "FROM crop_observations WHERE sample_id = ? "
+                "ORDER BY submitted_at DESC, id DESC LIMIT 20",
+                (sample_id,),
+            ).fetchall()
+        finally:
+            connection.close()
+        return jsonify({"sample_id": sample_id, "report_count": total, "reports": [dict(row) for row in rows]})
+
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        return jsonify({"error": "A JSON crop observation is required."}), 400
+    sample_id = payload.get("sample_id")
+    if not isinstance(sample_id, str) or not 1 <= len(sample_id) <= 60 or not _known_grid_cell(sample_id):
+        return jsonify({"error": "Select a valid research grid cell."}), 400
+    crop_type = payload.get("crop_type")
+    if not isinstance(crop_type, str) or crop_type not in CROP_TYPES:
+        return jsonify({"error": "Choose a crop from the list."}), 400
+    year = payload.get("crop_year")
+    if isinstance(year, bool) or not isinstance(year, int) or not 2016 <= year <= 2026:
+        return jsonify({"error": "Crop year must be between 2016 and 2026."}), 400
+
+    def optional_month(key):
+        value = payload.get(key)
+        if value in (None, ""):
+            return None
+        if isinstance(value, bool) or not isinstance(value, int) or not 1 <= value <= 12:
+            raise ValueError(f"{key.replace('_', ' ').capitalize()} must be a month from 1 to 12.")
+        return value
+
+    try:
+        sowing_month = optional_month("sowing_month")
+        harvest_month = optional_month("harvest_month")
+    except ValueError as error:
+        return jsonify({"error": str(error)}), 400
+
+    yield_value = payload.get("yield_quintal_per_hectare")
+    if yield_value in (None, ""):
+        yield_value = None
+    else:
+        try:
+            yield_value = float(yield_value)
+        except (TypeError, ValueError):
+            return jsonify({"error": "Yield must be a number in quintals per hectare."}), 400
+        if not math.isfinite(yield_value) or not 0 <= yield_value <= 200:
+            return jsonify({"error": "Yield must be between 0 and 200 quintals per hectare."}), 400
+
+    irrigation = payload.get("irrigation", "unknown")
+    evidence_type = payload.get("evidence_type")
+    note = payload.get("note", "")
+    if not isinstance(irrigation, str) or irrigation not in IRRIGATION_TYPES:
+        return jsonify({"error": "Choose a valid irrigation response."}), 400
+    if not isinstance(evidence_type, str) or evidence_type not in EVIDENCE_TYPES:
+        return jsonify({"error": "Choose how this crop observation was verified."}), 400
+    if not isinstance(note, str) or len(note) > 300:
+        return jsonify({"error": "The note must be 300 characters or fewer."}), 400
+
+    connection = get_db_connection()
+    try:
+        cursor = connection.execute(
+            "INSERT INTO crop_observations "
+            "(sample_id, crop_type, crop_year, sowing_month, harvest_month, "
+            "yield_quintal_per_hectare, irrigation, evidence_type, note) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (sample_id, crop_type, year, sowing_month, harvest_month, yield_value,
+             irrigation, evidence_type, note.strip()),
+        )
+        connection.commit()
+        observation_id = cursor.lastrowid
+    finally:
+        connection.close()
+    return jsonify({
+        "id": observation_id,
+        "sample_id": sample_id,
+        "status": "user_reported_unverified",
+        "message": "Crop observation saved for research review.",
+    }), 201

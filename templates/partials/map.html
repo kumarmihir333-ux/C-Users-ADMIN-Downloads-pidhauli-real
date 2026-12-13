@@ -50,6 +50,51 @@
             <strong id="weatherMismatchTitle">Weather and greenness comparison</strong>
             <p id="weatherMismatchSummary"></p>
             <div id="weatherMismatchEvents" class="weather-mismatch-events"></div>
+            <section id="cropObservationSection" class="crop-observation-section" hidden aria-labelledby="cropObservationTitle">
+              <h4 id="cropObservationTitle">Add a crop-season observation</h4>
+              <p>Report what grew in this grid and when. Repeated reports can check crop calendars against satellite and weather patterns. Records remain user-reported until checked; do not enter names or contact details.</p>
+              <form id="cropObservationForm" class="crop-observation-form">
+                <label>Crop
+                  <select name="crop_type" required>
+                    <option value="">Choose crop</option>
+                    <option value="wheat">Wheat</option>
+                    <option value="maize">Maize</option>
+                    <option value="rice">Rice</option>
+                    <option value="potato">Potato</option>
+                    <option value="lentil">Lentil</option>
+                    <option value="mustard">Mustard</option>
+                    <option value="other">Other / mixed crop</option>
+                  </select>
+                </label>
+                <label>Crop year
+                  <select name="crop_year" id="cropObservationYear" required>
+                    <option value="">Choose year</option>
+                  </select>
+                </label>
+                <label>Sowing month <select name="sowing_month" class="crop-month"><option value="">Unknown</option></select></label>
+                <label>Harvest month <select name="harvest_month" class="crop-month"><option value="">Unknown</option></select></label>
+                <label>Yield (quintals/hectare, optional)
+                  <input name="yield_quintal_per_hectare" type="number" min="0" max="200" step="0.1" placeholder="e.g. 35" />
+                </label>
+                <label>Irrigation
+                  <select name="irrigation"><option value="unknown">Unknown</option><option value="yes">Irrigated</option><option value="no">Rain-fed</option></select>
+                </label>
+                <label>Evidence basis
+                  <select name="evidence_type" required>
+                    <option value="farmer_report">Farmer report</option>
+                    <option value="field_visit">Field visit</option>
+                    <option value="official_record">Official record</option>
+                    <option value="other">Other</option>
+                  </select>
+                </label>
+                <label class="crop-observation-note">Optional note
+                  <input name="note" type="text" maxlength="300" placeholder="Useful context; no personal details" />
+                </label>
+                <button type="submit">Save crop observation</button>
+              </form>
+              <span id="cropObservationStatus" role="status" aria-live="polite"></span>
+              <div id="cropObservationReports" class="crop-observation-reports"></div>
+            </section>
           </section>
           <div class="map-footer">
             <span>Satellite basemap</span>

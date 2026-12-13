@@ -5,17 +5,22 @@
         const weatherMismatchEvents = document.querySelector('#weatherMismatchEvents');
         let weatherMismatchLayer = null;
         let weatherMismatchLegend = null;
+        let selectedWeatherMismatchCellId = null;
 
         const monthName = (month) => new Date(2000, month - 1, 1)
           .toLocaleDateString('en-IN', { month: 'long' });
 
         const renderMismatchDetails = (feature) => {
           const properties = feature.properties;
+          selectedWeatherMismatchCellId = properties.sample_id;
           weatherMismatchPanel.hidden = false;
           weatherMismatchTitle.textContent = `${properties.sample_id} · ${properties.district}`;
           weatherMismatchSummary.textContent =
             `${properties.low_greenness_events} unusually low and ${properties.high_greenness_events} unusually high greenness months across ${properties.matched_months} weather analog comparisons. Select a month below to inspect its reference periods.`;
           weatherMismatchEvents.replaceChildren();
+          document.querySelector('#cropObservationSection').hidden = false;
+          document.querySelector('#cropObservationStatus').textContent = '';
+          loadCropObservations(selectedWeatherMismatchCellId);
           const events = properties.events || [];
           if (!events.length) {
             const empty = document.createElement('p');
@@ -92,6 +97,7 @@
               weatherMismatchTitle.textContent = 'When weather doesn’t explain greenness';
               weatherMismatchEvents.replaceChildren();
               weatherMismatchPanel.hidden = false;
+              document.querySelector('#cropObservationSection').hidden = true;
               weatherMismatchButton.textContent = 'Hide weather mismatches';
               mapStatus.textContent = 'Click a grid cell to inspect its historical weather analogs.';
             } catch (error) {

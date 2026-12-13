@@ -193,6 +193,21 @@ h1 { font: 500 clamp(48px, 6.1vw, 84px)/.98 Georgia, serif; letter-spacing: -0.0
 .weather-mismatch-event strong { font-size: 10px; }
 .weather-mismatch-event p { margin: 6px 0; color: #b3bdb4; font-size: 9px; line-height: 1.5; }
 .weather-mismatch-event small { color: #8b978d; font-size: 8px; }
+.crop-observation-section { margin-top: 16px; padding-top: 13px; border-top: 1px solid rgba(255,255,255,.1); }
+.crop-observation-section[hidden] { display: none; }
+.crop-observation-section h4 { margin: 0; font-size: 12px; }
+.crop-observation-section > p { max-width: 760px; margin: 5px 0 10px; color: #98a49a; font-size: 9px; line-height: 1.5; }
+.crop-observation-form { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 8px; align-items: end; }
+.crop-observation-form label { display: grid; gap: 4px; color: #a8b2a9; font-size: 8px; }
+.crop-observation-form input, .crop-observation-form select { min-width: 0; width: 100%; padding: 7px; color: #e4e9e1; background: #141a16; border: 1px solid #586657; font: 9px 'DM Sans',sans-serif; }
+.crop-observation-form button { min-height: 31px; padding: 6px 10px; color: #172019; background: var(--lime); border: 1px solid #d5f2b0; font: 9px 'DM Mono',monospace; cursor: pointer; }
+.crop-observation-form button:disabled { opacity: .55; cursor: wait; }
+.crop-observation-note { grid-column: span 2; }
+#cropObservationStatus { display: block; margin: 8px 0; color: #a6b29f; font-size: 9px; }
+.crop-observation-reports { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 6px; }
+.crop-observation-report { padding: 8px; background: #202a24; border-left: 2px solid #a8c576; }
+.crop-observation-report strong { font-size: 9px; }
+.crop-observation-report p, .crop-observation-report small { display: block; margin: 4px 0 0; color: #a4afa5; font-size: 8px; line-height: 1.4; }
 .weather-mismatch-legend { padding: 9px 11px; background: rgba(16,24,20,.94); color: #e4e9e1; border: 1px solid #59685c; font: 9px 'DM Mono',monospace; }
 .weather-mismatch-legend strong, .weather-mismatch-legend span { display: block; margin: 3px 0; }
 .weather-mismatch-legend i { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; }
