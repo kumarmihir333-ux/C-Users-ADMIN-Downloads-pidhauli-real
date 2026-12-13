@@ -70,7 +70,7 @@
           </section>
           <details id="fieldResearchDetails" class="field-research-details" hidden>
             <summary>Your field and crop details</summary>
-            <button id="recordCustomField" type="button" disabled hidden>Add crop details</button>
+            <button id="recordCustomField" type="button" disabled hidden>Save field &amp; link history</button>
             <section id="cropObservationSection" class="crop-observation-section" hidden aria-labelledby="cropObservationTitle">
               <h4 id="cropObservationTitle">अपनी फसल की कहानी दर्ज करें · Add to your field’s story</h4>
               <p id="cropObservationContext">फसल और बुआई-कटाई का समय दर्ज करें। चाहें तो बिक्री का भाव भी बताएँ—कम भाव भी मायने रखता है। बिक्री का दाम सार्वजनिक नक्शे पर नहीं दिखेगा। · Record the crop and its season. If you choose, share what you received when you sold it; low prices matter too. Sale prices are not shown on the public map.</p>
@@ -138,6 +138,11 @@
               </form>
               <span id="cropObservationStatus" role="status" aria-live="polite"></span>
               <div id="cropObservationReports" class="crop-observation-reports"></div>
+              <div class="field-analysis-history">
+                <h4>Existing satellite history linked to this field</h4>
+                <span id="fieldGridHistoryStatus" role="status" aria-live="polite"></span>
+                <div id="fieldGridHistory" class="crop-observation-reports"></div>
+              </div>
               <div class="field-analysis-history">
                 <h4>Saved satellite analyses for this field</h4>
                 <span id="fieldAnalysisHistoryStatus" role="status" aria-live="polite"></span>

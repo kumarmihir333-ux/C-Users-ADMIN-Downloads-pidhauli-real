@@ -29,5 +29,21 @@ CREATE TABLE IF NOT EXISTS satellite_analysis_history (
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+-- A farmer's field is a new geometry. Link it to existing research cells so
+-- their historical observations remain a single, deduplicated source of truth.
+CREATE TABLE IF NOT EXISTS custom_field_grid_cells (
+    field_id TEXT NOT NULL,
+    grid_sample_id TEXT NOT NULL,
+    overlap_area_sqm REAL NOT NULL,
+    field_overlap_pct REAL NOT NULL,
+    linked_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (field_id, grid_sample_id),
+    FOREIGN KEY (field_id) REFERENCES custom_research_fields(sample_id) ON DELETE CASCADE,
+    FOREIGN KEY (grid_sample_id) REFERENCES satellite_sample_fields(sample_id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_custom_field_grid_cells_grid
+    ON custom_field_grid_cells(grid_sample_id);
+
 CREATE INDEX IF NOT EXISTS idx_satellite_analysis_history_field
     ON satellite_analysis_history(sample_id, id DESC);

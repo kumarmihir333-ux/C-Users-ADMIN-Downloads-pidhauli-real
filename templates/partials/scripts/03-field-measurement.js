@@ -67,6 +67,8 @@
           analysisExportStatus.textContent = '';
           checkSatellite.disabled = true;
           recordCustomField.disabled = true;
+          recordCustomField.hidden = true;
+          recordCustomField.textContent = 'Save field & link history';
           document.querySelector('#fieldResearchDetails').hidden = true;
           document.querySelector('#cropObservationSection').hidden = true;
           document.querySelector('#selectionStep').textContent = '1 · \u0905\u092a\u0928\u0940 \u091c\u0917\u0939 \u0922\u0942\u0901\u0922\u0947\u0902 \u092f\u093e \u0916\u0947\u0924 \u091a\u0941\u0928\u0947\u0902';
@@ -203,6 +205,8 @@
           clearMeasure.disabled = false;
           checkSatellite.disabled = false;
           recordCustomField.disabled = false;
+          recordCustomField.hidden = false;
+          recordCustomField.textContent = 'Save field & link history';
           selectedWeatherMismatchCellId = null;
           window.pidhauliSetSelectedField(null);
           selectedCropObservationBoundary = boundaryPoints.map((point) => [point.lng, point.lat]);

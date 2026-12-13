@@ -32,6 +32,51 @@ def _known_custom_field(connection, sample_id):
     ).fetchone() is not None
 
 
+def _link_field_to_existing_grids(connection, field_id, geometry):
+    """Persist links to intersecting cells; historical observation rows stay untouched."""
+    from shapely.geometry import shape
+
+    field_shape = shape(geometry)
+    # Degrees are sufficient for the overlap percentage because both shapes
+    # are in the same small Bihar region; convert the reported area to m².
+    latitude_scale = 111_320.0
+    longitude_scale = latitude_scale * max(
+        0.01, math.cos(math.radians(field_shape.centroid.y))
+    )
+    scale_area = latitude_scale * longitude_scale
+    rows = connection.execute(
+        "SELECT sample_id, boundary_json FROM satellite_sample_fields"
+    ).fetchall()
+    for row in rows:
+        try:
+            grid_shape = shape(json.loads(row["boundary_json"]))
+            intersection_area = field_shape.intersection(grid_shape).area
+        except (TypeError, ValueError):
+            continue
+        if intersection_area <= 0:
+            continue
+        overlap_pct = min(100.0, intersection_area / field_shape.area * 100.0)
+        connection.execute(
+            "INSERT OR IGNORE INTO custom_field_grid_cells "
+            "(field_id, grid_sample_id, overlap_area_sqm, field_overlap_pct) "
+            "VALUES (?, ?, ?, ?)",
+            (field_id, row["sample_id"], intersection_area * scale_area, overlap_pct),
+        )
+
+
+def _field_observation_counts(connection, field_id):
+    row = connection.execute(
+        "SELECT COUNT(DISTINCT links.grid_sample_id) AS grid_count, "
+        "COUNT(observations.id) AS observation_count "
+        "FROM custom_field_grid_cells links "
+        "LEFT JOIN satellite_sample_observations observations "
+        "ON observations.sample_id = links.grid_sample_id "
+        "WHERE links.field_id = ?",
+        (field_id,),
+    ).fetchone()
+    return {"linked_grid_count": row["grid_count"], "linked_observation_count": row["observation_count"]}
+
+
 @app.route("/api/satellite/research-fields", methods=["GET"])
 @limiter.limit("30 per minute")
 def api_research_fields():
@@ -43,6 +88,20 @@ def api_research_fields():
             "(SELECT COUNT(*) FROM satellite_analysis_history h WHERE h.sample_id = f.sample_id) AS analysis_count "
             "FROM custom_research_fields f ORDER BY f.created_at DESC LIMIT 500"
         ).fetchall()
+        field_counts = {
+            row["sample_id"]: _field_observation_counts(connection, row["sample_id"])
+            for row in rows
+        }
+        for row in rows:
+            if field_counts[row["sample_id"]]["linked_grid_count"]:
+                continue
+            try:
+                geometry = json.loads(row["boundary_json"])
+                _link_field_to_existing_grids(connection, row["sample_id"], geometry)
+                field_counts[row["sample_id"]] = _field_observation_counts(connection, row["sample_id"])
+            except (TypeError, ValueError):
+                continue
+        connection.commit()
     finally:
         connection.close()
     features = []
@@ -54,8 +113,95 @@ def api_research_fields():
         features.append({"type": "Feature", "geometry": geometry, "properties": {
             "sample_id": row["sample_id"], "created_at": row["created_at"],
             "report_count": row["report_count"], "analysis_count": row["analysis_count"],
+            **field_counts[row["sample_id"]],
         }})
     return jsonify({"type": "FeatureCollection", "features": features})
+
+
+@app.route("/api/satellite/research-fields", methods=["POST"])
+@limiter.limit("10 per hour")
+def api_save_research_field():
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        return jsonify({"error": "A field boundary is required."}), 400
+    try:
+        geometry = parse_satellite_geometry(payload)
+    except ValueError as error:
+        return jsonify({"error": str(error)}), 400
+    boundary_json = json.dumps(geometry, separators=(",", ":"), sort_keys=True)
+    connection = get_db_connection()
+    try:
+        existing = connection.execute(
+            "SELECT sample_id FROM custom_research_fields WHERE boundary_json = ? LIMIT 1",
+            (boundary_json,),
+        ).fetchone()
+        if existing:
+            field_id = existing["sample_id"]
+            # Backfill links if this boundary was saved before link tracking existed.
+            _link_field_to_existing_grids(connection, field_id, geometry)
+            created = False
+        else:
+            field_id = "CUSTOM-" + uuid.uuid4().hex[:16].upper()
+            connection.execute(
+                "INSERT INTO custom_research_fields (sample_id, boundary_json) VALUES (?, ?)",
+                (field_id, boundary_json),
+            )
+            _link_field_to_existing_grids(connection, field_id, geometry)
+            created = True
+        counts = _field_observation_counts(connection, field_id)
+        connection.commit()
+    except Exception:
+        connection.rollback()
+        app.logger.exception("Could not save farmer field and grid links")
+        return jsonify({"error": "Could not save this field right now. Please try again."}), 500
+    finally:
+        connection.close()
+    return jsonify({
+        "sample_id": field_id, "created": created, **counts,
+        "message": "Field saved and connected to existing satellite history.",
+    }), 201 if created else 200
+
+
+@app.route("/api/satellite/research-fields/<sample_id>/observations", methods=["GET"])
+@limiter.limit("30 per minute")
+def api_research_field_observations(sample_id):
+    if len(sample_id) > 60:
+        return jsonify({"error": "Choose a saved field."}), 400
+    connection = get_db_connection()
+    try:
+        if not _known_custom_field(connection, sample_id):
+            return jsonify({"error": "Saved field not found."}), 404
+        counts = _field_observation_counts(connection, sample_id)
+        rows = connection.execute(
+            "SELECT substr(observations.acquired_at, 1, 10) AS observation_date, "
+            "AVG(observations.mean_ndvi) AS mean_ndvi, "
+            "AVG(observations.median_ndvi) AS median_ndvi, "
+            "AVG(observations.green_pixels_pct) AS green_pixels_pct, "
+            "AVG(observations.coverage_pct) AS coverage_pct, "
+            "COUNT(DISTINCT links.grid_sample_id) AS grid_count, "
+            "COUNT(observations.id) AS record_count "
+            "FROM custom_field_grid_cells links "
+            "JOIN satellite_sample_observations observations "
+            "ON observations.sample_id = links.grid_sample_id "
+            "WHERE links.field_id = ? "
+            "GROUP BY substr(observations.acquired_at, 1, 10) "
+            "ORDER BY observation_date DESC LIMIT 120",
+            (sample_id,),
+        ).fetchall()
+        cells = connection.execute(
+            "SELECT grid_sample_id, overlap_area_sqm, field_overlap_pct "
+            "FROM custom_field_grid_cells WHERE field_id = ? ORDER BY field_overlap_pct DESC",
+            (sample_id,),
+        ).fetchall()
+    finally:
+        connection.close()
+    return jsonify({
+        "sample_id": sample_id, **counts,
+        "linked_cells": [dict(row) for row in cells],
+        "observations": [dict(row) for row in rows],
+        "observations_truncated": counts["linked_observation_count"] > len(rows),
+        "note": "Observations are from intersecting research cells; values are not copied or field-level measurements.",
+    })
 
 
 @app.route("/api/satellite/crop-observations", methods=["GET", "POST"])

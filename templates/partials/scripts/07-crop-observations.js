@@ -83,6 +83,38 @@
           }
         }
 
+        async function loadFieldGridHistory(sampleId) {
+          const container = document.querySelector('#fieldGridHistory');
+          const status = document.querySelector('#fieldGridHistoryStatus');
+          container.replaceChildren();
+          try {
+            const response = await fetch(`/api/satellite/research-fields/${encodeURIComponent(sampleId)}/observations`);
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.error || 'Could not load linked satellite history.');
+            status.textContent = `${data.linked_observation_count.toLocaleString('en-IN')} existing observations across ${data.linked_grid_count} overlapping research grid(s).`;
+            (data.observations || []).slice(0, 12).forEach((observation) => {
+              const card = document.createElement('article');
+              card.className = 'crop-observation-report';
+              const heading = document.createElement('strong');
+              heading.textContent = new Date(`${observation.observation_date}T00:00:00`).toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' });
+              const detail = document.createElement('p');
+              detail.textContent = `Average greenness (NDVI) ${Number(observation.mean_ndvi).toFixed(3)} across ${observation.grid_count} grid(s) · ${Number(observation.coverage_pct).toFixed(0)}% average usable coverage.`;
+              card.append(heading, detail);
+              container.append(card);
+            });
+            if (!data.observations?.length) {
+              const empty = document.createElement('p');
+              empty.textContent = 'No saved satellite observations overlap this field yet.';
+              container.append(empty);
+            }
+            const note = document.createElement('small');
+            note.textContent = data.note;
+            container.append(note);
+          } catch (error) {
+            status.textContent = error.message;
+          }
+        }
+
         function showCustomFieldObservations(feature) {
           selectedWeatherMismatchCellId = feature.properties.sample_id;
           window.pidhauliSetSelectedField(selectedWeatherMismatchCellId);
@@ -96,24 +128,46 @@
           cropObservationStatus.textContent = '';
           loadCropObservations(selectedWeatherMismatchCellId);
           loadFieldAnalysisHistory(selectedWeatherMismatchCellId);
+          loadFieldGridHistory(selectedWeatherMismatchCellId);
         }
 
-        recordCustomField.addEventListener('click', () => {
+        recordCustomField.addEventListener('click', async () => {
           if (!boundaryPoints || boundaryPoints.length < 3) return;
-          selectedWeatherMismatchCellId = null;
-          window.pidhauliSetSelectedField(null);
-          selectedCropObservationBoundary = boundaryPoints.map((point) => [point.lng, point.lat]);
-          document.querySelector('#weatherMismatchPanel').hidden = true;
-          document.querySelector('#fieldResearchDetails').hidden = false;
-          document.querySelector('#fieldResearchDetails').open = true;
-          document.querySelector('#cropObservationSection').hidden = false;
-          document.querySelector('#cropObservationContext').textContent =
-            'This drawn boundary will be saved with the first crop report. Sentinel-2 analyses for this exact boundary are also saved automatically.';
-          cropObservationReports.replaceChildren();
-          document.querySelector('#fieldAnalysisHistory').replaceChildren();
-          document.querySelector('#fieldAnalysisHistoryStatus').textContent = 'No saved analysis yet for this new boundary.';
-          cropObservationStatus.textContent = 'Add a crop report to save this field boundary.';
-          document.querySelector('#cropObservationSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          const boundary = boundaryPoints.map((point) => [point.lng, point.lat]);
+          recordCustomField.disabled = true;
+          cropObservationStatus.textContent = 'Saving your field and connecting its existing satellite history…';
+          try {
+            const response = await fetch('/api/satellite/research-fields', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ boundary })
+            });
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.error || 'Could not save this field.');
+            selectedWeatherMismatchCellId = data.sample_id;
+            window.pidhauliSetSelectedField(data.sample_id);
+            selectedCropObservationBoundary = null;
+            recordCustomField.hidden = true;
+            document.querySelector('#weatherMismatchPanel').hidden = true;
+            document.querySelector('#fieldResearchDetails').hidden = false;
+            document.querySelector('#fieldResearchDetails').open = true;
+            document.querySelector('#cropObservationSection').hidden = false;
+            document.querySelector('#cropObservationContext').textContent =
+              `Field saved. It overlaps ${data.linked_grid_count} research grid(s) with ${data.linked_observation_count.toLocaleString('en-IN')} existing satellite observations. These records are linked, not duplicated.`;
+            cropObservationReports.replaceChildren();
+            document.querySelector('#fieldAnalysisHistory').replaceChildren();
+            document.querySelector('#fieldAnalysisHistoryStatus').textContent = 'No saved analysis yet for this new boundary.';
+            cropObservationStatus.textContent = `Your field is saved as ${data.sample_id}. You can add crop-season details now or later.`;
+            await loadCropObservations(data.sample_id);
+            await loadFieldAnalysisHistory(data.sample_id);
+            await loadFieldGridHistory(data.sample_id);
+            loadCustomResearchFields();
+            document.querySelector('#cropObservationSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } catch (error) {
+            cropObservationStatus.textContent = error.message;
+          } finally {
+            recordCustomField.disabled = false;
+          }
         });
 
         cropObservationForm.addEventListener('submit', async (event) => {

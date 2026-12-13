@@ -62,7 +62,7 @@
               style: { color: '#d9e7a4', weight: 2, fillColor: '#a7c76a', fillOpacity: 0.2 },
               onEachFeature: (feature, layer) => {
                 const properties = feature.properties || {};
-                layer.bindTooltip(`${properties.sample_id} ? ${properties.analysis_count || 0} saved analysis/analyses ? ${properties.report_count || 0} crop report(s)`);
+                layer.bindTooltip(`${properties.sample_id} · ${Number(properties.linked_observation_count || 0).toLocaleString('en-IN')} linked satellite observations · ${properties.report_count || 0} crop report(s)`);
                 layer.on('click', () => showCustomFieldObservations(feature));
               }
             }).addTo(map);
