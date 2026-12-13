@@ -82,6 +82,7 @@
 
         function showCustomFieldObservations(feature) {
           selectedWeatherMismatchCellId = feature.properties.sample_id;
+          window.pidhauliSetSelectedField(selectedWeatherMismatchCellId);
           selectedCropObservationBoundary = null;
           document.querySelector('#weatherMismatchPanel').hidden = true;
           document.querySelector('#fieldResearchDetails').hidden = false;
@@ -97,6 +98,7 @@
         recordCustomField.addEventListener('click', () => {
           if (!boundaryPoints || boundaryPoints.length < 3) return;
           selectedWeatherMismatchCellId = null;
+          window.pidhauliSetSelectedField(null);
           selectedCropObservationBoundary = boundaryPoints.map((point) => [point.lng, point.lat]);
           document.querySelector('#weatherMismatchPanel').hidden = true;
           document.querySelector('#fieldResearchDetails').hidden = false;
@@ -144,6 +146,7 @@
             if (!response.ok) throw new Error(data.error || 'Could not save this observation.');
             cropObservationForm.reset();
             selectedWeatherMismatchCellId = data.sample_id;
+            window.pidhauliSetSelectedField(selectedWeatherMismatchCellId);
             selectedCropObservationBoundary = null;
             cropObservationStatus.textContent = data.message;
             await loadCropObservations(selectedWeatherMismatchCellId);

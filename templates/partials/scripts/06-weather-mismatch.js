@@ -15,6 +15,7 @@
         const renderMismatchDetails = (feature) => {
           const properties = feature.properties;
           selectedWeatherMismatchCellId = properties.sample_id;
+          window.pidhauliSetSelectedField(selectedWeatherMismatchCellId);
           selectedCropObservationBoundary = null;
           weatherMismatchPanel.hidden = false;
           weatherMismatchTitle.textContent = `${properties.sample_id} · ${properties.district}`;

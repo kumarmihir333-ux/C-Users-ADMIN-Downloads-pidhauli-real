@@ -1,5 +1,12 @@
       const state = { latestSeasonalResult: null };
 
+      window.pidhauliSetSelectedField = (sampleId) => {
+        window.pidhauliSelectedFieldId = typeof sampleId === 'string' && sampleId ? sampleId : null;
+        if (typeof window.pidhauliSetField === 'function') {
+          window.pidhauliSetField(window.pidhauliSelectedFieldId);
+        }
+      };
+
       function toast(message) {
         const element = document.querySelector('#toast');
         element.textContent = message;

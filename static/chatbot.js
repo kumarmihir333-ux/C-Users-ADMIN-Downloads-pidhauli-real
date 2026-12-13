@@ -10,12 +10,23 @@
   const voiceLanguage = document.querySelector('#chatVoiceLanguage');
   const voiceLanguageLabel = document.querySelector('#chatVoiceLanguageLabel');
   const voiceStatus = document.querySelector('#chatVoiceStatus');
+  const fieldContext = document.querySelector('#chatFieldContext');
+  const promptButtons = [...document.querySelectorAll('[data-chat-prompt]')];
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   const turns = [];
   let recognition = null;
   let activeSpeaker = null;
   const isHindi = () => voiceLanguage.value === 'hi-IN';
   const localized = (english, hindi) => isHindi() ? hindi : english;
+
+  window.pidhauliSetField = (sampleId) => {
+    window.pidhauliSelectedFieldId = typeof sampleId === 'string' && sampleId ? sampleId : null;
+    promptButtons.forEach((button) => { button.disabled = !window.pidhauliSelectedFieldId; });
+    fieldContext.textContent = window.pidhauliSelectedFieldId
+      ? `Field selected: ${window.pidhauliSelectedFieldId}. Gemini will use its saved field evidence.`
+      : 'Select a grid or field to ask about its saved evidence.';
+  };
+  window.pidhauliSetField(window.pidhauliSelectedFieldId || null);
 
   const setVoiceStatus = (text) => {
     voiceStatus.textContent = text;
@@ -69,7 +80,7 @@
     button.addEventListener('click', () => listenToReply(text, button));
   });
 
-  const addMessage = (text, role) => {
+  const addMessage = (text, role, agent = null) => {
     if (role === 'assistant') {
       const wrapper = document.createElement('div');
       wrapper.className = 'chat-assistant-reply';
@@ -84,6 +95,12 @@
       listen.title = localized('Listen to reply', 'जवाब सुनें');
       listen.addEventListener('click', () => listenToReply(text, listen));
       wrapper.append(message, listen);
+      if (agent && agent.workflow) {
+        const trace = document.createElement('small');
+        trace.className = 'chat-agent-trace';
+        trace.textContent = `${agent.confidence || 'Field evidence'} · ${agent.workflow}`;
+        wrapper.append(trace);
+      }
       messages.append(wrapper);
     } else {
       const message = document.createElement('p');
@@ -106,6 +123,14 @@
     stopSpeaking();
     setOpen(false);
     toggle.focus();
+  });
+
+  promptButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      if (!window.pidhauliSelectedFieldId) return;
+      input.value = button.dataset.chatPrompt || '';
+      form.requestSubmit();
+    });
   });
 
   if (!SpeechRecognition) {
@@ -227,10 +252,12 @@
     ];
 
     try {
+      const requestBody = { messages: conversation };
+      if (window.pidhauliSelectedFieldId) requestBody.sample_id = window.pidhauliSelectedFieldId;
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: conversation })
+        body: JSON.stringify(requestBody)
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || 'Pidhauli could not reply.');
@@ -238,7 +265,7 @@
         throw new Error('Pidhauli returned an empty reply. Please try again.');
       }
       turns.push({ user: text, assistant: result.reply });
-      addMessage(result.reply, 'assistant');
+      addMessage(result.reply, 'assistant', result.agent || null);
     } catch (error) {
       addMessage(error.message || 'Pidhauli could not reply. Please try again.', 'error');
     } finally {

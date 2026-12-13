@@ -29,6 +29,7 @@
             }
 
             selectedWeatherMismatchCellId = data.sample_id || selectedWeatherMismatchCellId;
+            window.pidhauliSetSelectedField(selectedWeatherMismatchCellId);
             loadCustomResearchFields();
             if (data.status === 'ready' && data.result) {
               if (statusElement) statusElement.textContent = data.cached
@@ -104,6 +105,7 @@
                   selectNewGridButton.classList.remove('active');
                   selectNewGridButton.textContent = 'Select a new grid';
                   selectedWeatherMismatchCellId = properties.sample_id;
+                  window.pidhauliSetSelectedField(selectedWeatherMismatchCellId);
                   satelliteResult.hidden = false;
                   satelliteTitle.textContent = `${properties.district} grid selected`;
                   satelliteDetails.textContent = 'Checking for a recent saved analysis; otherwise the server will download and process Sentinel-2 scenes.';
