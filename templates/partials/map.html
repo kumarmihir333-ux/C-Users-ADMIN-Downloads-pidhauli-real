@@ -6,6 +6,7 @@
             </div>
             <div class="layer-switch">
               <button class="active" data-layer="satellite" type="button">Satellite</button>
+              <button id="toggleWeatherMismatch" type="button">Find weather mismatches</button>
               <button data-layer="streets" type="button">Streets</button>
               <button id="locateDevice" type="button">◎ Use my device location</button>
             </div>
@@ -45,6 +46,11 @@
             <div id="map" aria-label="Satellite map of Bihar"></div>
             <div id="mapStatus" class="map-status">Loading satellite map…</div>
           </div>
+          <section id="weatherMismatchPanel" class="weather-mismatch-panel" hidden aria-live="polite">
+            <strong id="weatherMismatchTitle">Weather and greenness comparison</strong>
+            <p id="weatherMismatchSummary"></p>
+            <div id="weatherMismatchEvents" class="weather-mismatch-events"></div>
+          </section>
           <div class="map-footer">
             <span>Satellite basemap</span>
             <span id="mapStatusFooter">Pidhauli, Begusarai, Bihar</span>

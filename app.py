@@ -104,6 +104,7 @@ if __name__ == '__main__':
 
 import routes.public
 import routes.satellite
+import routes.environmental_anomalies
 
 # WSGI servers import this module without executing the __main__ block.
 init_db()
