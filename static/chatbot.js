@@ -12,6 +12,18 @@
   const voiceStatus = document.querySelector('#chatVoiceStatus');
   const fieldContext = document.querySelector('#chatFieldContext');
   const promptButtons = [...document.querySelectorAll('[data-chat-prompt]')];
+  const questProgress = document.querySelector('#chunchunQuestProgress');
+  const questCount = document.querySelector('#chunchunQuestCount');
+  const guideStatus = document.querySelector('#chunchunGuideStatus');
+  const pageHint = document.querySelector('#chunchunPageHint');
+  const pageHintText = document.querySelector('#chunchunPageHintText');
+  const missionKeys = ['location', 'draw', 'save', 'history', 'diary', 'weather', 'chat'];
+  const questStorageKey = 'pidhauli-chunchun-quest-v1';
+  let completedMissions = new Set();
+  try {
+    const stored = JSON.parse(localStorage.getItem(questStorageKey) || '[]');
+    if (Array.isArray(stored)) completedMissions = new Set(stored.filter((key) => missionKeys.includes(key)));
+  } catch (_) { /* The guide works without browser storage. */ }
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   const turns = [];
   let recognition = null;
@@ -23,8 +35,11 @@
     window.pidhauliSelectedFieldId = typeof sampleId === 'string' && sampleId ? sampleId : null;
     promptButtons.forEach((button) => { button.disabled = !window.pidhauliSelectedFieldId; });
     fieldContext.textContent = window.pidhauliSelectedFieldId
-      ? `Field selected: ${window.pidhauliSelectedFieldId}. Gemini will use its saved field evidence.`
+      ? `Field selected: ${window.pidhauliSelectedFieldId}. Chunchun can use its saved field evidence.`
       : 'Select a grid or field to ask about its saved evidence.';
+    if (window.pidhauliSelectedFieldId) {
+      window.dispatchEvent(new CustomEvent('pidhauli:field-selected', { detail: { sampleId: window.pidhauliSelectedFieldId } }));
+    }
   };
   window.pidhauliSetField(window.pidhauliSelectedFieldId || null);
 
@@ -116,6 +131,134 @@
     toggle.setAttribute('aria-expanded', String(open));
     if (open) input.focus();
   };
+
+  const renderQuest = () => {
+    questProgress.value = completedMissions.size;
+    questCount.textContent = `${completedMissions.size} / ${missionKeys.length}`;
+    document.querySelectorAll('[data-guide-action]').forEach((button) => {
+      const complete = completedMissions.has(button.dataset.guideAction);
+      button.classList.toggle('is-done', complete);
+      button.title = complete ? 'Mission explored' : 'Show me this part of Pidhauli';
+    });
+  };
+
+  const showPageHint = (message) => {
+    pageHintText.textContent = message;
+    pageHint.hidden = false;
+  };
+
+  const markMission = (key, message) => {
+    if (!missionKeys.includes(key)) return;
+    const wasComplete = completedMissions.has(key);
+    completedMissions.add(key);
+    try { localStorage.setItem(questStorageKey, JSON.stringify([...completedMissions])); } catch (_) { /* Optional progress memory. */ }
+    renderQuest();
+    if (message && !wasComplete) {
+      guideStatus.textContent = message;
+      showPageHint(message);
+    }
+  };
+
+  const focusPageTarget = (selector, message, options = {}) => {
+    const target = document.querySelector(selector);
+    if (!target) {
+      guideStatus.textContent = 'That part is not available right now. Try choosing another field quest.';
+      return;
+    }
+    if (options.open) options.open();
+    document.querySelectorAll('.chunchun-focus').forEach((item) => item.classList.remove('chunchun-focus'));
+    setOpen(false);
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    target.classList.add('chunchun-focus');
+    window.setTimeout(() => target.classList.remove('chunchun-focus'), 9000);
+    guideStatus.textContent = message;
+    showPageHint(message);
+  };
+
+  document.querySelectorAll('[data-guide-action]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const action = button.dataset.guideAction;
+      const hasField = Boolean(window.pidhauliSelectedFieldId);
+      if (action === 'chat') {
+        guideStatus.textContent = localized(
+          'Ask in your own words, or tap the microphone and speak in Hindi or English.',
+          'अपनी भाषा में पूछें या माइक दबाकर हिंदी में बोलें।'
+        );
+        setOpen(true);
+        return;
+      }
+      if (action === 'location') {
+        focusPageTarget('#locateDevice', localized(
+          'Tap “Find my location” if you want to center the map on your phone. Location access is optional; you can move the map yourself.',
+          'अपनी जगह नक्शे पर देखने के लिए “Find my location” दबाएँ। अनुमति देना ज़रूरी नहीं; नक्शा खुद भी खिसका सकते हैं।'
+        ));
+      } else if (action === 'draw') {
+        focusPageTarget('#startMeasure', localized(
+          'Tap “Draw field boundary”, tap at least three field corners, then choose Finish.',
+          '“Draw field boundary” दबाएँ। खेत के कम-से-कम तीन कोनों पर टैप करें, फिर Finish दबाएँ।'
+        ));
+      } else if (action === 'save') {
+        const saveButton = document.querySelector('#recordCustomField');
+        if (!hasField && saveButton && !saveButton.hidden && !saveButton.disabled) {
+          focusPageTarget('#recordCustomField', localized(
+            'Tap here to save your field and link it to existing satellite observations.',
+            'खेत सहेजने और पुराने उपग्रह रिकॉर्ड से जोड़ने के लिए यहाँ दबाएँ।'
+          ));
+        } else if (hasField) {
+          markMission('save', localized('This field is already selected and saved.', 'यह खेत पहले से चुना और सहेजा हुआ है।'));
+          focusPageTarget('#fieldResearchDetails', localized('Your selected field is saved. Open its records here.', 'आपका खेत सहेजा हुआ है। इसके रिकॉर्ड यहाँ खोलें।'), { open: () => { document.querySelector('#fieldResearchDetails').open = true; } });
+        } else {
+          focusPageTarget('#startMeasure', localized(
+            'First draw your field, finish the boundary, then choose “Save field & link history”.',
+            'पहले मेड़ बनाएँ और Finish दबाएँ। फिर “Save field & link history” चुनें।'
+          ));
+        }
+      } else if (action === 'history') {
+        if (!hasField) {
+          focusPageTarget('#startMeasure', localized(
+            'Draw and save a field first. Chunchun can then show its saved satellite history.',
+            'पहले खेत बनाएँ और सहेजें। फिर चुंचुन उसका उपग्रह रिकॉर्ड दिखाएगा।'
+          ));
+        } else {
+          focusPageTarget('#fieldGridHistory', localized(
+            'These existing readings come from research grids that overlap your field; they are not exact measurements of every point inside it.',
+            'ये पुराने रिकॉर्ड आपके खेत से मिलते शोध-ग्रिड से आए हैं; ये खेत के हर हिस्से की अलग नाप नहीं हैं।'
+          ));
+        }
+      } else if (action === 'diary') {
+        if (!hasField) {
+          focusPageTarget('#startMeasure', localized(
+            'Choose a grid or draw and save your field first. Then you can record sowing, irrigation, input, harvest, and sale dates.',
+            'पहले खेत चुनें या बनाकर सहेजें। फिर बुआई, सिंचाई, खाद, कटाई और बिक्री की तारीख़ लिखें।'
+          ));
+        } else {
+          focusPageTarget('#fieldDiaryDetails', localized(
+            'Open this section to record a farm activity. Read the sharing note first; adding a diary entry is optional.',
+            'खेती का काम दर्ज करने के लिए इसे खोलें। पहले साझा करने की जानकारी पढ़ें; दर्ज करना आपकी इच्छा है।'
+          ), { open: () => { document.querySelector('#fieldResearchDetails').open = true; document.querySelector('#fieldDiaryDetails').open = true; } });
+        }
+      } else if (action === 'weather') {
+        focusPageTarget('#toggleWeatherMismatch', localized(
+          'Tap to compare greenness with past months that had similar rainfall and temperature. This is a research signal, not a crop diagnosis.',
+          'मिलती-जुलती बारिश और तापमान वाले पुराने महीनों से हरियाली की तुलना देखने के लिए दबाएँ। यह शोध का संकेत है, फसल की पक्की जाँच नहीं।'
+        ), { open: () => { document.querySelector('.research-tools').open = true; } });
+      }
+    });
+  });
+
+  document.querySelector('#chunchunPageHintClose').addEventListener('click', () => { pageHint.hidden = true; });
+  document.querySelector('#locateDevice').addEventListener('click', () => markMission('location', 'You tried the location tool. You can also pan the map yourself.'));
+  document.querySelector('#finishMeasure').addEventListener('click', () => markMission('draw', 'Boundary drawn! Next, save the field to connect its existing history.'));
+  window.addEventListener('pidhauli:field-selected', () => {
+    markMission('save');
+    markMission('history', 'Field selected! Chunchun can now use its saved field evidence.');
+  });
+  window.addEventListener('pidhauli:field-saved', () => markMission('save', 'Field saved! Its map boundary is now linked to matching research-grid history.'));
+  window.addEventListener('pidhauli:satellite-analyzed', () => markMission('history', 'Satellite analysis saved for this field.'));
+  window.addEventListener('pidhauli:diary-saved', () => markMission('diary', 'First field activity saved. Each date helps build a stronger local picture over time.'));
+  window.addEventListener('pidhauli:weather-ready', () => markMission('weather', 'Weather comparison is ready. Explore the highlighted cells on the map.'));
+  pageHint.hidden = true;
+  renderQuest();
 
   toggle.addEventListener('click', () => setOpen(panel.hidden));
   close.addEventListener('click', () => {
@@ -238,6 +381,8 @@
     stopRecognition();
     const text = input.value.trim();
     if (!text || send.disabled) return;
+
+    markMission('chat', 'You asked Chunchun a question. You can ask about a selected field or how to use the site.');
 
     addMessage(text, 'user');
     input.value = '';

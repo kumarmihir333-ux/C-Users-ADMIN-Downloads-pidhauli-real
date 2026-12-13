@@ -308,6 +308,7 @@
             ndviPixelLegend.addTo(map);
           }
           if (data.field_id) {
+            window.dispatchEvent(new CustomEvent('pidhauli:satellite-analyzed', { detail: { fieldId: data.field_id } }));
             selectedWeatherMismatchCellId = data.field_id;
             selectedCropObservationBoundary = null;
             document.querySelector('#fieldResearchDetails').hidden = false;

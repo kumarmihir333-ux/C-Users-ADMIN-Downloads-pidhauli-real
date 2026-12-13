@@ -187,6 +187,7 @@
             if (!response.ok) throw new Error(data.error || 'Could not save this activity.');
             fieldDiaryForm.reset();
             fieldDiaryStatus.textContent = data.message;
+            window.dispatchEvent(new CustomEvent('pidhauli:diary-saved', { detail: data }));
             await loadFieldDiary(sampleId);
           } catch (error) {
             fieldDiaryStatus.textContent = error.message;
@@ -228,6 +229,7 @@
             if (!response.ok) throw new Error(data.error || 'Could not save this field.');
             selectedWeatherMismatchCellId = data.sample_id;
             window.pidhauliSetSelectedField(data.sample_id);
+            window.dispatchEvent(new CustomEvent('pidhauli:field-saved', { detail: data }));
             selectedCropObservationBoundary = null;
             recordCustomField.hidden = true;
             document.querySelector('#weatherMismatchPanel').hidden = true;

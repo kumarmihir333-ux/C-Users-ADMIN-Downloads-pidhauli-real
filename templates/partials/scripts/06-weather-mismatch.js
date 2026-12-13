@@ -111,6 +111,7 @@
               const response = await fetch('/api/satellite/weather-mismatch');
               const collection = await response.json();
               if (!response.ok) throw new Error(collection.error || 'Historical comparisons are unavailable.');
+              window.dispatchEvent(new CustomEvent('pidhauli:weather-ready'));
               weatherMismatchLayer = makeMismatchLayer(collection);
               weatherMismatchLayer.addTo(map);
               addMismatchLegend();

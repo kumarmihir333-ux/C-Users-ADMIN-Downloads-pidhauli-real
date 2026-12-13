@@ -5,6 +5,9 @@
         if (typeof window.pidhauliSetField === 'function') {
           window.pidhauliSetField(window.pidhauliSelectedFieldId);
         }
+        if (window.pidhauliSelectedFieldId) {
+          window.dispatchEvent(new CustomEvent('pidhauli:field-selected', { detail: { sampleId: window.pidhauliSelectedFieldId } }));
+        }
       };
 
       function toast(message) {

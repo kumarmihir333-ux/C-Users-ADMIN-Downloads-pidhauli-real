@@ -1,16 +1,34 @@
       <aside class="pidhauli-chat" id="pidhauliChat">
-        <section class="chat-panel" id="chatPanel" aria-label="Pidhauli chat" hidden>
+        <section class="chat-panel" id="chatPanel" aria-label="Chunchun field guide chat" hidden>
           <header class="chat-header">
+            <span class="chunchun-avatar" aria-hidden="true">चि</span>
             <div>
-              <strong>Pidhauli</strong>
-              <span>Field intelligence ? Gemini</span>
+              <strong>Chunchun · चुंचुन</strong>
+              <span>Your friendly field guide · आपका खेत साथी</span>
             </div>
             <button class="chat-close" id="chatClose" type="button" aria-label="Close chat">×</button>
           </header>
           <p class="chat-field-context" id="chatFieldContext">Select a grid or field to ask about its saved evidence.</p>
+          <section class="chunchun-quest" aria-labelledby="chunchunQuestTitle">
+            <div class="chunchun-quest-heading">
+              <div><strong id="chunchunQuestTitle">Chunchun’s field quest · चुंचुन की खेत-यात्रा</strong><small>Try at your own pace · अपनी सुविधा से करें</small></div>
+              <span id="chunchunQuestCount" aria-live="polite">0 / 7</span>
+            </div>
+            <progress id="chunchunQuestProgress" max="7" value="0" aria-label="Field quest progress"></progress>
+            <div class="chunchun-missions">
+              <button type="button" data-guide-action="location"><span>01</span><span><b>अपनी जगह खोजें</b><small>Find my land</small></span></button>
+              <button type="button" data-guide-action="draw"><span>02</span><span><b>खेत की मेड़ बनाएँ</b><small>Draw boundary</small></span></button>
+              <button type="button" data-guide-action="save"><span>03</span><span><b>खेत सहेजें</b><small>Save my field</small></span></button>
+              <button type="button" data-guide-action="history"><span>04</span><span><b>पुराना रिकॉर्ड देखें</b><small>See its history</small></span></button>
+              <button type="button" data-guide-action="diary"><span>05</span><span><b>काम की तारीख़ लिखें</b><small>Record farm dates</small></span></button>
+              <button type="button" data-guide-action="weather"><span>06</span><span><b>मौसम की तुलना करें</b><small>Compare weather</small></span></button>
+              <button type="button" data-guide-action="chat"><span>07</span><span><b>चुंचुन से पूछें</b><small>Ask Chunchun</small></span></button>
+            </div>
+            <p id="chunchunGuideStatus" role="status" aria-live="polite">Choose a step. Your quest progress stays on this phone/browser.</p>
+          </section>
           <div class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-relevant="additions">
             <div class="chat-assistant-reply">
-              <p class="chat-message assistant">Namaste! I’m Pidhauli. Ask me about using the site or general farming questions.</p>
+              <p class="chat-message assistant">नमस्ते! मैं चुंचुन हूँ। अपनी ज़मीन का नक्शा बनाने और खेत का रिकॉर्ड समझने में मैं आपकी मदद करूँगा। Namaste! I’m Chunchun, your field guide. Pick a small quest above or ask me a question. I’ll explain what the site can—and cannot—tell you.</p>
               <button class="chat-speak" type="button" aria-label="Listen to reply" title="Listen to reply">🔊</button>
             </div>
           </div>
@@ -19,7 +37,7 @@
             <button type="button" data-chat-prompt="What should someone check on the ground next for this field?" disabled>What to check next</button>
             <button type="button" data-chat-prompt="Make an export-readiness checklist using the saved field information. Clearly list what is still unverified." disabled>Export readiness</button>
           </div>
-          <p class="chat-disclaimer">AI can make mistakes. Don’t share passwords or private information. / AI की बातें गलत हो सकती हैं। पासवर्ड या निजी जानकारी न दें।</p>
+          <p class="chat-disclaimer">Chunchun explains saved evidence. It cannot promise a perfect sowing date, fertilizer dose, price, or buyer. Don’t share private details.</p>
           <label class="chat-voice-language">
             <span id="chatVoiceLanguageLabel">Voice input</span>
             <select id="chatVoiceLanguage" aria-label="Voice input language">
@@ -29,12 +47,16 @@
           </label>
           <p class="chat-voice-status" id="chatVoiceStatus" role="status" aria-live="polite" hidden></p>
           <form class="chat-form" id="chatForm">
-            <textarea id="chatInput" name="message" rows="1" maxlength="800" placeholder="Ask about this field…" aria-label="Message to Pidhauli" required></textarea>
+            <textarea id="chatInput" name="message" rows="1" maxlength="800" placeholder="Ask Chunchun about your field…" aria-label="Message to Chunchun" required></textarea>
             <button id="chatVoiceInput" class="chat-voice-input" type="button" aria-label="Speak your message" aria-pressed="false" title="Speak your message">🎙</button>
             <button id="chatSend" type="submit">Send</button>
           </form>
         </section>
         <button class="chat-toggle" id="chatToggle" type="button" aria-expanded="false" aria-controls="chatPanel">
-          <span aria-hidden="true">✦</span> Chat with Pidhauli
+          <span aria-hidden="true">✿</span> Meet Chunchun · चुंचुन से मिलें
         </button>
+        <div id="chunchunPageHint" class="chunchun-page-hint" role="status" aria-live="polite" hidden>
+          <span id="chunchunPageHintText"></span>
+          <button id="chunchunPageHintClose" type="button" aria-label="Dismiss guide hint">×</button>
+        </div>
       </aside>
