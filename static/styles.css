@@ -186,6 +186,8 @@ h1 { font: 500 clamp(48px, 6.1vw, 84px)/.98 Georgia, serif; letter-spacing: -0.0
 .weather-mismatch-panel { padding: 14px 18px; background: #18211d; border-top: 1px solid rgba(255,255,255,.09); color: #dbe2d7; }
 .weather-mismatch-panel[hidden] { display: none; }
 .weather-mismatch-panel > p { margin: 6px 0 10px; color: #9aa59c; font-size: 10px; line-height: 1.5; }
+.weather-mismatch-help { margin: 0; padding: 8px 16px; color: #aab6a4; background: #19211d; border-top: 1px solid rgba(255,255,255,.06); font-size: 9px; line-height: 1.5; }
+.weather-mismatch-help strong { color: #d4e7ae; }
 .weather-mismatch-events { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 8px; }
 .weather-mismatch-event { padding: 10px; background: #202a24; border-left: 3px solid #e7ad52; }
 .weather-mismatch-event.is-low { border-color: #e26a54; }
