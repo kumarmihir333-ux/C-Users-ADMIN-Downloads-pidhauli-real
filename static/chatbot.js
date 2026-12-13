@@ -147,6 +147,120 @@
     pageHint.hidden = false;
   };
 
+  const tour = document.querySelector('#chunchunTour');
+  const tourBird = document.querySelector('#chunchunTourBird');
+  const tourCard = document.querySelector('.chunchun-tour-card');
+  const tourStepLabel = document.querySelector('#chunchunTourStep');
+  const tourTitle = document.querySelector('#chunchunTourTitle');
+  const tourText = document.querySelector('#chunchunTourText');
+  const tourNext = document.querySelector('#chunchunTourNext');
+  const tourSpeak = document.querySelector('#chunchunTourSpeak');
+  let tourStepIndex = -1;
+  let tourSpeechText = '';
+  let tourTarget = null;
+  const tourSteps = [
+    { target: '#hero-title', title: ['A field story starts here', 'खेत की कहानी यहाँ से शुरू'], text: ['Pidhauli helps you make a simple record of your land and each crop season. Chunchun will walk you through it.', 'Pidhauli में आप अपनी ज़मीन और हर फसल का आसान रिकॉर्ड रख सकते हैं। चुंचुन आपको एक-एक कदम दिखाएगा।'] },
+    { target: '#how-title', title: ['Three small steps', 'तीन आसान कदम'], text: ['Find your place, mark the field boundary, then keep a crop-season record. You can stop or skip any step.', 'अपनी जगह खोजें, खेत की मेड़ बनाएँ और फसल का रिकॉर्ड रखें। आप कोई भी कदम छोड़ सकते हैं।'] },
+    { target: '#research-title', title: ['What the satellite can see', 'उपग्रह क्या दिखाता है'], text: ['The map contains 24,000 monthly data windows across 200 research grids. NDVI shows greenness; it does not confirm the crop or predict yield.', 'नक्शे में 200 शोध-ग्रिड के 24,000 महीनों का डेटा है। NDVI हरियाली दिखाता है—फसल की पहचान या उपज की पक्की भविष्यवाणी नहीं।'] },
+    { target: '#locateDevice', title: ['Find your place', 'अपनी जगह खोजें'], text: ['Tap the location button only if you want the map centered on your phone. You can also move the map yourself.', 'फोन की जगह पर नक्शा लाने के लिए बटन दबाएँ। यह आपकी इच्छा है; नक्शा खुद भी खिसका सकते हैं।'] },
+    { target: '#startMeasure', title: ['Trace your field', 'अपने खेत की मेड़ बनाएँ'], text: ['Tap Draw field boundary, mark at least three corners on the map, then tap Finish. The area is an estimate, not an official survey.', 'Draw field boundary दबाएँ, नक्शे पर कम-से-कम तीन कोने चुनें और Finish दबाएँ। यह अनुमान है, सरकारी नाप नहीं।'] },
+    { target: '#recordCustomField', fallback: '#startMeasure', title: ['Save and connect history', 'सहेजें और पुराना रिकॉर्ड जोड़ें'], text: ['Save the boundary to connect it with existing research-grid observations that overlap the field. The old observations are linked, not copied.', 'खेत सहेजने पर उससे मिलते शोध-ग्रिड के पुराने रिकॉर्ड जुड़ते हैं। डेटा की नकल नहीं बनती।'], fallbackText: ['After finishing the boundary, tap “Save field & link history”. If you have already saved a field, select it on the map.', 'मेड़ पूरी करने के बाद “Save field & link history” दबाएँ। खेत पहले से सहेजा है तो नक्शे पर उसे चुनें।'] },
+    { target: '#fieldGridHistory', fallback: '#map', title: ['Read the field’s story', 'खेत का पुराना रिकॉर्ड देखें'], text: ['Here you can see saved greenness readings linked to the field. They summarize overlapping grids, not exact measurements of every part of your land.', 'यहाँ खेत से जुड़े हरियाली के पुराने रिकॉर्ड दिखते हैं। ये मिलते ग्रिड का सार हैं, खेत के हर हिस्से की अलग नाप नहीं।'], fallbackText: ['After you save and select a field, its linked satellite history appears in the field record.', 'खेत सहेजकर चुनने पर उसका जुड़ा हुआ उपग्रह रिकॉर्ड यहाँ दिखेगा।'] },
+    { target: '#fieldDiaryDetails', fallback: '#startMeasure', title: ['Keep a season diary', 'फसल के काम की तारीख़ लिखें'], text: ['Record sowing, irrigation, fertilizer, manure, harvest or sale dates. Read the sharing note first; these public-field diary entries are optional.', 'बुआई, सिंचाई, खाद, कटाई या बिक्री की तारीख़ लिखें। पहले साझा करने की जानकारी पढ़ें; यह वैकल्पिक है।'], fallbackText: ['Save or select a field first. Its diary lets you record sowing, irrigation, inputs, harvest and sale dates.', 'पहले खेत सहेजें या चुनें। फिर बुआई, सिंचाई, खाद, कटाई और बिक्री की तारीख़ लिख सकेंगे।'] },
+    { target: '#toggleWeatherMismatch', title: ['Compare similar weather', 'मिलते मौसम की तुलना करें'], text: ['This research view compares greenness during months with similar rainfall and temperature. A comparison is a clue to study, not a crop diagnosis.', 'यह शोध वाला नक्शा मिलती बारिश और तापमान में हरियाली की तुलना करता है। यह जाँचने का संकेत है, फसल की पक्की जाँच नहीं।'], open: () => { document.querySelector('.research-tools').open = true; } },
+    { target: '#closing-section', title: ['A shared local picture', 'इलाके की साझा जानकारी'], text: ['When farmers choose to add records, they can help build a clearer picture of local seasons. More records do not automatically prove what caused a result.', 'किसानों की मर्ज़ी से जुड़े रिकॉर्ड इलाके के मौसम को समझने में मदद कर सकते हैं। ज़्यादा रिकॉर्ड अपने-आप किसी नतीजे का कारण साबित नहीं करते।'] },
+    { target: '#chatToggle', title: ['Meet Chunchun', 'चुंचुन से पूछें'], text: ['Ask about a selected field, or ask how to use the map. Tap the microphone to speak Hindi or English. Chunchun will explain evidence, not promise perfect dates, doses, prices or buyers.', 'चुने हुए खेत या नक्शे के बारे में पूछें। माइक दबाकर हिंदी या अंग्रेज़ी में बोलें। चुंचुन रिकॉर्ड समझाएगा, पक्की तारीख़, खाद की मात्रा, भाव या खरीदार का वादा नहीं करेगा।'] }
+  ];
+
+  const positionCompanion = (target) => {
+    if (!target || tour.hidden) return;
+    const rect = target.getBoundingClientRect();
+    const birdWidth = 82;
+    const birdHeight = 92;
+    const left = Math.max(12, Math.min(window.innerWidth - birdWidth - 12, rect.left + Math.min(rect.width * 0.72, rect.width - birdWidth)));
+    const top = Math.max(78, Math.min(window.innerHeight - birdHeight - 110, rect.top + Math.min(rect.height * 0.48, 150)));
+    tourBird.style.left = `${left}px`;
+    tourBird.style.top = `${top}px`;
+    const cardRect = tourCard.getBoundingClientRect();
+    const cardWidth = cardRect.width || Math.min(340, window.innerWidth - 28);
+    const cardHeight = cardRect.height || 180;
+    let cardLeft = left > window.innerWidth * 0.55 ? left - cardWidth - 12 : left + birdWidth + 12;
+    cardLeft = Math.max(12, Math.min(window.innerWidth - cardWidth - 12, cardLeft));
+    let cardTop = top - Math.min(cardHeight * 0.55, 110);
+    cardTop = Math.max(12, Math.min(window.innerHeight - cardHeight - 12, cardTop));
+    tourCard.style.left = `${cardLeft}px`;
+    tourCard.style.top = `${cardTop}px`;
+    tourCard.classList.toggle('points-right', cardLeft < left);
+    tourBird.classList.toggle('faces-left', cardLeft < left);
+  };
+
+  const closeChunchunTour = () => {
+    tour.hidden = true;
+    if (tourTarget) tourTarget.classList.remove('chunchun-focus');
+    tourTarget = null;
+    tourStepIndex = -1;
+    stopSpeaking();
+  };
+
+  const showTourStep = (index) => {
+    if (index >= tourSteps.length) {
+      guideStatus.textContent = localized('Tour complete! Choose any field quest whenever you need a reminder.', 'यात्रा पूरी हुई! किसी भी कदम को दोबारा देखने के लिए खेत-यात्रा चुनें।');
+      closeChunchunTour();
+      return;
+    }
+    tourStepIndex = index;
+    const step = tourSteps[index];
+    let target = document.querySelector(step.target);
+    const hiddenInside = (element) => !element || Boolean(element.closest('[hidden]')) || element.getClientRects().length === 0;
+    let useFallback = false;
+    if (hiddenInside(target) && step.fallback) {
+      target = document.querySelector(step.fallback);
+      useFallback = true;
+    }
+    if (step.open) step.open();
+    if (!target) target = document.querySelector('#map');
+    if (tourTarget) tourTarget.classList.remove('chunchun-focus');
+    tourTarget = target;
+    tour.hidden = false;
+    pageHint.hidden = true;
+    setOpen(false);
+    tourStepLabel.textContent = `${index + 1} / ${tourSteps.length} · ${localized('Field tour', 'खेत की यात्रा')}`;
+    tourTitle.textContent = localized(step.title[0], step.title[1]);
+    tourSpeechText = localized(useFallback && step.fallbackText ? step.fallbackText[0] : step.text[0], useFallback && step.fallbackText ? step.fallbackText[1] : step.text[1]);
+    tourText.textContent = tourSpeechText;
+    tourNext.textContent = index === tourSteps.length - 1 ? localized('Finish · पूरा करें', 'पूरा करें') : localized('Next · आगे', 'आगे');
+    guideStatus.textContent = tourSpeechText;
+    target.classList.add('chunchun-focus');
+    target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    window.setTimeout(() => positionCompanion(target), 650);
+  };
+
+  const showCompanionAt = (message, target) => {
+    tourStepIndex = -1;
+    tour.hidden = false;
+    pageHint.hidden = true;
+    setOpen(false);
+    if (tourTarget) tourTarget.classList.remove('chunchun-focus');
+    tourTarget = target;
+    tourStepLabel.textContent = localized('Chunchun explains · चुंचुन समझाता है', 'चुंचुन समझाता है');
+    tourTitle.textContent = localized('One small step', 'एक छोटा कदम');
+    tourSpeechText = message;
+    tourText.textContent = message;
+    tourNext.textContent = localized('Start full tour · पूरी यात्रा', 'पूरी यात्रा देखें');
+    target.classList.add('chunchun-focus');
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    window.setTimeout(() => positionCompanion(target), 650);
+  };
+
+  document.querySelector('#startChunchunTour').addEventListener('click', () => showTourStep(0));
+  tourNext.addEventListener('click', () => {
+    if (tourStepIndex < 0) showTourStep(0);
+    else showTourStep(tourStepIndex + 1);
+  });
+  document.querySelector('#chunchunTourClose').addEventListener('click', closeChunchunTour);
+  tourSpeak.addEventListener('click', () => listenToReply(tourSpeechText, tourSpeak));
+  window.addEventListener('resize', () => positionCompanion(tourTarget));
+
   const markMission = (key, message) => {
     if (!missionKeys.includes(key)) return;
     const wasComplete = completedMissions.has(key);
@@ -155,7 +269,8 @@
     renderQuest();
     if (message && !wasComplete) {
       guideStatus.textContent = message;
-      showPageHint(message);
+      if (!tour.hidden && tourStepIndex < 0 && tourTarget) showCompanionAt(message, tourTarget);
+      else showPageHint(message);
     }
   };
 
@@ -167,12 +282,8 @@
     }
     if (options.open) options.open();
     document.querySelectorAll('.chunchun-focus').forEach((item) => item.classList.remove('chunchun-focus'));
-    setOpen(false);
-    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    target.classList.add('chunchun-focus');
-    window.setTimeout(() => target.classList.remove('chunchun-focus'), 9000);
     guideStatus.textContent = message;
-    showPageHint(message);
+    showCompanionAt(message, target);
   };
 
   document.querySelectorAll('[data-guide-action]').forEach((button) => {

@@ -15,6 +15,7 @@
               <span id="chunchunQuestCount" aria-live="polite">0 / 7</span>
             </div>
             <progress id="chunchunQuestProgress" max="7" value="0" aria-label="Field quest progress"></progress>
+            <button class="chunchun-tour-start" id="startChunchunTour" type="button">चलो खेत देखें · Start Chunchun’s guided tour</button>
             <div class="chunchun-missions">
               <button type="button" data-guide-action="location"><span>01</span><span><b>अपनी जगह खोजें</b><small>Find my land</small></span></button>
               <button type="button" data-guide-action="draw"><span>02</span><span><b>खेत की मेड़ बनाएँ</b><small>Draw boundary</small></span></button>
@@ -58,5 +59,29 @@
         <div id="chunchunPageHint" class="chunchun-page-hint" role="status" aria-live="polite" hidden>
           <span id="chunchunPageHintText"></span>
           <button id="chunchunPageHintClose" type="button" aria-label="Dismiss guide hint">×</button>
+        </div>
+        <div id="chunchunTour" class="chunchun-tour" hidden aria-live="polite">
+          <div id="chunchunTourBird" class="chunchun-travelling-bird" aria-hidden="true">
+            <svg viewBox="0 0 100 110" role="presentation">
+              <path class="bird-tail" d="M25 69 5 59l9 22 15-2" />
+              <ellipse class="bird-body" cx="51" cy="69" rx="29" ry="31" />
+              <path class="bird-wing" d="M29 62Q48 43 70 66Q54 79 34 77Z" />
+              <circle class="bird-head" cx="54" cy="34" r="25" />
+              <path class="bird-crown" d="M36 16 32 4l13 8 8-12 5 13 13-7-3 15" />
+              <circle class="bird-eye" cx="64" cy="31" r="3.2" />
+              <path class="bird-beak" d="m77 36 17 6-18 5" />
+              <path class="bird-pattern" d="M43 63q8 8 16 0m-19 8q11 9 22 0m-17 9q7 5 14 0" />
+              <path class="bird-feet" d="M41 96v7m0 0-7 3m7-3 7 3m15-10v7m0 0-7 3m7-3 7 3" />
+            </svg>
+          </div>
+          <section class="chunchun-tour-card" aria-label="Chunchun explains this page section">
+            <div class="chunchun-tour-card-top"><strong id="chunchunTourStep">Step 1 of 11</strong><button id="chunchunTourSpeak" type="button" aria-label="Hear Chunchun">🔊</button></div>
+            <h3 id="chunchunTourTitle">Meet Chunchun</h3>
+            <p id="chunchunTourText"></p>
+            <div class="chunchun-tour-actions">
+              <button id="chunchunTourNext" type="button">Next · आगे</button>
+              <button id="chunchunTourClose" type="button">Close · बंद करें</button>
+            </div>
+          </section>
         </div>
       </aside>

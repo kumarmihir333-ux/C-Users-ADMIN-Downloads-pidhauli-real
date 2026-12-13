@@ -286,6 +286,7 @@ h1 { font: 500 clamp(48px, 6.1vw, 84px)/.98 Georgia, serif; letter-spacing: -0.0
 .chunchun-quest-heading small { color: #aab5a8; font: 9px 'DM Sans',sans-serif; }
 .chunchun-quest-heading > span { color: #e6c678; font: 700 10px 'DM Mono',monospace; }
 #chunchunQuestProgress { display: block; width: 100%; height: 5px; margin: 6px 0; accent-color: #d6ad5c; }
+.chunchun-tour-start { width: 100%; min-height: 32px; margin: 2px 0 7px; border: 1px solid rgba(229,189,104,.55); border-radius: 6px; background: linear-gradient(100deg,#914335,#b36b39); color: #fff5e1; font: 700 10px 'Tiro Devanagari Hindi','DM Sans',sans-serif; cursor: pointer; }
 .chunchun-missions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 5px; }
 .chunchun-missions button { display: flex; align-items: center; gap: 5px; min-height: 40px; padding: 5px 6px; border: 1px solid rgba(229,189,104,.2); border-radius: 5px; background: rgba(20,26,22,.8); color: #e5e9dc; text-align: left; cursor: pointer; }
 .chunchun-missions button > span { color: #d9b96d; font: 9px 'DM Mono',monospace; }
@@ -301,8 +302,35 @@ h1 { font: 500 clamp(48px, 6.1vw, 84px)/.98 Georgia, serif; letter-spacing: -0.0
 .chunchun-page-hint { position: fixed; z-index: 1200; top: 14px; left: 50%; display: flex; align-items: center; gap: 14px; width: min(620px, calc(100% - 28px)); padding: 13px 16px; transform: translateX(-50%); border: 1px solid #d6ad5c; border-radius: 10px; background: #24251f; color: #fff3d5; box-shadow: 0 12px 40px rgba(0,0,0,.36); font: 13px/1.5 'DM Sans',sans-serif; }
 .chunchun-page-hint[hidden] { display: none; }
 .chunchun-page-hint button { flex: 0 0 30px; min-height: 30px; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; background: transparent; color: #fff3d5; font-size: 18px; cursor: pointer; }
+.chunchun-tour[hidden] { display: none; }
+.chunchun-tour { position: fixed; z-index: 1600; inset: 0; pointer-events: none; }
+.chunchun-travelling-bird { position: absolute; left: 0; top: 0; width: 82px; height: 92px; filter: drop-shadow(0 8px 9px rgba(40,27,20,.3)); transition: left .85s cubic-bezier(.2,.8,.2,1), top .85s cubic-bezier(.2,.8,.2,1); animation: chunchun-hover 1.8s ease-in-out infinite; }
+.chunchun-travelling-bird svg { width: 100%; height: 100%; overflow: visible; }
+.chunchun-travelling-bird.faces-left svg { transform: scaleX(-1); }
+.bird-body { fill: #a74b3c; stroke: #71372e; stroke-width: 2; }
+.bird-head { fill: #d79a43; stroke: #71372e; stroke-width: 2; }
+.bird-tail, .bird-wing { fill: #4d6e4b; stroke: #304d35; stroke-width: 2; }
+.bird-wing { transform-box: fill-box; transform-origin: 20% 45%; animation: chunchun-flap .55s ease-in-out infinite alternate; }
+.bird-crown { fill: #d69b49; stroke: #71372e; stroke-width: 2; stroke-linejoin: round; }
+.bird-eye { fill: #1e2720; stroke: #fff2d7; stroke-width: 1.5; }
+.bird-beak { fill: #d85d3d; stroke: #71372e; stroke-width: 1.5; stroke-linejoin: round; }
+.bird-pattern, .bird-feet { fill: none; stroke: #f4d58f; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bird-feet { stroke: #71372e; }
+.chunchun-tour-card { position: absolute; left: 0; top: 0; width: min(340px, calc(100vw - 28px)); padding: 15px 16px; border: 2px solid #a74b3c; border-radius: 14px 14px 14px 4px; background: #fff8e9; color: #332b25; box-shadow: 0 15px 50px rgba(28,22,18,.32); pointer-events: auto; }
+.chunchun-tour-card::after { position: absolute; right: -9px; bottom: 20px; width: 14px; height: 14px; transform: rotate(45deg); border-top: 2px solid #a74b3c; border-right: 2px solid #a74b3c; background: #fff8e9; content: ''; }
+.chunchun-tour-card.points-right::after { right: auto; left: -9px; border: 0; border-bottom: 2px solid #a74b3c; border-left: 2px solid #a74b3c; }
+.chunchun-tour-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.chunchun-tour-card-top strong { color: #9b4435; font: 700 10px 'DM Mono',monospace; text-transform: uppercase; letter-spacing: .07em; }
+.chunchun-tour-card-top button { width: 31px; height: 29px; border: 1px solid rgba(164,66,50,.24); border-radius: 7px; background: #f5ead7; cursor: pointer; }
+.chunchun-tour-card h3 { margin: 4px 0; color: #3d4732; font: 700 17px 'Tiro Devanagari Hindi','Manrope',sans-serif; }
+.chunchun-tour-card p { margin: 0; color: #5d554b; font: 12px/1.55 'DM Sans','Tiro Devanagari Hindi',sans-serif; }
+.chunchun-tour-actions { display: flex; justify-content: space-between; gap: 8px; margin-top: 12px; }
+.chunchun-tour-actions button { min-height: 34px; padding: 6px 11px; border: 1px solid rgba(103,73,50,.22); border-radius: 7px; background: transparent; color: #66594c; font: 600 11px 'DM Sans',sans-serif; cursor: pointer; }
+.chunchun-tour-actions button:first-child { margin-left: auto; border-color: #477043; background: #477043; color: white; }
+@keyframes chunchun-hover { 50% { transform: translateY(-7px) rotate(-2deg); } }
+@keyframes chunchun-flap { to { transform: rotate(-13deg); } }
 .chunchun-focus { scroll-margin: 100px; }
-@media (prefers-reduced-motion: reduce) { .chunchun-focus { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .chunchun-focus, .chunchun-travelling-bird, .bird-wing { animation: none; transition-duration: .01ms; } }
 .chat-close {
   width: 34px; height: 34px; border: 1px solid #586657; background: transparent;
   color: var(--paper); font-size: 23px; line-height: 1;
