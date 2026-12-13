@@ -4,6 +4,7 @@ import json
 import math
 from collections import defaultdict
 from functools import lru_cache
+from pathlib import Path
 
 from flask import jsonify
 
@@ -13,6 +14,7 @@ LOW_NDVI_DIVERGENCE = -0.15
 HIGH_NDVI_DIVERGENCE = 0.15
 MAX_ANALOG_WEATHER_DISTANCE = 1.25
 ANALOGS_PER_MONTH = 8
+ANALYSIS_CACHE_PATH = Path(__file__).resolve().parents[1] / "database" / "environmental_weather_mismatch_2016_2025.json"
 
 
 def _mean(values):
@@ -226,8 +228,17 @@ def _build_mismatch_collection():
 @limiter.limit("20 per minute")
 def api_satellite_weather_mismatch():
     try:
-        collection = _build_mismatch_collection()
+        collection = _load_mismatch_collection()
         return jsonify(collection)
     except Exception:
         app.logger.exception("Historical weather/greenness analog analysis failed")
         return jsonify({"error": "Weather and greenness comparison is temporarily unavailable."}), 503
+
+
+@lru_cache(maxsize=1)
+def _load_mismatch_collection():
+    """Use the portable precomputed archive on hosting; compute from SQLite locally otherwise."""
+    if ANALYSIS_CACHE_PATH.exists():
+        with ANALYSIS_CACHE_PATH.open(encoding="utf-8") as source:
+            return json.load(source)
+    return _build_mismatch_collection()

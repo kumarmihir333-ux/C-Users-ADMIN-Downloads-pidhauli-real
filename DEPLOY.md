@@ -56,29 +56,9 @@ Audio recognition and its permissions are handled by the visitor's browser
 speech service. Audio is not sent to this app's Gemini endpoint; the transcript
 is sent only after the visitor reviews and submits it.
 
-## Enable the market intelligence dashboard
+## Historical weather-mismatch layer
 
-The cross-market workspace is available at `/dashboard`. Dashboard write
-actions are public when `ADMIN_AUTH_REQUIRED` is unset or `false`, which is
-the current temporary mode; anyone can submit or change records and trigger
-harvests/scans. Set `ADMIN_AUTH_REQUIRED=true` and configure a strong, unique
-`ADMIN_API_KEY` to require operator access. `MAX_DAILY_GEMINI_CALLS` controls
-the global Gemini request budget.
-
-Production rate limits use Flask-Limiter with shared Redis. Set
-`RATELIMIT_STORAGE_URI` in Render to a `rediss://` connection URL before
-deploying; the app intentionally refuses per-process memory-only limiting in
-production. See [ARBITRAGE_OS.md](ARBITRAGE_OS.md) for route limits and setup.
-
-For paid hosted automation, run scheduled harvesting as one dedicated process
-with `python -m arbitrage_os.ingestion.scheduler`. Use shared PostgreSQL for the
-web and scheduler when they run as separate services; do not start APScheduler
-in every Gunicorn worker. For a no-cost local Windows schedule, configure
-permitted feeds/pages in `.env` and run
-`.\scripts\register_local_harvester.ps1`. It runs every
-`HARVEST_INTERVAL_HOURS` while the current user is signed in; the computer must
-be awake and online. See [ARBITRAGE_OS.md](ARBITRAGE_OS.md) for the source
-allowlist and robots.txt behavior.
+The map reads its precomputed 2016?2025 weather/greenness comparisons from `database/environmental_weather_mismatch_2016_2025.json`. Include this file in the deployment. To rebuild it after updating the local satellite/weather archive, run `python scripts/build_weather_mismatch_cache.py` and deploy the result with the app. The live service database is separate from the local archive and does not contain the locally collected historical observations.
 
 ## Download seasonal satellite analysis
 

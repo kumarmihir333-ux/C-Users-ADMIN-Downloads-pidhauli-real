@@ -7,6 +7,7 @@ from app import app, get_db_connection, limiter
 from security_controls import gemini_quota_response, reserve_gemini_call
 
 
+@app.route('/health')
 @app.route('/healthz')
 @limiter.limit('30 per minute')
 def health_check():
