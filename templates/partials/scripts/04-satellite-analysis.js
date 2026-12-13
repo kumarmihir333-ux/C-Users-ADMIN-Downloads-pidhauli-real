@@ -313,6 +313,8 @@
           if (data.field_id) {
             selectedWeatherMismatchCellId = data.field_id;
             selectedCropObservationBoundary = null;
+            document.querySelector('#fieldResearchDetails').hidden = false;
+            document.querySelector('#fieldResearchDetails').open = true;
             document.querySelector('#cropObservationSection').hidden = false;
             document.querySelector('#cropObservationContext').textContent =
               `Your field analysis is saved as ${data.field_id}. Add a crop-season report or review the saved analysis history below.`;
@@ -322,39 +324,9 @@
           }
         };
 
-        checkSatellite.addEventListener('click', async () => {
-          checkSatellite.disabled = true;
-          checkSatellite.textContent = 'Comparing…';
-          state.latestSeasonalResult = null;
-          downloadAnalysisCsv.disabled = true;
-          downloadAnalysisXlsx.disabled = true;
-          analysisExportStatus.textContent = '';
-          satelliteResult.hidden = false;
-          satellitePreview.hidden = true;
-          ndviChart.hidden = true;
-          ndviChart.replaceChildren();
-          ndviLegend.replaceChildren();
-          clearNdviMap();
-          satelliteTitle.textContent = 'Comparing agricultural seasons…';
-          satelliteDetails.textContent = 'Processing multiple clear dates per season, checking pixel coverage, and fetching nearby rainfall context.';
-          try {
-            const response = await fetch('/api/satellite/seasonal', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                boundary: boundaryPoints.map((point) => [point.lng, point.lat])
-              })
-            });
-            const data = await response.json();
-            if (!response.ok) throw new Error(data.error || 'Satellite search failed');
-            renderSeasonalResults(data);
-          } catch (error) {
-            satelliteTitle.textContent = 'Satellite lookup unavailable';
-            satelliteDetails.textContent = error.message;
-          } finally {
-            checkSatellite.disabled = false;
-            checkSatellite.textContent = 'Compare seasons';
-          }
+        checkSatellite.addEventListener('click', () => {
+          const boundary = boundaryPoints.map((point) => [point.lng, point.lat]);
+          queueSatelliteAnalysis({ boundary }, checkSatellite, analysisJobProgress);
         });
 
   

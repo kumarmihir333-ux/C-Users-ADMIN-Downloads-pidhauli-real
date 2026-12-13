@@ -2,27 +2,33 @@
           <div class="sat-head">
             <div>
               <h3 class="sat-title">Satellite field map</h3>
-              <p>Explore satellite imagery and analyze seasonal greenness for a mapped area.</p>
+              <p>Choose a research grid or draw a field, then compare its satellite seasons.</p>
             </div>
             <div class="layer-switch">
-              <button class="active" data-layer="satellite" type="button">Satellite</button>
-              <button id="toggleWeatherMismatch" type="button">Find weather mismatches</button>
-              <button data-layer="streets" type="button">Streets</button>
-              <button id="locateDevice" type="button">◎ Use my device location</button>
+              <button id="selectNewGrid" type="button">Select a new grid</button>
+              <button id="toggleWeatherMismatch" class="primary-grid-action" type="button">Choose a research grid</button>
             </div>
           </div>
-          <p class="weather-mismatch-help">Choose a grid with <strong>Find weather mismatches</strong>, or draw your own field boundary below to attach crop reports to that place.</p>
+          <p class="weather-mismatch-help">Choose a saved grid, request a new ~500 m grid, or draw your field. The server queues and saves each analysis.</p>
           <div class="measure-tools">
+            <strong id="selectionStep" class="step-label">1 · Choose or draw an area</strong>
             <div class="measure-actions">
-              <button id="startMeasure" type="button">＋ Measure land</button>
+              <button id="startMeasure" class="primary-action" type="button">Draw a field boundary</button>
               <button id="undoMeasure" type="button" disabled>Undo point</button>
               <button id="finishMeasure" type="button" disabled>Finish boundary</button>
               <button id="clearMeasure" type="button" disabled>Clear</button>
-              <button id="recordCustomField" type="button" disabled>Record crop for this field</button>
-              <button id="checkSatellite" type="button" disabled>Analyze Sentinel-2 seasons</button>
+              <button id="checkSatellite" class="primary-action" type="button" disabled>Analyze this field</button>
             </div>
-            <span id="measureInstructions" role="status">Start measuring, then click corners or press and drag along the field edge.</span>
-            <small class="satellite-privacy">Seasonal analysis uses Sentinel-2 imagery from Microsoft Planetary Computer with nearby rainfall and temperature context.</small>
+            <span id="measureInstructions" role="status">Choose a research grid above, or draw your field boundary here.</span>
+            <details class="map-options">
+              <summary>Map options</summary>
+              <div class="map-option-actions">
+                <button class="active" data-layer="satellite" type="button">Satellite imagery</button>
+                <button data-layer="streets" type="button">Street map</button>
+                <button id="locateDevice" type="button">Use my location</button>
+              </div>
+              <small class="satellite-privacy">Seasonal analysis uses Sentinel-2 imagery with nearby rainfall and temperature context.</small>
+            </details>
           </div>
           <div id="measureResult" class="measure-result" hidden aria-live="polite">
             <div><strong id="areaAcres">0</strong><span>acres</span></div>
@@ -35,12 +41,15 @@
             <span id="satelliteDetails"></span>
             <svg id="ndviChart" class="ndvi-chart" role="img" aria-label="Sentinel-2 NDVI timeline" hidden></svg>
             <div id="ndviLegend" class="ndvi-legend"></div>
-            <div class="analysis-export-tools" aria-label="Download seasonal analysis">
-              <strong>Download results to this device</strong>
-              <button id="downloadAnalysisCsv" type="button" disabled>Download CSV</button>
-              <button id="downloadAnalysisXlsx" type="button" disabled>Download Excel (.xlsx)</button>
-              <span id="analysisExportStatus" role="status" aria-live="polite"></span>
-            </div>
+            <div id="analysisJobProgress" class="analysis-job-progress" hidden role="status" aria-live="polite"></div>
+            <details class="analysis-export-details">
+              <summary>Export this analysis</summary>
+              <div class="analysis-export-tools" aria-label="Download seasonal analysis">
+                <button id="downloadAnalysisCsv" type="button" disabled>Download CSV</button>
+                <button id="downloadAnalysisXlsx" type="button" disabled>Download Excel (.xlsx)</button>
+                <span id="analysisExportStatus" role="status" aria-live="polite"></span>
+              </div>
+            </details>
             <a id="satellitePreview" href="#" target="_blank" rel="noopener noreferrer" hidden>Open Sentinel-2 preview ↗</a>
           </div>
           <div class="map-wrap">
@@ -52,7 +61,12 @@
             <strong id="weatherMismatchTitle">Weather and greenness comparison</strong>
             <p id="weatherMismatchSummary"></p>
             <div id="weatherMismatchEvents" class="weather-mismatch-events"></div>
+            <button id="analyzeSelectedGrid" class="primary-action" type="button">Analyze and save this grid</button>
+            <span id="gridAnalysisStatus" role="status" aria-live="polite"></span>
           </section>
+          <details id="fieldResearchDetails" class="field-research-details" hidden>
+            <summary>Crop reports and saved history</summary>
+            <button id="recordCustomField" type="button" disabled>Save crop details for this drawn field</button>
           <section id="cropObservationSection" class="crop-observation-section" hidden aria-labelledby="cropObservationTitle">
               <h4 id="cropObservationTitle">Add a crop-season observation</h4>
               <p id="cropObservationContext">Report what grew in the selected place and when. Field boundaries and analysis history are saved on this shared research map by field ID; do not enter names or contact details.</p>
@@ -103,6 +117,7 @@
                 <div id="fieldAnalysisHistory" class="crop-observation-reports"></div>
               </div>
           </section>
+          </details>
           <div class="map-footer">
             <span>Satellite basemap</span>
             <span id="mapStatusFooter">Pidhauli, Begusarai, Bihar</span>

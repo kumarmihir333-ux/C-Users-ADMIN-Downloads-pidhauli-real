@@ -64,9 +64,11 @@
           analysisExportStatus.textContent = '';
           checkSatellite.disabled = true;
           recordCustomField.disabled = true;
-          checkSatellite.textContent = 'Analyze Sentinel-2 seasons';
+          document.querySelector('#fieldResearchDetails').hidden = true;
+          document.querySelector('#selectionStep').textContent = '1 · Choose or draw an area';
+          checkSatellite.textContent = 'Analyze this field';
           measureInstructions.textContent = 'Start measuring, then click corners or press and drag along the field edge.';
-          startMeasure.textContent = '＋ Measure land';
+          startMeasure.textContent = 'Draw a field boundary';
           undoMeasure.disabled = true;
           finishMeasure.disabled = true;
           clearMeasure.disabled = true;
@@ -184,6 +186,8 @@
           clearMeasure.disabled = false;
           checkSatellite.disabled = false;
           recordCustomField.disabled = false;
+          document.querySelector('#fieldResearchDetails').hidden = false;
+          document.querySelector('#selectionStep').textContent = '2 · Analyze this field';
           startMeasure.textContent = '＋ Measure again';
           undoMeasure.disabled = true;
           finishMeasure.disabled = true;

@@ -84,6 +84,8 @@
           selectedWeatherMismatchCellId = feature.properties.sample_id;
           selectedCropObservationBoundary = null;
           document.querySelector('#weatherMismatchPanel').hidden = true;
+          document.querySelector('#fieldResearchDetails').hidden = false;
+          document.querySelector('#fieldResearchDetails').open = true;
           document.querySelector('#cropObservationSection').hidden = false;
           document.querySelector('#cropObservationContext').textContent =
             `Saved field ${selectedWeatherMismatchCellId}. Crop reports and future satellite analyses will be kept with this boundary.`;
@@ -97,6 +99,8 @@
           selectedWeatherMismatchCellId = null;
           selectedCropObservationBoundary = boundaryPoints.map((point) => [point.lng, point.lat]);
           document.querySelector('#weatherMismatchPanel').hidden = true;
+          document.querySelector('#fieldResearchDetails').hidden = false;
+          document.querySelector('#fieldResearchDetails').open = true;
           document.querySelector('#cropObservationSection').hidden = false;
           document.querySelector('#cropObservationContext').textContent =
             'This drawn boundary will be saved with the first crop report. Sentinel-2 analyses for this exact boundary are also saved automatically.';

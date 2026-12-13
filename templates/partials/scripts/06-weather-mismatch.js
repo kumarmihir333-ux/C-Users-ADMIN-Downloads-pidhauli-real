@@ -22,6 +22,8 @@
             `${properties.low_greenness_events} unusually low and ${properties.high_greenness_events} unusually high greenness months across ${properties.matched_months} weather analog comparisons. Select a month below to inspect its reference periods.`;
           weatherMismatchEvents.replaceChildren();
           document.querySelector('#cropObservationSection').hidden = false;
+          document.querySelector('#fieldResearchDetails').hidden = false;
+          document.querySelector('#fieldResearchDetails').open = true;
           document.querySelector('#cropObservationContext').textContent = 'Report what grew in this research grid and when. Records remain user-reported until checked; do not enter names or contact details.';
           document.querySelector('#cropObservationStatus').textContent = '';
           loadCropObservations(selectedWeatherMismatchCellId);
@@ -59,7 +61,7 @@
               style: { color: '#d9e7a4', weight: 2, fillColor: '#a7c76a', fillOpacity: 0.2 },
               onEachFeature: (feature, layer) => {
                 const properties = feature.properties || {};
-                layer.bindTooltip(`${properties.sample_id} · ${properties.report_count || 0} crop report(s)`);
+                layer.bindTooltip(`${properties.sample_id} ? ${properties.analysis_count || 0} saved analysis/analyses ? ${properties.report_count || 0} crop report(s)`);
                 layer.on('click', () => showCustomFieldObservations(feature));
               }
             }).addTo(map);
@@ -122,6 +124,7 @@
               weatherMismatchEvents.replaceChildren();
               weatherMismatchPanel.hidden = false;
               document.querySelector('#cropObservationSection').hidden = true;
+              document.querySelector('#fieldResearchDetails').hidden = true;
               weatherMismatchButton.textContent = 'Hide weather mismatches';
               mapStatus.textContent = 'Click a grid cell to inspect its historical weather analogs.';
             } catch (error) {

@@ -35,9 +35,10 @@ def api_research_fields():
     connection = get_db_connection()
     try:
         rows = connection.execute(
-            "SELECT f.sample_id, f.boundary_json, f.created_at, COUNT(o.id) AS report_count "
-            "FROM custom_research_fields f LEFT JOIN crop_observations o ON o.sample_id = f.sample_id "
-            "GROUP BY f.sample_id, f.boundary_json, f.created_at ORDER BY f.created_at DESC LIMIT 500"
+            "SELECT f.sample_id, f.boundary_json, f.created_at, "
+            "(SELECT COUNT(*) FROM crop_observations o WHERE o.sample_id = f.sample_id) AS report_count, "
+            "(SELECT COUNT(*) FROM satellite_analysis_history h WHERE h.sample_id = f.sample_id) AS analysis_count "
+            "FROM custom_research_fields f ORDER BY f.created_at DESC LIMIT 500"
         ).fetchall()
     finally:
         connection.close()
@@ -49,7 +50,7 @@ def api_research_fields():
             continue
         features.append({"type": "Feature", "geometry": geometry, "properties": {
             "sample_id": row["sample_id"], "created_at": row["created_at"],
-            "report_count": row["report_count"],
+            "report_count": row["report_count"], "analysis_count": row["analysis_count"],
         }})
     return jsonify({"type": "FeatureCollection", "features": features})
 
