@@ -38,9 +38,21 @@
             </div>
           </div>
           <div class="hero-visual">
-            <video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-label="Fields in Bihar in a moving landscape">
-              <source src="{{ url_for('static', filename='hero-background.mp4') }}" type="video/mp4" />
-            </video>
+            <svg class="hero-landscape" viewBox="0 0 760 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of the sun rising over fields">
+              <defs>
+                <linearGradient id="field-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7a65d"/><stop offset=".52" stop-color="#e6c98d"/><stop offset="1" stop-color="#71805a"/></linearGradient>
+                <linearGradient id="field-ground" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#596c43"/><stop offset=".48" stop-color="#a7864f"/><stop offset="1" stop-color="#354d37"/></linearGradient>
+                <radialGradient id="field-glow"><stop stop-color="#f9e0a1" stop-opacity=".85"/><stop offset="1" stop-color="#efc575" stop-opacity="0"/></radialGradient>
+              </defs>
+              <rect width="760" height="900" fill="url(#field-sky)"/>
+              <circle cx="500" cy="235" r="190" fill="url(#field-glow)"/>
+              <circle cx="500" cy="235" r="48" fill="#f4d88e"/>
+              <path d="M0 435 125 402l88 22 134-70 89 48 111-53 90 55 123-45v541H0Z" fill="#68754b"/>
+              <path d="M0 500q130-75 258-20t246-11q138-63 256 17v414H0Z" fill="url(#field-ground)"/>
+              <path d="M-50 569q180-123 365-49t459-30M-60 650q180-124 376-53t457-35M-65 734q202-124 401-54t456-41M-55 822q212-124 420-54t437-45" fill="none" stroke="#e0bd77" stroke-opacity=".53" stroke-width="8"/>
+              <path d="M-35 529q160-93 335-25t430-25M-56 690q183-106 378-38t433-37M-58 778q196-105 402-37t414-38" fill="none" stroke="#344c37" stroke-opacity=".68" stroke-width="14"/>
+              <path d="M0 474 128 433m204 8 101-36m165 48 111-38" stroke="#f1d99f" stroke-opacity=".3" stroke-width="3"/>
+            </svg>
             <div class="photo-shade"></div>
             <span class="photo-place"><span aria-hidden="true">⌖</span> PIDHAULI · BEGUSARAI</span>
             <svg class="field-outline" viewBox="0 0 520 650" aria-hidden="true"><path d="M126 369 L282 307 L407 375 L272 463 Z" /><circle cx="126" cy="369" r="5" /><circle cx="282" cy="307" r="5" /><circle cx="407" cy="375" r="5" /><circle cx="272" cy="463" r="5" /></svg>

@@ -797,8 +797,8 @@ body {
 .hero-bottom p span { display: block; margin-top: 4px; color: #a44232; font: 11px 'Tiro Devanagari Hindi',sans-serif; letter-spacing: 0; }
 .hero-bottom > a { display: grid; place-items: center; width: 33px; height: 33px; border: 1px solid rgba(119,70,48,.23); border-radius: 50%; color: #a44232; font-size: 18px; }
 .hero-visual { position: relative; min-height: 590px; overflow: hidden; background: linear-gradient(165deg,#dda956 0%,#ba9a5a 29%,#667345 57%,#283e31 100%); }
-.hero-video, .photo-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero-video { object-fit: cover; object-position: center; }
+.hero-landscape, .photo-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-landscape { object-fit: cover; }
 .photo-shade { background: linear-gradient(180deg,rgba(26,32,27,.05) 35%,rgba(19,28,22,.57) 100%),linear-gradient(90deg,rgba(29,35,27,.12),transparent 30%); }
 .photo-place { position: absolute; top: 22px; left: 22px; display: inline-flex; align-items: center; gap: 7px; padding: 8px 11px; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; background: rgba(36,42,31,.28); color: #fff9ea; font: 600 9px 'DM Sans',sans-serif; letter-spacing: .13em; backdrop-filter: blur(8px); }
 .field-outline { position: absolute; inset: 4% 3% 0; width: 94%; height: 90%; fill: none; stroke: #f1db93; stroke-width: 2; stroke-dasharray: 6 6; filter: drop-shadow(0 2px 4px rgba(22,30,22,.45)); }
@@ -894,7 +894,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal, .reveal-enabled .reveal { opacity: 1; transform: none; transition: none; }
-  .hero-video { display: none; }
   .hero-cta { transition: none; }
 }
 @media (max-width: 520px) {
