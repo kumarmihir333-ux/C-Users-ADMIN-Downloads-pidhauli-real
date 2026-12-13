@@ -286,7 +286,6 @@ h1 { font: 500 clamp(48px, 6.1vw, 84px)/.98 Georgia, serif; letter-spacing: -0.0
 .chunchun-quest-heading small { color: #aab5a8; font: 9px 'DM Sans',sans-serif; }
 .chunchun-quest-heading > span { color: #e6c678; font: 700 10px 'DM Mono',monospace; }
 #chunchunQuestProgress { display: block; width: 100%; height: 5px; margin: 6px 0; accent-color: #d6ad5c; }
-.chunchun-tour-start { width: 100%; min-height: 32px; margin: 2px 0 7px; border: 1px solid rgba(229,189,104,.55); border-radius: 6px; background: linear-gradient(100deg,#914335,#b36b39); color: #fff5e1; font: 700 10px 'Tiro Devanagari Hindi','DM Sans',sans-serif; cursor: pointer; }
 .chunchun-missions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 5px; }
 .chunchun-missions button { display: flex; align-items: center; gap: 5px; min-height: 40px; padding: 5px 6px; border: 1px solid rgba(229,189,104,.2); border-radius: 5px; background: rgba(20,26,22,.8); color: #e5e9dc; text-align: left; cursor: pointer; }
 .chunchun-missions button > span { color: #d9b96d; font: 9px 'DM Mono',monospace; }
@@ -321,9 +320,11 @@ h1 { font: 500 clamp(48px, 6.1vw, 84px)/.98 Georgia, serif; letter-spacing: -0.0
 .chunchun-tour-card.points-right::after { right: auto; left: -9px; border: 0; border-bottom: 2px solid #a74b3c; border-left: 2px solid #a74b3c; }
 .chunchun-tour-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .chunchun-tour-card-top strong { color: #9b4435; font: 700 10px 'DM Mono',monospace; text-transform: uppercase; letter-spacing: .07em; }
-.chunchun-tour-card-top button { width: 31px; height: 29px; border: 1px solid rgba(164,66,50,.24); border-radius: 7px; background: #f5ead7; cursor: pointer; }
+.chunchun-tour-tools { display: flex; gap: 5px; }
+.chunchun-tour-card-top button { min-width: 31px; height: 29px; padding: 0 7px; border: 1px solid rgba(164,66,50,.24); border-radius: 7px; background: #f5ead7; color: #53473c; font: 10px 'DM Sans',sans-serif; cursor: pointer; }
 .chunchun-tour-card h3 { margin: 4px 0; color: #3d4732; font: 700 17px 'Tiro Devanagari Hindi','Manrope',sans-serif; }
 .chunchun-tour-card p { margin: 0; color: #5d554b; font: 12px/1.55 'DM Sans','Tiro Devanagari Hindi',sans-serif; }
+.chunchun-tour-voice-status { display: block; margin-top: 5px; color: #7f745f; font: 9px 'DM Sans','Tiro Devanagari Hindi',sans-serif; }
 .chunchun-tour-actions { display: flex; justify-content: space-between; gap: 8px; margin-top: 12px; }
 .chunchun-tour-actions button { min-height: 34px; padding: 6px 11px; border: 1px solid rgba(103,73,50,.22); border-radius: 7px; background: transparent; color: #66594c; font: 600 11px 'DM Sans',sans-serif; cursor: pointer; }
 .chunchun-tour-actions button:first-child { margin-left: auto; border-color: #477043; background: #477043; color: white; }

@@ -54,16 +54,23 @@
 
   const stopSpeaking = () => {
     if (activeSpeaker) {
+      const wasTourSpeaker = activeSpeaker.id === 'chunchunTourSpeak';
       activeSpeaker.textContent = '🔊';
       activeSpeaker.setAttribute('aria-label', localized('Listen to reply', 'जवाब सुनें'));
       activeSpeaker.title = localized('Listen to reply', 'जवाब सुनें');
       activeSpeaker = null;
+      if (wasTourSpeaker && typeof tourVoiceStatus !== 'undefined') {
+        tourVoiceStatus.textContent = localized('Tap the speaker to hear this again.', 'दोबारा सुनने के लिए स्पीकर दबाएँ।');
+      }
     }
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   };
 
   const listenToReply = (text, button) => {
     if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+      if (button.id === 'chunchunTourSpeak' && typeof tourVoiceStatus !== 'undefined') {
+        tourVoiceStatus.textContent = localized('Automatic voice is unavailable here; the written explanation remains visible.', 'इस ब्राउज़र में आवाज़ उपलब्ध नहीं है; लिखी हुई बात यहाँ पढ़ें।');
+      }
       setVoiceStatus(localized(
         'Spoken replies are not supported in this browser.',
         'इस ब्राउज़र में जवाब सुनने की सुविधा उपलब्ध नहीं है।'
@@ -86,7 +93,12 @@
     button.setAttribute('aria-label', localized('Stop speaking', 'सुनना बंद करें'));
     button.title = localized('Stop speaking', 'सुनना बंद करें');
     utterance.onend = stopSpeaking;
-    utterance.onerror = stopSpeaking;
+    utterance.onerror = () => {
+      stopSpeaking();
+      if (button.id === 'chunchunTourSpeak') {
+        tourVoiceStatus.textContent = localized('Voice did not start; the written explanation is still here.', 'आवाज़ शुरू नहीं हुई; लिखी हुई बात यहाँ पढ़ें।');
+      }
+    };
     window.speechSynthesis.speak(utterance);
   };
 
@@ -155,6 +167,14 @@
   const tourText = document.querySelector('#chunchunTourText');
   const tourNext = document.querySelector('#chunchunTourNext');
   const tourSpeak = document.querySelector('#chunchunTourSpeak');
+  const tourLanguage = document.querySelector('#chunchunTourLanguage');
+  const tourVoiceStatus = document.querySelector('#chunchunTourVoiceStatus');
+  const narrateTourStep = (text) => {
+    listenToReply(text, tourSpeak);
+    if (activeSpeaker === tourSpeak) {
+      tourVoiceStatus.textContent = localized('Chunchun is speaking. The written explanation stays here.', 'चुंचुन बोल रही है। लिखी हुई बात भी यहाँ पढ़ सकते हैं।');
+    }
+  };
   let tourStepIndex = -1;
   let tourSpeechText = '';
   let tourTarget = null;
@@ -229,9 +249,11 @@
     tourSpeechText = localized(useFallback && step.fallbackText ? step.fallbackText[0] : step.text[0], useFallback && step.fallbackText ? step.fallbackText[1] : step.text[1]);
     tourText.textContent = tourSpeechText;
     tourNext.textContent = index === tourSteps.length - 1 ? localized('Finish · पूरा करें', 'पूरा करें') : localized('Next · आगे', 'आगे');
+    tourLanguage.textContent = isHindi() ? 'English' : 'हिन्दी';
     guideStatus.textContent = tourSpeechText;
     target.classList.add('chunchun-focus');
     target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    narrateTourStep(tourSpeechText);
     window.setTimeout(() => positionCompanion(target), 650);
   };
 
@@ -246,19 +268,29 @@
     tourTitle.textContent = localized('One small step', 'एक छोटा कदम');
     tourSpeechText = message;
     tourText.textContent = message;
-    tourNext.textContent = localized('Start full tour · पूरी यात्रा', 'पूरी यात्रा देखें');
+    tourLanguage.textContent = isHindi() ? 'English' : 'हिन्दी';
+    tourNext.textContent = localized('Continue · आगे', 'आगे');
     target.classList.add('chunchun-focus');
     target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    narrateTourStep(tourSpeechText);
     window.setTimeout(() => positionCompanion(target), 650);
   };
 
-  document.querySelector('#startChunchunTour').addEventListener('click', () => showTourStep(0));
   tourNext.addEventListener('click', () => {
-    if (tourStepIndex < 0) showTourStep(0);
+    if (tourStepIndex < 0) closeChunchunTour();
     else showTourStep(tourStepIndex + 1);
   });
   document.querySelector('#chunchunTourClose').addEventListener('click', closeChunchunTour);
   tourSpeak.addEventListener('click', () => listenToReply(tourSpeechText, tourSpeak));
+  tourLanguage.addEventListener('click', () => {
+    voiceLanguage.value = isHindi() ? 'en-US' : 'hi-IN';
+    voiceLanguage.dispatchEvent(new Event('change'));
+    tourLanguage.textContent = isHindi() ? 'English' : 'हिन्दी';
+    if (tourStepIndex >= 0) showTourStep(tourStepIndex);
+    else if (tourSpeechText) {
+      narrateTourStep(tourSpeechText);
+    }
+  });
   window.addEventListener('resize', () => positionCompanion(tourTarget));
 
   const markMission = (key, message) => {
@@ -370,6 +402,12 @@
   window.addEventListener('pidhauli:weather-ready', () => markMission('weather', 'Weather comparison is ready. Explore the highlighted cells on the map.'));
   pageHint.hidden = true;
   renderQuest();
+  let autoStartTour = true;
+  try {
+    autoStartTour = !sessionStorage.getItem('pidhauli-chunchun-tour-started-v1');
+    if (autoStartTour) sessionStorage.setItem('pidhauli-chunchun-tour-started-v1', '1');
+  } catch (_) { /* Automatic tour still works when session storage is unavailable. */ }
+  if (autoStartTour) window.setTimeout(() => showTourStep(0), 900);
 
   toggle.addEventListener('click', () => setOpen(panel.hidden));
   close.addEventListener('click', () => {

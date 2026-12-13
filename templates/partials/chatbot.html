@@ -15,7 +15,6 @@
               <span id="chunchunQuestCount" aria-live="polite">0 / 7</span>
             </div>
             <progress id="chunchunQuestProgress" max="7" value="0" aria-label="Field quest progress"></progress>
-            <button class="chunchun-tour-start" id="startChunchunTour" type="button">चलो खेत देखें · Start Chunchun’s guided tour</button>
             <div class="chunchun-missions">
               <button type="button" data-guide-action="location"><span>01</span><span><b>अपनी जगह खोजें</b><small>Find my land</small></span></button>
               <button type="button" data-guide-action="draw"><span>02</span><span><b>खेत की मेड़ बनाएँ</b><small>Draw boundary</small></span></button>
@@ -43,7 +42,7 @@
             <span id="chatVoiceLanguageLabel">Voice input</span>
             <select id="chatVoiceLanguage" aria-label="Voice input language">
               <option value="en-US">English</option>
-              <option value="hi-IN">हिन्दी</option>
+              <option value="hi-IN" selected>हिन्दी</option>
             </select>
           </label>
           <p class="chat-voice-status" id="chatVoiceStatus" role="status" aria-live="polite" hidden></p>
@@ -54,7 +53,7 @@
           </form>
         </section>
         <button class="chat-toggle" id="chatToggle" type="button" aria-expanded="false" aria-controls="chatPanel">
-          <span aria-hidden="true">✿</span> Meet Chunchun · चुंचुन से मिलें
+          <span aria-hidden="true">✿</span> Ask Chunchun · चुंचुन से पूछें
         </button>
         <div id="chunchunPageHint" class="chunchun-page-hint" role="status" aria-live="polite" hidden>
           <span id="chunchunPageHintText"></span>
@@ -75,9 +74,10 @@
             </svg>
           </div>
           <section class="chunchun-tour-card" aria-label="Chunchun explains this page section">
-            <div class="chunchun-tour-card-top"><strong id="chunchunTourStep">Step 1 of 11</strong><button id="chunchunTourSpeak" type="button" aria-label="Hear Chunchun">🔊</button></div>
+            <div class="chunchun-tour-card-top"><strong id="chunchunTourStep">Step 1 of 11</strong><div class="chunchun-tour-tools"><button id="chunchunTourLanguage" type="button" aria-label="Switch guide language">English</button><button id="chunchunTourSpeak" type="button" aria-label="Repeat Chunchun">🔊</button></div></div>
             <h3 id="chunchunTourTitle">Meet Chunchun</h3>
             <p id="chunchunTourText"></p>
+            <small id="chunchunTourVoiceStatus" class="chunchun-tour-voice-status" role="status" aria-live="polite">चुंचुन बोल रही है · Chunchun will speak automatically</small>
             <div class="chunchun-tour-actions">
               <button id="chunchunTourNext" type="button">Next · आगे</button>
               <button id="chunchunTourClose" type="button">Close · बंद करें</button>
