@@ -2,7 +2,9 @@
         const analyzeSelectedGridButton = document.querySelector('#analyzeSelectedGrid');
         const gridAnalysisStatus = document.querySelector('#gridAnalysisStatus');
         const selectNewGridButton = document.querySelector('#selectNewGrid');
+        const researchToolsDetails = document.querySelector('.research-tools');
         let selectingNewGrid = false;
+        let researchGridModeEnabled = false;
         let researchGridLayer = null;
         let gridLoadTimer = null;
         let gridLoadController = null;
@@ -71,7 +73,7 @@
         }
 
         async function loadResearchGridTiles() {
-          if (map.getZoom() < 14) {
+          if (!researchGridModeEnabled || map.getZoom() < 14) {
             if (researchGridLayer && map.hasLayer(researchGridLayer)) map.removeLayer(researchGridLayer);
             lastGridBoundsKey = '';
             if (gridLoadController) gridLoadController.abort();
@@ -133,6 +135,14 @@
           window.clearTimeout(gridLoadTimer);
           gridLoadTimer = window.setTimeout(loadResearchGridTiles, 250);
         });
+        researchToolsDetails.addEventListener('toggle', () => {
+          if (researchToolsDetails.open) return;
+          researchGridModeEnabled = false;
+          selectingNewGrid = false;
+          selectNewGridButton.classList.remove('active');
+          selectNewGridButton.textContent = 'Select a research grid';
+          loadResearchGridTiles();
+        });
         loadResearchGridTiles();
 
         analyzeSelectedGridButton.addEventListener('click', () => {
@@ -148,6 +158,8 @@
         });
 
         selectNewGridButton.addEventListener('click', () => {
+          researchGridModeEnabled = true;
+          loadResearchGridTiles();
           selectingNewGrid = !selectingNewGrid;
           selectNewGridButton.classList.toggle('active', selectingNewGrid);
           selectNewGridButton.textContent = selectingNewGrid ? 'Click the map to choose a grid…' : 'Select a new grid';

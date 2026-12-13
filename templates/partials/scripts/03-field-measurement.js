@@ -46,6 +46,9 @@
         const clearMeasurement = () => {
           drawingBoundary = false;
           boundaryPoints = [];
+          selectedCropObservationBoundary = null;
+          document.querySelector('#cropObservationForm').reset();
+          document.querySelector('#cropObservationStatus').textContent = '';
           clearDraftBoundary();
           if (measuredBoundary) {
             map.removeLayer(measuredBoundary);
@@ -65,6 +68,7 @@
           checkSatellite.disabled = true;
           recordCustomField.disabled = true;
           document.querySelector('#fieldResearchDetails').hidden = true;
+          document.querySelector('#cropObservationSection').hidden = true;
           document.querySelector('#selectionStep').textContent = '1 · \u0905\u092a\u0928\u0940 \u091c\u0917\u0939 \u0922\u0942\u0901\u0922\u0947\u0902 \u092f\u093e \u0916\u0947\u0924 \u091a\u0941\u0928\u0947\u0902';
           checkSatellite.textContent = '\u092e\u094c\u0938\u092e \u0914\u0930 \u0939\u0930\u093f\u092f\u093e\u0932\u0940 \u0926\u0947\u0916\u0947\u0902 · Check field';
           measureInstructions.textContent = 'Start measuring, then click corners or press and drag along the field edge.';
@@ -199,14 +203,21 @@
           clearMeasure.disabled = false;
           checkSatellite.disabled = false;
           recordCustomField.disabled = false;
+          selectedWeatherMismatchCellId = null;
+          window.pidhauliSetSelectedField(null);
+          selectedCropObservationBoundary = boundaryPoints.map((point) => [point.lng, point.lat]);
           document.querySelector('#fieldResearchDetails').hidden = false;
           document.querySelector('#fieldResearchDetails').open = true;
+          document.querySelector('#cropObservationSection').hidden = false;
+          document.querySelector('#cropObservationContext').textContent =
+            'Your field boundary is ready. Add your crop and year to save this field. Your phone number is optional.';
           document.querySelector('#selectionStep').textContent = '2 · \u092e\u094c\u0938\u092e \u0914\u0930 \u0939\u0930\u093f\u092f\u093e\u0932\u0940 \u0926\u0947\u0916\u0947\u0902 · Check field';
           startMeasure.textContent = '＋ Measure again';
           undoMeasure.disabled = true;
           finishMeasure.disabled = true;
           map.getContainer().style.cursor = '';
           measureInstructions.textContent = 'मेड़ ठीक करने के लिए हरे कोनों को खींचें। · Drag the green corners to adjust your field boundary.';
+          measureResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
         };
 
         startMeasure.addEventListener('click', () => {

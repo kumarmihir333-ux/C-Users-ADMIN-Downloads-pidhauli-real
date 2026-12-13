@@ -23,110 +23,70 @@
 
         const locateButton = document.querySelector('#locateDevice');
         const mapStatus = document.querySelector('#mapStatus');
-        let locationWatchId = null;
         let deviceMarker = null;
         let accuracyCircle = null;
-        let hasLocationFix = false;
 
         const formatAccuracy = (accuracy) => accuracy >= 1000
-          ? `±${(accuracy / 1000).toFixed(1)} km`
-          : `±${Math.round(accuracy)} m`;
-
-        const stopLocationTracking = () => {
-          if (locationWatchId !== null) {
-            navigator.geolocation.clearWatch(locationWatchId);
-            locationWatchId = null;
-          }
-          locateButton.textContent = '◎ Use my device location';
-        };
+          ? `about ${(accuracy / 1000).toFixed(1)} km`
+          : `about ${Math.round(accuracy)} m`;
 
         const showLocationError = (error) => {
           const messages = {
-            1: 'Location permission was denied. Allow location access in your browser and try again.',
-            2: 'The device could not determine a location. Check device location services and try again.',
-            3: 'Location lookup timed out. Check your connection or device location settings and try again.'
+            1: 'Location permission was denied. You can still move the map and draw your field.',
+            2: 'Your phone could not find its location. Check location settings and try again.',
+            3: 'Location lookup timed out. Try again or move the map yourself.'
           };
-          stopLocationTracking();
-          mapStatus.textContent = messages[error.code] || 'Could not get device location.';
+          locateButton.disabled = false;
+          locateButton.textContent = 'Find my location';
+          mapStatus.textContent = messages[error.code] || 'Could not find your location.';
         };
 
-        locateButton.addEventListener('click', () => {
+        const showDeviceLocation = (position) => {
+          const { latitude, longitude, accuracy } = position.coords;
+          const here = [latitude, longitude];
+          if (!deviceMarker) {
+            deviceMarker = L.marker(here, {
+              icon: L.divIcon({ className: '', html: '<span class="device-marker"></span>', iconSize: [20, 20], iconAnchor: [10, 10] })
+            }).addTo(map);
+            deviceMarker.bindPopup('Your location');
+          } else {
+            deviceMarker.setLatLng(here);
+          }
+          if (!accuracyCircle) {
+            accuracyCircle = L.circle(here, {
+              radius: accuracy, className: 'device-accuracy', color: '#ff9a84', weight: 1,
+              fillColor: '#ff9a84', fillOpacity: 0.12
+            }).addTo(map);
+          } else {
+            accuracyCircle.setLatLng(here);
+            accuracyCircle.setRadius(accuracy);
+          }
+          map.setView(here, 17);
+          locateButton.disabled = false;
+          locateButton.textContent = 'Find my location again';
+          mapStatus.textContent = `Location found (${formatAccuracy(accuracy)}). Tap Draw field boundary to mark your land.`;
+          document.querySelector('#measureInstructions').textContent =
+            'Your location is only used to move the map. Draw your field boundary to measure and save it.';
+        };
+
+        const findDeviceLocation = () => {
           if (!navigator.geolocation) {
-            mapStatus.textContent = 'Geolocation is unavailable in this browser.';
+            mapStatus.textContent = 'Location is not available in this browser. Move the map to your field instead.';
             return;
           }
-
-          if (locationWatchId !== null) {
-            stopLocationTracking();
-            mapStatus.textContent = 'Device location tracking stopped.';
-            return;
-          }
-
-          hasLocationFix = false;
-          locateButton.textContent = 'Finding device…';
-          mapStatus.textContent = 'Requesting a fresh position from your browser. Allow location access if prompted.';
-          locationWatchId = navigator.geolocation.watchPosition((position) => {
-            const { latitude, longitude, accuracy } = position.coords;
-            const here = [latitude, longitude];
-
-            if (!deviceMarker) {
-              deviceMarker = L.marker(here, {
-                icon: L.divIcon({
-                  className: '',
-                  html: '<span class="device-marker"></span>',
-                  iconSize: [20, 20],
-                  iconAnchor: [10, 10]
-                })
-              }).addTo(map);
-              deviceMarker.bindPopup('Your device');
-            } else {
-              deviceMarker.setLatLng(here);
-            }
-
-            if (!accuracyCircle) {
-              accuracyCircle = L.circle(here, {
-                radius: accuracy,
-                className: 'device-accuracy',
-                color: '#ff9a84',
-                weight: 1,
-                fillColor: '#ff9a84',
-                fillOpacity: 0.12
-              }).addTo(map);
-            } else {
-              accuracyCircle.setLatLng(here);
-              accuracyCircle.setRadius(accuracy);
-            }
-
-            const accuracyLabel = formatAccuracy(accuracy);
-            deviceMarker.setPopupContent(
-              `<strong>Your device</strong><br>${latitude.toFixed(5)}, ${longitude.toFixed(5)}<br>Reported accuracy: ${accuracyLabel}`
-            );
-            if (!hasLocationFix) {
-              map.setView(here, 16);
-              hasLocationFix = true;
-              locateButton.textContent = '■ Stop device tracking';
-            } else {
-              map.panTo(here);
-            }
-            mapStatus.textContent = accuracy > 200
-              ? `Device position updated · reported accuracy ${accuracyLabel}. A large circle means the position is approximate.`
-              : `Device position updated · reported accuracy ${accuracyLabel}.`;
-          }, showLocationError, {
+          locateButton.disabled = true;
+          locateButton.textContent = 'Finding your location...';
+          mapStatus.textContent = 'Allow location access to move the map to your field.';
+          navigator.geolocation.getCurrentPosition(showDeviceLocation, showLocationError, {
             enableHighAccuracy: true,
             maximumAge: 0,
-            timeout: 30000
+            timeout: 20000
           });
-        });
+        };
 
-        // Browser location permission is requested when the map opens. The
-        // coordinates remain client-side until the farmer submits a field.
-        if (navigator.geolocation) {
-          mapStatus.textContent = 'Asking permission to find your location…';
-          locateButton.click();
-        }
+        locateButton.addEventListener('click', findDeviceLocation);
 
-        window.addEventListener('pagehide', () => {
-          if (locationWatchId !== null) navigator.geolocation.clearWatch(locationWatchId);
-        }, { once: true });
+        // Ask once on page open; do not continue tracking the phone afterward.
+        if (navigator.geolocation) findDeviceLocation();
 
   

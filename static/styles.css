@@ -634,6 +634,19 @@ body {
 .crop-observation-form .crop-contact-consent { display: flex; align-items: flex-start; gap: 9px; grid-column: 1 / -1; }
 .crop-observation-form .crop-contact-consent input { width: 20px; min-height: 20px; height: 20px; flex: 0 0 20px; margin: 1px 0 0; }
 #cropObservationStatus { font-size: 13px; line-height: 1.5; }
+.research-tools { color: #d6dfcf; font: 12px 'DM Sans',sans-serif; }
+.research-tools > summary, .optional-crop-details > summary { cursor: pointer; padding: 9px 11px; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; color: #d6dfcf; }
+.research-tools .layer-switch { margin-top: 8px; }
+.location-privacy { color: #aeb8aa; font-size: 12px; line-height: 1.5; }
+.field-research-details { font-size: 13px; }
+.field-research-details > summary { font-size: 14px; }
+.optional-crop-details { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; padding: 10px; border: 1px solid rgba(255,255,255,.08); border-radius: 8px; }
+.optional-crop-details > summary { grid-column: 1 / -1; }
+.optional-crop-details label { display: grid; gap: 7px; color: #a8b2a9; font-size: 12px; line-height: 1.45; }
+.analysis-export-details { margin-top: 8px; }
+.analysis-export-details > summary { font-size: 12px; }
+#checkSatellite { min-height: 44px; margin-top: 5px; }
+.satellite-result { gap: 9px; }
 @media (max-width: 520px) {
   .sat-head .sat-title { font-size: 18px; }
   .weather-mismatch-help { padding: 0 12px; }
