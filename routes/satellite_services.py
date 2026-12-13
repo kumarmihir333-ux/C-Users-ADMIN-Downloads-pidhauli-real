@@ -11,6 +11,39 @@ PLANETARY_COMPUTER_STAC_URL = 'https://planetarycomputer.microsoft.com/api/stac/
 def parse_satellite_geometry(payload):
     if not isinstance(payload, dict):
         raise ValueError('A JSON object is required')
+    geometry_payload = payload.get('grid_geometry') or payload.get('geometry')
+    if geometry_payload is not None:
+        try:
+            from shapely.geometry import mapping, shape
+
+            geometry = shape(geometry_payload)
+        except Exception as error:
+            raise ValueError('A valid Polygon or MultiPolygon geometry is required') from error
+        if geometry.geom_type not in {'Polygon', 'MultiPolygon'} or geometry.is_empty or not geometry.is_valid:
+            raise ValueError('Geometry must be a valid Polygon or MultiPolygon')
+        polygons = [geometry] if geometry.geom_type == 'Polygon' else list(geometry.geoms)
+        coordinate_count = 0
+        for polygon in polygons:
+            for ring in [polygon.exterior, *polygon.interiors]:
+                for longitude, latitude in ring.coords:
+                    coordinate_count += 1
+                    if (
+                        coordinate_count > 10000
+                        or not math.isfinite(longitude)
+                        or not math.isfinite(latitude)
+                        or not -180 <= longitude <= 180
+                        or not -90 <= latitude <= 90
+                    ):
+                        raise ValueError('Geometry contains too many or invalid coordinates')
+        west, south, east, north = geometry.bounds
+        if east - west > 0.2 or north - south > 0.2:
+            raise ValueError('Boundary is too large; satellite lookup is limited to 0.2 degrees in each direction')
+        latitude = math.radians((south + north) / 2)
+        approximate_area_sqm = geometry.area * 111_320 ** 2 * max(0.01, math.cos(latitude))
+        if approximate_area_sqm > 2_000_000:
+            raise ValueError('Boundary is too large for a single field analysis (maximum 200 hectares)')
+        return mapping(geometry)
+
     boundary = payload.get('boundary')
     if not isinstance(boundary, list) or not 3 <= len(boundary) <= 1000:
         raise ValueError('boundary must contain between 3 and 1000 [longitude, latitude] points')
@@ -269,9 +302,11 @@ def add_weather_context(observations, geometry):
     ]
     if not local_dates:
         return None
-    points = geometry['coordinates'][0][:-1]
-    latitude = sum(point[1] for point in points) / len(points)
-    longitude = sum(point[0] for point in points) / len(points)
+    from shapely.geometry import shape
+
+    representative = shape(geometry).representative_point()
+    latitude = representative.y
+    longitude = representative.x
     start_date = min(local_dates) - timedelta(days=13)
     end_date = max(local_dates)
     response = requests.get(

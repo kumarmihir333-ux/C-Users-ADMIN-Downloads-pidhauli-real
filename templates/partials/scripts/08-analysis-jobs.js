@@ -108,9 +108,11 @@
                   satelliteTitle.textContent = `${properties.district} grid selected`;
                   satelliteDetails.textContent = 'Checking for a recent saved analysis; otherwise the server will download and process Sentinel-2 scenes.';
                   queueSatelliteAnalysis({
-                    location: {
-                      latitude: properties.center_latitude,
-                      longitude: properties.center_longitude
+                    grid_cell: {
+                      district: properties.district,
+                      center_latitude: properties.center_latitude,
+                      center_longitude: properties.center_longitude,
+                      sample_id: properties.sample_id
                     }
                   }, null, analysisJobProgress);
                 });

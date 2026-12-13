@@ -16,7 +16,6 @@ from flask import jsonify, request
 
 from app import BASE_DIR, app, get_db_connection, limiter
 from routes.satellite_sample_collector import (
-    _cell_is_inside_geometry,
     _point_in_geometry,
     load_district_boundaries,
 )
@@ -45,14 +44,12 @@ def _geometry_digest(geometry_json):
 
 
 def _district_for_geometry(geometry):
+    from shapely.geometry import shape
+
     boundaries = _district_boundaries()
-    ring = geometry["coordinates"][0]
-    longitude = sum(point[0] for point in ring[:-1]) / max(1, len(ring) - 1)
-    latitude = sum(point[1] for point in ring[:-1]) / max(1, len(ring) - 1)
+    candidate = shape(geometry)
     for district, polygon in boundaries.items():
-        if _point_in_geometry(longitude, latitude, polygon) and all(
-            _point_in_geometry(point[0], point[1], polygon) for point in ring[:-1]
-        ):
+        if shape(polygon).buffer(1e-10).covers(candidate):
             return district
     return None
 
@@ -71,13 +68,14 @@ def _grid_for_location(location):
     width = GRID_WIDTH_DEGREES
     center_lon = round(round(longitude / width) * width, 6)
     center_lat = round(round(latitude / width) * width, 6)
-    geometry = _grid_geometry(center_lon, center_lat)
     boundaries = _district_boundaries()
     for district, polygon in boundaries.items():
-        polygons = polygon["coordinates"] if polygon["type"] == "MultiPolygon" else [polygon["coordinates"]]
-        rings = [ring for item in polygons for ring in item]
-        if _cell_is_inside_geometry(center_lon, center_lat, width / 2, polygon, rings):
-            return district, geometry
+        if _point_in_geometry(longitude, latitude, polygon):
+            full_geometry = _grid_geometry(center_lon, center_lat)
+            clipped = _clip_grid_to_district(center_lon, center_lat, polygon)
+            if clipped is None:
+                break
+            return district, clipped, _grid_sample_id(district, full_geometry)
     raise ValueError("That map point is outside the Patna and Begusarai research area.")
 
 
@@ -97,10 +95,55 @@ def _grid_sample_id(district, geometry):
     return f"{prefix}-GRID-{_geometry_digest(_canonical_geometry(geometry))}"
 
 
+def _clip_grid_to_district(center_lon, center_lat, district_geometry):
+    from shapely.geometry import box, mapping, shape
+
+    district_shape = district_geometry if hasattr(district_geometry, "geom_type") else shape(district_geometry)
+    half = GRID_WIDTH_DEGREES / 2
+    clipped = box(center_lon - half, center_lat - half, center_lon + half, center_lat + half).intersection(
+        district_shape
+    )
+    if clipped.is_empty or clipped.area <= 0:
+        return None
+    if clipped.geom_type not in {"Polygon", "MultiPolygon"}:
+        return None
+    return mapping(clipped)
+
+
+def _grid_cell_payload(grid_cell):
+    if not isinstance(grid_cell, dict):
+        raise ValueError("Select one of the regional grid cells.")
+    district = grid_cell.get("district")
+    if district not in {"Patna", "Begusarai"}:
+        raise ValueError("That is not a Patna or Begusarai grid cell.")
+    try:
+        longitude = round(float(grid_cell["center_longitude"]), 6)
+        latitude = round(float(grid_cell["center_latitude"]), 6)
+    except (KeyError, TypeError, ValueError):
+        raise ValueError("The selected grid cell is invalid.")
+    width = GRID_WIDTH_DEGREES
+    if (
+        abs(longitude / width - round(longitude / width)) > 1e-6
+        or abs(latitude / width - round(latitude / width)) > 1e-6
+    ):
+        raise ValueError("The selected grid cell is invalid.")
+    full_geometry = _grid_geometry(longitude, latitude)
+    sample_id = _grid_sample_id(district, full_geometry)
+    if grid_cell.get("sample_id") != sample_id:
+        raise ValueError("The selected grid cell is invalid.")
+    boundary = _district_boundaries()[district]
+    clipped = _clip_grid_to_district(longitude, latitude, boundary)
+    if clipped is None:
+        raise ValueError("That grid cell does not cover land in the selected district.")
+    return sample_id, district, clipped
+
+
 def _resolve_requested_area(payload):
+    if "grid_cell" in payload:
+        return _grid_cell_payload(payload["grid_cell"])
     if "location" in payload:
-        district, geometry = _grid_for_location(payload["location"])
-        return None, district, geometry
+        district, geometry, sample_id = _grid_for_location(payload["location"])
+        return sample_id, district, geometry
 
     if "boundary" in payload:
         geometry = parse_satellite_geometry({"boundary": payload["boundary"]})
@@ -140,17 +183,29 @@ def _resolve_requested_area(payload):
 
 def _ensure_field(connection, requested_id, district, geometry):
     geometry_json = _canonical_geometry(geometry)
+    if requested_id:
+        existing_id = connection.execute(
+            "SELECT boundary_json FROM custom_research_fields WHERE sample_id = ?",
+            (requested_id,),
+        ).fetchone()
+        if existing_id:
+            if existing_id["boundary_json"] != geometry_json:
+                raise ValueError("The requested field identifier is already linked to another boundary.")
+            return requested_id, geometry_json
+        connection.execute(
+            "INSERT INTO custom_research_fields (sample_id, boundary_json) VALUES (?, ?)",
+            (requested_id, geometry_json),
+        )
+        return requested_id, geometry_json
+
     existing = connection.execute(
         "SELECT sample_id FROM custom_research_fields WHERE boundary_json = ? LIMIT 1",
         (geometry_json,),
     ).fetchone()
     if existing:
         return existing["sample_id"], geometry_json
-    if requested_id:
-        sample_id = requested_id
-    else:
-        prefix = "PAT" if district == "Patna" else "BEG"
-        sample_id = f"{prefix}-GRID-{_geometry_digest(geometry_json)}"
+    prefix = "PAT" if district == "Patna" else "BEG"
+    sample_id = f"{prefix}-GRID-{_geometry_digest(geometry_json)}"
     connection.execute(
         "INSERT OR IGNORE INTO custom_research_fields (sample_id, boundary_json) VALUES (?, ?)",
         (sample_id, geometry_json),
@@ -202,12 +257,11 @@ def _claim_job():
 
 def _run_job(job):
     geometry = json.loads(job["boundary_json"])
-    boundary = geometry["coordinates"][0][:-1]
     from routes.satellite import api_satellite_seasonal
 
     handler = getattr(api_satellite_seasonal, "__wrapped__", api_satellite_seasonal)
     with app.test_request_context(
-        "/api/satellite/seasonal", method="POST", json={"boundary": boundary}
+        "/api/satellite/seasonal", method="POST", json={"geometry": geometry}
     ):
         response = handler()
     result = response.get_json()
@@ -429,39 +483,24 @@ def api_satellite_research_grids():
     first_row = math.ceil((south - half) / width)
     last_row = math.floor((north + half) / width)
     features = []
+    from shapely.geometry import shape
+
     for district, polygon in boundaries.items():
-        polygons = polygon["coordinates"] if polygon["type"] == "MultiPolygon" else [polygon["coordinates"]]
-        boundary_rings = [ring for item in polygons for ring in item]
-        ring_bounds = [
-            (ring, min(point[0] for point in ring), min(point[1] for point in ring),
-             max(point[0] for point in ring), max(point[1] for point in ring))
-            for ring in boundary_rings
-        ]
+        district_shape = shape(polygon)
         for row in range(first_row, last_row + 1):
             center_lat = round(row * width, 6)
             for column in range(first_column, last_column + 1):
                 center_lon = round(column * width, 6)
                 if not (west - half <= center_lon <= east + half and south - half <= center_lat <= north + half):
                     continue
-                if not _point_in_geometry(center_lon, center_lat, polygon):
+                geometry = _clip_grid_to_district(center_lon, center_lat, district_shape)
+                if geometry is None:
                     continue
-                min_lon, max_lon = center_lon - half, center_lon + half
-                min_lat, max_lat = center_lat - half, center_lat + half
-                nearby_rings = [
-                    ring for ring, ring_min_lon, ring_min_lat, ring_max_lon, ring_max_lat in ring_bounds
-                    if ring_min_lon <= max_lon and ring_max_lon >= min_lon
-                    and ring_min_lat <= max_lat and ring_max_lat >= min_lat
-                ]
-                if not _cell_is_inside_geometry(
-                    center_lon, center_lat, half, polygon, nearby_rings
-                ):
-                    continue
-                geometry = _grid_geometry(center_lon, center_lat)
                 features.append({
                     "type": "Feature",
                     "geometry": geometry,
                     "properties": {
-                        "sample_id": _grid_sample_id(district, geometry),
+                        "sample_id": _grid_sample_id(district, _grid_geometry(center_lon, center_lat)),
                         "district": district,
                         "center_longitude": center_lon,
                         "center_latitude": center_lat,
