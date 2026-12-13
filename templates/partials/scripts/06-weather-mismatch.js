@@ -6,6 +6,8 @@
         let weatherMismatchLayer = null;
         let weatherMismatchLegend = null;
         let selectedWeatherMismatchCellId = null;
+        let selectedCropObservationBoundary = null;
+        let customResearchFieldsLayer = null;
 
         const monthName = (month) => new Date(2000, month - 1, 1)
           .toLocaleDateString('en-IN', { month: 'long' });
@@ -13,14 +15,17 @@
         const renderMismatchDetails = (feature) => {
           const properties = feature.properties;
           selectedWeatherMismatchCellId = properties.sample_id;
+          selectedCropObservationBoundary = null;
           weatherMismatchPanel.hidden = false;
           weatherMismatchTitle.textContent = `${properties.sample_id} · ${properties.district}`;
           weatherMismatchSummary.textContent =
             `${properties.low_greenness_events} unusually low and ${properties.high_greenness_events} unusually high greenness months across ${properties.matched_months} weather analog comparisons. Select a month below to inspect its reference periods.`;
           weatherMismatchEvents.replaceChildren();
           document.querySelector('#cropObservationSection').hidden = false;
+          document.querySelector('#cropObservationContext').textContent = 'Report what grew in this research grid and when. Records remain user-reported until checked; do not enter names or contact details.';
           document.querySelector('#cropObservationStatus').textContent = '';
           loadCropObservations(selectedWeatherMismatchCellId);
+          loadFieldAnalysisHistory(selectedWeatherMismatchCellId);
           const events = properties.events || [];
           if (!events.length) {
             const empty = document.createElement('p');
@@ -43,6 +48,25 @@
             weatherMismatchEvents.append(card);
           });
         };
+
+        const loadCustomResearchFields = async () => {
+          try {
+            const response = await fetch('/api/satellite/research-fields');
+            const collection = await response.json();
+            if (!response.ok) return;
+            if (customResearchFieldsLayer) map.removeLayer(customResearchFieldsLayer);
+            customResearchFieldsLayer = L.geoJSON(collection, {
+              style: { color: '#d9e7a4', weight: 2, fillColor: '#a7c76a', fillOpacity: 0.2 },
+              onEachFeature: (feature, layer) => {
+                const properties = feature.properties || {};
+                layer.bindTooltip(`${properties.sample_id} · ${properties.report_count || 0} crop report(s)`);
+                layer.on('click', () => showCustomFieldObservations(feature));
+              }
+            }).addTo(map);
+          } catch (_) { /* Saved user fields are optional when offline. */ }
+        };
+
+        loadCustomResearchFields();
 
         const makeMismatchLayer = (collection) => L.geoJSON(collection, {
           style: (feature) => {

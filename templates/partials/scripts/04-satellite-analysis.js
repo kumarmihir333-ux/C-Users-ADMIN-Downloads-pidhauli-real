@@ -197,6 +197,7 @@
             .map((item) => `Low usable coverage for ${item.label} (${item.coverage_pct}% of field pixels).`);
           satelliteDetails.textContent = [
             data.message,
+            data.field_id ? `Saved field record: ${data.field_id}.` : '',
             ...summaries,
             ...qualityWarnings,
             data.weather_context || '',
@@ -308,6 +309,16 @@
               return legend;
             };
             ndviPixelLegend.addTo(map);
+          }
+          if (data.field_id) {
+            selectedWeatherMismatchCellId = data.field_id;
+            selectedCropObservationBoundary = null;
+            document.querySelector('#cropObservationSection').hidden = false;
+            document.querySelector('#cropObservationContext').textContent =
+              `Your field analysis is saved as ${data.field_id}. Add a crop-season report or review the saved analysis history below.`;
+            loadCropObservations(data.field_id);
+            loadFieldAnalysisHistory(data.field_id);
+            loadCustomResearchFields();
           }
         };
 

@@ -8,6 +8,7 @@
         const finishMeasure = document.querySelector('#finishMeasure');
         const clearMeasure = document.querySelector('#clearMeasure');
         const checkSatellite = document.querySelector('#checkSatellite');
+        const recordCustomField = document.querySelector('#recordCustomField');
         const measureInstructions = document.querySelector('#measureInstructions');
         const measureResult = document.querySelector('#measureResult');
         const satelliteResult = document.querySelector('#satelliteResult');
@@ -62,6 +63,7 @@
           downloadAnalysisXlsx.disabled = true;
           analysisExportStatus.textContent = '';
           checkSatellite.disabled = true;
+          recordCustomField.disabled = true;
           checkSatellite.textContent = 'Analyze Sentinel-2 seasons';
           measureInstructions.textContent = 'Start measuring, then click corners or press and drag along the field edge.';
           startMeasure.textContent = '＋ Measure land';
@@ -181,6 +183,7 @@
           calculateBoundaryArea();
           clearMeasure.disabled = false;
           checkSatellite.disabled = false;
+          recordCustomField.disabled = false;
           startMeasure.textContent = '＋ Measure again';
           undoMeasure.disabled = true;
           finishMeasure.disabled = true;

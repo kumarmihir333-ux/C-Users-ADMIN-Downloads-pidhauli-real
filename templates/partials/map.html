@@ -11,13 +11,14 @@
               <button id="locateDevice" type="button">◎ Use my device location</button>
             </div>
           </div>
-          <p class="weather-mismatch-help">To add crop information: click <strong>Find weather mismatches</strong>, select a grid on the map, then scroll below the map to enter its crop details.</p>
+          <p class="weather-mismatch-help">Choose a grid with <strong>Find weather mismatches</strong>, or draw your own field boundary below to attach crop reports to that place.</p>
           <div class="measure-tools">
             <div class="measure-actions">
               <button id="startMeasure" type="button">＋ Measure land</button>
               <button id="undoMeasure" type="button" disabled>Undo point</button>
               <button id="finishMeasure" type="button" disabled>Finish boundary</button>
               <button id="clearMeasure" type="button" disabled>Clear</button>
+              <button id="recordCustomField" type="button" disabled>Record crop for this field</button>
               <button id="checkSatellite" type="button" disabled>Analyze Sentinel-2 seasons</button>
             </div>
             <span id="measureInstructions" role="status">Start measuring, then click corners or press and drag along the field edge.</span>
@@ -51,9 +52,10 @@
             <strong id="weatherMismatchTitle">Weather and greenness comparison</strong>
             <p id="weatherMismatchSummary"></p>
             <div id="weatherMismatchEvents" class="weather-mismatch-events"></div>
-            <section id="cropObservationSection" class="crop-observation-section" hidden aria-labelledby="cropObservationTitle">
+          </section>
+          <section id="cropObservationSection" class="crop-observation-section" hidden aria-labelledby="cropObservationTitle">
               <h4 id="cropObservationTitle">Add a crop-season observation</h4>
-              <p>Report what grew in this grid and when. Repeated reports can check crop calendars against satellite and weather patterns. Records remain user-reported until checked; do not enter names or contact details.</p>
+              <p id="cropObservationContext">Report what grew in the selected place and when. Field boundaries and analysis history are saved on this shared research map by field ID; do not enter names or contact details.</p>
               <form id="cropObservationForm" class="crop-observation-form">
                 <label>Crop
                   <select name="crop_type" required>
@@ -95,7 +97,11 @@
               </form>
               <span id="cropObservationStatus" role="status" aria-live="polite"></span>
               <div id="cropObservationReports" class="crop-observation-reports"></div>
-            </section>
+              <div class="field-analysis-history">
+                <h4>Saved satellite analyses for this field</h4>
+                <span id="fieldAnalysisHistoryStatus" role="status" aria-live="polite"></span>
+                <div id="fieldAnalysisHistory" class="crop-observation-reports"></div>
+              </div>
           </section>
           <div class="map-footer">
             <span>Satellite basemap</span>

@@ -28,7 +28,7 @@
             const response = await fetch(`/api/satellite/crop-observations?sample_id=${encodeURIComponent(sampleId)}`);
             const data = await response.json();
             if (!response.ok) throw new Error(data.error || 'Could not load crop observations.');
-            cropObservationStatus.textContent = `${data.report_count} user-reported crop observation(s) for this grid.`;
+            cropObservationStatus.textContent = `${data.report_count} user-reported crop observation(s) for this place.`;
             (data.reports || []).forEach((report) => {
               const card = document.createElement('article');
               card.className = 'crop-observation-report';
@@ -55,10 +55,62 @@
           }
         }
 
+        async function loadFieldAnalysisHistory(sampleId) {
+          const container = document.querySelector('#fieldAnalysisHistory');
+          const status = document.querySelector('#fieldAnalysisHistoryStatus');
+          container.replaceChildren();
+          try {
+            const response = await fetch(`/api/satellite/analysis-history?sample_id=${encodeURIComponent(sampleId)}`);
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.error || 'Could not load saved analyses.');
+            status.textContent = `${data.analysis_count} saved Sentinel-2 analysis record(s).`;
+            (data.analyses || []).forEach((analysis) => {
+              const card = document.createElement('article');
+              card.className = 'crop-observation-report';
+              const heading = document.createElement('strong');
+              heading.textContent = new Date(`${analysis.created_at}Z`).toLocaleString('en-IN');
+              const detail = document.createElement('p');
+              const means = (analysis.season_summaries || []).map((item) => `${item.label}: NDVI ${item.mean_ndvi}`).join(' · ');
+              detail.textContent = means || analysis.message || 'No clear satellite scenes were available.';
+              card.append(heading, detail);
+              container.append(card);
+            });
+          } catch (error) {
+            status.textContent = error.message;
+          }
+        }
+
+        function showCustomFieldObservations(feature) {
+          selectedWeatherMismatchCellId = feature.properties.sample_id;
+          selectedCropObservationBoundary = null;
+          document.querySelector('#weatherMismatchPanel').hidden = true;
+          document.querySelector('#cropObservationSection').hidden = false;
+          document.querySelector('#cropObservationContext').textContent =
+            `Saved field ${selectedWeatherMismatchCellId}. Crop reports and future satellite analyses will be kept with this boundary.`;
+          cropObservationStatus.textContent = '';
+          loadCropObservations(selectedWeatherMismatchCellId);
+          loadFieldAnalysisHistory(selectedWeatherMismatchCellId);
+        }
+
+        recordCustomField.addEventListener('click', () => {
+          if (!boundaryPoints || boundaryPoints.length < 3) return;
+          selectedWeatherMismatchCellId = null;
+          selectedCropObservationBoundary = boundaryPoints.map((point) => [point.lng, point.lat]);
+          document.querySelector('#weatherMismatchPanel').hidden = true;
+          document.querySelector('#cropObservationSection').hidden = false;
+          document.querySelector('#cropObservationContext').textContent =
+            'This drawn boundary will be saved with the first crop report. Sentinel-2 analyses for this exact boundary are also saved automatically.';
+          cropObservationReports.replaceChildren();
+          document.querySelector('#fieldAnalysisHistory').replaceChildren();
+          document.querySelector('#fieldAnalysisHistoryStatus').textContent = 'No saved analysis yet for this new boundary.';
+          cropObservationStatus.textContent = 'Add a crop report to save this field boundary.';
+          document.querySelector('#cropObservationSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
         cropObservationForm.addEventListener('submit', async (event) => {
           event.preventDefault();
-          if (!selectedWeatherMismatchCellId) {
-            cropObservationStatus.textContent = 'Select a grid cell on the map first.';
+          if (!selectedWeatherMismatchCellId && !selectedCropObservationBoundary) {
+            cropObservationStatus.textContent = 'Select a grid or a saved field, or draw a new field boundary first.';
             return;
           }
           const submitButton = cropObservationForm.querySelector('button[type="submit"]');
@@ -66,7 +118,7 @@
           const monthValue = (name) => formData.get(name) ? Number(formData.get(name)) : null;
           const yieldInput = formData.get('yield_quintal_per_hectare');
           const payload = {
-            sample_id: selectedWeatherMismatchCellId,
+            ...(selectedWeatherMismatchCellId ? { sample_id: selectedWeatherMismatchCellId } : { boundary: selectedCropObservationBoundary }),
             crop_type: formData.get('crop_type'),
             crop_year: Number(formData.get('crop_year')),
             sowing_month: monthValue('sowing_month'),
@@ -87,8 +139,12 @@
             const data = await response.json();
             if (!response.ok) throw new Error(data.error || 'Could not save this observation.');
             cropObservationForm.reset();
+            selectedWeatherMismatchCellId = data.sample_id;
+            selectedCropObservationBoundary = null;
             cropObservationStatus.textContent = data.message;
             await loadCropObservations(selectedWeatherMismatchCellId);
+            await loadFieldAnalysisHistory(selectedWeatherMismatchCellId);
+            loadCustomResearchFields();
           } catch (error) {
             cropObservationStatus.textContent = error.message;
           } finally {

@@ -1,11 +1,14 @@
 """Small community crop-season reports attached to selected research grid cells."""
 
 import math
+import json
+import uuid
 
 from flask import jsonify, request
 
 from app import app, get_db_connection, limiter
 from routes.environmental_anomalies import _load_mismatch_collection
+from routes.satellite_services import parse_satellite_geometry
 
 CROP_TYPES = {"wheat", "maize", "rice", "potato", "lentil", "mustard", "other"}
 IRRIGATION_TYPES = {"yes", "no", "unknown"}
@@ -20,6 +23,37 @@ def _known_grid_cell(sample_id):
     )
 
 
+def _known_custom_field(connection, sample_id):
+    return connection.execute(
+        "SELECT 1 FROM custom_research_fields WHERE sample_id = ?", (sample_id,)
+    ).fetchone() is not None
+
+
+@app.route("/api/satellite/research-fields", methods=["GET"])
+@limiter.limit("30 per minute")
+def api_research_fields():
+    connection = get_db_connection()
+    try:
+        rows = connection.execute(
+            "SELECT f.sample_id, f.boundary_json, f.created_at, COUNT(o.id) AS report_count "
+            "FROM custom_research_fields f LEFT JOIN crop_observations o ON o.sample_id = f.sample_id "
+            "GROUP BY f.sample_id, f.boundary_json, f.created_at ORDER BY f.created_at DESC LIMIT 500"
+        ).fetchall()
+    finally:
+        connection.close()
+    features = []
+    for row in rows:
+        try:
+            geometry = json.loads(row["boundary_json"])
+        except (TypeError, ValueError):
+            continue
+        features.append({"type": "Feature", "geometry": geometry, "properties": {
+            "sample_id": row["sample_id"], "created_at": row["created_at"],
+            "report_count": row["report_count"],
+        }})
+    return jsonify({"type": "FeatureCollection", "features": features})
+
+
 @app.route("/api/satellite/crop-observations", methods=["GET", "POST"])
 @limiter.limit("30 per minute", methods=["GET"])
 @limiter.limit("5 per hour", methods=["POST"])
@@ -28,7 +62,12 @@ def api_crop_observations():
         sample_id = (request.args.get("sample_id") or "").strip()
         if not sample_id or len(sample_id) > 60:
             return jsonify({"error": "Choose a grid cell first."}), 400
-        if not _known_grid_cell(sample_id):
+        connection = get_db_connection()
+        try:
+            known = _known_grid_cell(sample_id) or _known_custom_field(connection, sample_id)
+        finally:
+            connection.close()
+        if not known:
             return jsonify({"error": "That grid cell is not in the research map."}), 404
         connection = get_db_connection()
         try:
@@ -50,8 +89,16 @@ def api_crop_observations():
     if not isinstance(payload, dict):
         return jsonify({"error": "A JSON crop observation is required."}), 400
     sample_id = payload.get("sample_id")
-    if not isinstance(sample_id, str) or not 1 <= len(sample_id) <= 60 or not _known_grid_cell(sample_id):
-        return jsonify({"error": "Select a valid research grid cell."}), 400
+    boundary = payload.get("boundary")
+    geometry = None
+    if boundary is not None:
+        try:
+            geometry = parse_satellite_geometry({"boundary": boundary})
+        except ValueError as error:
+            return jsonify({"error": str(error)}), 400
+        sample_id = "CUSTOM-" + uuid.uuid4().hex[:16].upper()
+    elif not isinstance(sample_id, str) or not 1 <= len(sample_id) <= 60:
+        return jsonify({"error": "Select a research grid or draw your field boundary."}), 400
     crop_type = payload.get("crop_type")
     if not isinstance(crop_type, str) or crop_type not in CROP_TYPES:
         return jsonify({"error": "Choose a crop from the list."}), 400
@@ -96,6 +143,13 @@ def api_crop_observations():
 
     connection = get_db_connection()
     try:
+        if geometry is None and not (_known_grid_cell(sample_id) or _known_custom_field(connection, sample_id)):
+            return jsonify({"error": "That grid or saved field is not in the research map."}), 400
+        if geometry is not None:
+            connection.execute(
+                "INSERT INTO custom_research_fields (sample_id, boundary_json) VALUES (?, ?)",
+                (sample_id, json.dumps(geometry, separators=(",", ":"), sort_keys=True)),
+            )
         cursor = connection.execute(
             "INSERT INTO crop_observations "
             "(sample_id, crop_type, crop_year, sowing_month, harvest_month, "

@@ -1,4 +1,6 @@
 import math
+import json
+import uuid
 from io import BytesIO
 
 import planetary_computer
@@ -7,7 +9,7 @@ from flask import jsonify, request, send_file
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill
 
-from app import app
+from app import app, get_db_connection, limiter
 from routes.satellite_services import (
     add_weather_context, build_season_windows, compute_ndvi_statistics,
     find_seasonal_scenes, find_sentinel_items, parse_satellite_geometry,
@@ -102,6 +104,7 @@ def api_satellite_ndvi():
 
 
 @app.route('/api/satellite/seasonal', methods=['POST'])
+@limiter.limit('5 per hour')
 def api_satellite_seasonal():
     try:
         geometry = parse_satellite_geometry(request.get_json(silent=True))
@@ -228,7 +231,7 @@ def api_satellite_seasonal():
             (item for item in reversed(observations) if item.get('ndvi_pixels_available')),
             None,
         )
-        return jsonify({
+        result = {
             'available': bool(observations),
             'observations': observations,
             'season_summaries': season_summaries,
@@ -246,10 +249,61 @@ def api_satellite_seasonal():
             ) if observations else (
                 'No usable Sentinel-2 scenes were found for these seasons and this boundary.'
             ),
-        })
+        }
+        # Keep a durable, shareable field history. Exclude pixel payloads and
+        # temporary signed preview URLs from the stored research record.
+        boundary_json = json.dumps(geometry, separators=(',', ':'), sort_keys=True)
+        connection = get_db_connection()
+        try:
+            field_row = connection.execute(
+                'SELECT sample_id FROM custom_research_fields WHERE boundary_json = ? LIMIT 1',
+                (boundary_json,),
+            ).fetchone()
+            if field_row:
+                field_id = field_row['sample_id']
+            else:
+                field_id = 'CUSTOM-' + uuid.uuid4().hex[:16].upper()
+                connection.execute(
+                    'INSERT INTO custom_research_fields (sample_id, boundary_json) VALUES (?, ?)',
+                    (field_id, boundary_json),
+                )
+            stored_result = {key: value for key, value in result.items() if key not in ('ndvi_map', 'preview_url')}
+            connection.execute(
+                'INSERT INTO satellite_analysis_history (sample_id, result_json) VALUES (?, ?)',
+                (field_id, json.dumps(stored_result, separators=(',', ':'))),
+            )
+            connection.commit()
+            result['field_id'] = field_id
+        finally:
+            connection.close()
+        return jsonify(result)
     except Exception:
         app.logger.exception('Planetary Computer seasonal NDVI comparison failed')
         return jsonify({'error': 'Seasonal satellite comparison failed. Please try again later.'}), 502
+
+
+@app.route('/api/satellite/analysis-history', methods=['GET'])
+@limiter.limit('30 per minute')
+def api_satellite_analysis_history():
+    sample_id = (request.args.get('sample_id') or '').strip()
+    if not sample_id or len(sample_id) > 60:
+        return jsonify({'error': 'Choose a saved field first.'}), 400
+    connection = get_db_connection()
+    try:
+        rows = connection.execute(
+            'SELECT id, result_json, created_at FROM satellite_analysis_history '
+            'WHERE sample_id = ? ORDER BY id DESC LIMIT 20', (sample_id,)
+        ).fetchall()
+    finally:
+        connection.close()
+    history = []
+    for row in rows:
+        try:
+            result = json.loads(row['result_json'])
+        except (TypeError, ValueError):
+            continue
+        history.append({'id': row['id'], 'created_at': row['created_at'], **result})
+    return jsonify({'sample_id': sample_id, 'analysis_count': len(history), 'analyses': history})
 
 
 @app.route('/api/satellite/export.xlsx', methods=['POST'])
