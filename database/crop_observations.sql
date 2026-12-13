@@ -15,6 +15,7 @@ CREATE TABLE IF NOT EXISTS crop_observations (
     irrigation TEXT NOT NULL CHECK (irrigation IN ('yes', 'no', 'unknown')),
     evidence_type TEXT NOT NULL CHECK (evidence_type IN ('farmer_report', 'field_visit', 'official_record', 'other')),
     note TEXT NOT NULL DEFAULT '',
+    contact_phone TEXT,
     submitted_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 

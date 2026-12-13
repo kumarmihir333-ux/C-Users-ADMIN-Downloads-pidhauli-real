@@ -90,6 +90,11 @@ def init_db():
         conn.executescript(fh.read())
     with open(SATELLITE_ANALYSIS_JOBS_SCHEMA_PATH, 'r', encoding='utf-8') as fh:
         conn.executescript(fh.read())
+    crop_columns = {
+        row['name'] for row in conn.execute('PRAGMA table_info(crop_observations)').fetchall()
+    }
+    if 'contact_phone' not in crop_columns:
+        conn.execute('ALTER TABLE crop_observations ADD COLUMN contact_phone TEXT')
     inquiry_columns = {
         row['name'] for row in conn.execute('PRAGMA table_info(inquiries)').fetchall()
     }

@@ -65,10 +65,10 @@
           checkSatellite.disabled = true;
           recordCustomField.disabled = true;
           document.querySelector('#fieldResearchDetails').hidden = true;
-          document.querySelector('#selectionStep').textContent = '1 · Choose or draw an area';
-          checkSatellite.textContent = 'Analyze this field';
+          document.querySelector('#selectionStep').textContent = '1 · \u0905\u092a\u0928\u0940 \u091c\u0917\u0939 \u0922\u0942\u0901\u0922\u0947\u0902 \u092f\u093e \u0916\u0947\u0924 \u091a\u0941\u0928\u0947\u0902';
+          checkSatellite.textContent = '\u092e\u094c\u0938\u092e \u0914\u0930 \u0939\u0930\u093f\u092f\u093e\u0932\u0940 \u0926\u0947\u0916\u0947\u0902 · Check field';
           measureInstructions.textContent = 'Start measuring, then click corners or press and drag along the field edge.';
-          startMeasure.textContent = 'Draw a field boundary';
+          startMeasure.textContent = '\u0916\u0947\u0924 \u0915\u0940 \u092e\u0947\u095c \u092c\u0928\u093e\u090f\u0901 · Draw field boundary';
           undoMeasure.disabled = true;
           finishMeasure.disabled = true;
           clearMeasure.disabled = true;
@@ -142,14 +142,27 @@
             perimeter += map.distance(current, next);
           }
           const squareMeters = Math.abs(ellipsoidArea);
+          const centerLatitude = boundaryPoints.reduce((sum, point) => sum + point.lat, 0) / boundaryPoints.length;
+          const centerLongitude = boundaryPoints.reduce((sum, point) => sum + point.lng, 0) / boundaryPoints.length;
+          const biharBighaResult = document.querySelector('#areaBighaResult');
+          const inBihar = centerLatitude >= 24.2 && centerLatitude <= 27.6
+            && centerLongitude >= 83.3 && centerLongitude <= 88.3;
+          biharBighaResult.hidden = !inBihar;
+          if (inBihar) {
+            const kathas = squareMeters / 126.5;
+            const bighas = Math.floor(kathas / 20);
+            const remainingKathas = kathas - bighas * 20;
+            document.querySelector('#areaBigha').textContent = `${bighas} · ${remainingKathas.toFixed(1)}`;
+          }
           document.querySelector('#areaAcres').textContent =
             (squareMeters / 4046.8564224).toLocaleString('en-IN', { maximumFractionDigits: 2 });
           document.querySelector('#areaHectares').textContent =
             (squareMeters / 10000).toLocaleString('en-IN', { maximumFractionDigits: 4 });
           document.querySelector('#areaSqm').textContent =
             Math.round(squareMeters).toLocaleString('en-IN');
-          document.querySelector('#measureNote').textContent =
-            `Boundary ${Math.round(perimeter).toLocaleString('en-IN')} m · WGS84 ellipsoid estimate. Trace every bend closely; this is not a legal survey.`;
+          document.querySelector('#measureNote').textContent = inBihar
+            ? 'लगभग बीघा · कट्ठा। गाँव में बीघा की नाप बदल सकती है; यह सरकारी नाप नहीं।'
+            : 'नक्शे से अनुमानित क्षेत्रफल। यह सरकारी नाप नहीं।';
           measureResult.hidden = false;
         };
 
@@ -187,12 +200,13 @@
           checkSatellite.disabled = false;
           recordCustomField.disabled = false;
           document.querySelector('#fieldResearchDetails').hidden = false;
-          document.querySelector('#selectionStep').textContent = '2 · Analyze this field';
+          document.querySelector('#fieldResearchDetails').open = true;
+          document.querySelector('#selectionStep').textContent = '2 · \u092e\u094c\u0938\u092e \u0914\u0930 \u0939\u0930\u093f\u092f\u093e\u0932\u0940 \u0926\u0947\u0916\u0947\u0902 · Check field';
           startMeasure.textContent = '＋ Measure again';
           undoMeasure.disabled = true;
           finishMeasure.disabled = true;
           map.getContainer().style.cursor = '';
-          measureInstructions.textContent = 'Drag the green corner handles to refine the boundary; area updates as you adjust.';
+          measureInstructions.textContent = 'मेड़ ठीक करने के लिए हरे कोनों को खींचें। · Drag the green corners to adjust your field boundary.';
         };
 
         startMeasure.addEventListener('click', () => {
@@ -201,8 +215,8 @@
           if (map.getZoom() < 18) map.setZoom(18);
           startMeasure.textContent = 'Drawing boundary…';
           map.getContainer().style.cursor = 'crosshair';
-          mapStatus.textContent = 'Click each corner of the land boundary; zoom and pan as needed.';
-          measureInstructions.textContent = 'Click the field edge point by point, or press and drag to trace it. Add points along every bend.';
+          mapStatus.textContent = 'खेत की मेड़ के हर कोने पर टैप करें। · Tap each corner of your field boundary.';
+          measureInstructions.textContent = 'कम से कम 3 कोनों पर टैप करें, फिर नाप पूरी करें। · Tap at least 3 corners, then finish.';
         });
 
         undoMeasure.addEventListener('click', () => {

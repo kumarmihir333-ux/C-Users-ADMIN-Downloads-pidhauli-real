@@ -615,3 +615,29 @@ body {
   .map-status { right: 10px; bottom: 10px; font-size: 8px; }
   .map-footer { flex-direction: column; }
 }
+
+/* Farmer-first field mapping controls */
+.sat-head .sat-title { font-size: 20px; }
+.sat-head .sat-title span { color: #9aa59a; font-size: 13px; }
+.weather-mismatch-help { font-size: 13px; line-height: 1.6; }
+.measure-tools { gap: 10px; }
+.measure-tools .step-label { font-size: 15px; }
+.measure-actions button { min-height: 42px; padding: 9px 12px; font-size: 12px; }
+#locateDevice { flex: 1 1 100%; }
+#measureInstructions { font-size: 13px; line-height: 1.55; }
+.crop-observation-section h4 { font-size: 16px; }
+.crop-observation-section > p { font-size: 13px; line-height: 1.55; }
+.crop-observation-form { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.crop-observation-form label { gap: 7px; font-size: 12px; line-height: 1.45; }
+.crop-observation-form input, .crop-observation-form select { min-height: 42px; padding: 9px 10px; font-size: 15px; }
+.crop-observation-form button { min-height: 44px; font-size: 13px; }
+.crop-observation-form .crop-contact-consent { display: flex; align-items: flex-start; gap: 9px; grid-column: 1 / -1; }
+.crop-observation-form .crop-contact-consent input { width: 20px; min-height: 20px; height: 20px; flex: 0 0 20px; margin: 1px 0 0; }
+#cropObservationStatus { font-size: 13px; line-height: 1.5; }
+@media (max-width: 520px) {
+  .sat-head .sat-title { font-size: 18px; }
+  .weather-mismatch-help { padding: 0 12px; }
+  .measure-actions button { min-height: 46px; font-size: 13px; }
+  .crop-observation-form { grid-template-columns: 1fr; }
+  .crop-observation-note { grid-column: auto; }
+}

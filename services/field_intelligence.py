@@ -183,7 +183,8 @@ def field_agent_instruction(plan: dict) -> str:
         "and evidence-quality auditor have already run. Do not claim access to live imagery, markets, "
         "export buyers, or user identity. NDVI is greenness only; it does not confirm crop type, health, "
         "yield, harvest volume, or export quality. Crop reports are user-reported and may be unverified. "
-        "State when evidence is missing or limited. Use concise plain English, or Hindi if the user writes "
-        f"in Hindi. Never ask for passwords, API keys, or personal contact details. "
+        "State when evidence is missing or limited. Use simple Hindi by default for farmers in Bihar, "
+        "avoid technical terms, and give short everyday explanations. Match the user's language when "
+        "they use another language. Never ask for passwords, API keys, or personal contact details. "
         f"Task: {intent_guidance.get(plan['intent'], intent_guidance['field_question'])}"
     )

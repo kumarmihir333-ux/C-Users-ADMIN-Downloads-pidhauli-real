@@ -181,28 +181,25 @@
           downloadAnalysisXlsx.disabled = false;
           analysisExportStatus.textContent = '';
           satelliteTitle.textContent = data.available
-            ? `Seasonal NDVI snapshots · ${data.observations.length} dates`
-            : 'No suitable seasonal scenes found';
+            ? `\u0916\u0947\u0924 \u0915\u0940 \u0939\u0930\u093f\u092f\u093e\u0932\u0940 · ${data.observations.length} \u0909\u092a\u0917\u094d\u0930\u0939 \u0924\u0938\u094d\u0935\u0940\u0930\u0947\u0902`
+            : '\u0938\u093e\u092b \u0909\u092a\u0917\u094d\u0930\u0939 \u0924\u0938\u094d\u0935\u0940\u0930\u0947\u0902 \u0928\u0939\u0940\u0902 \u092e\u093f\u0932\u0940\u0902';
 
           const summaries = (data.comparisons || []).map((comparison) =>
-            `${comparison.season}: ${describeGreennessChange(comparison.change)} than ${comparison.previous_label} (${comparison.change >= 0 ? '+' : ''}${comparison.change.toFixed(3)} NDVI).`
+            `${comparison.current_label}: ${comparison.change >= 0.05 ? '\u092a\u093f\u091b\u0932\u0947 \u0938\u093e\u0932 \u0938\u0947 \u0905\u0927\u093f\u0915' : comparison.change <= -0.05 ? '\u092a\u093f\u091b\u0932\u0947 \u0938\u093e\u0932 \u0938\u0947 \u0915\u092e' : '\u092a\u093f\u091b\u0932\u0947 \u0938\u093e\u0932 \u091c\u0948\u0938\u0940'} \u0939\u0930\u093f\u092f\u093e\u0932\u0940 \u0926\u093f\u0916\u0940\u0964`
           );
           (data.season_summaries || []).forEach((summary) => {
             summaries.push(
-              `${summary.label}: average greenness ${summary.mean_ndvi} across ${summary.samples} clear date${summary.samples === 1 ? '' : 's'}; ${summary.coverage_pct}% of field pixels usable on average.`
+              `${summary.label}: \u0939\u0930\u093f\u092f\u093e\u0932\u0940 \u0915\u093e \u0938\u0902\u0915\u0947\u0924 ${summary.mean_ndvi}; \u0916\u0947\u0924 \u0915\u093e ${summary.coverage_pct}% \u0939\u093f\u0938\u094d\u0938\u093e \u0938\u093e\u092b \u0926\u093f\u0916\u093e\u0964`
             );
           });
           const qualityWarnings = (data.observations || [])
             .filter((item) => item.quality === 'low')
-            .map((item) => `Low usable coverage for ${item.label} (${item.coverage_pct}% of field pixels).`);
+            .map((item) => `${item.label}: \u092c\u093e\u0926\u0932 \u092f\u093e \u0927\u0941\u0902\u0927 \u0915\u0947 \u0915\u093e\u0930\u0923 \u0915\u092e \u0939\u093f\u0938\u094d\u0938\u093e \u0938\u093e\u092b \u0925\u093e (${item.coverage_pct}%)\u0964`);
           satelliteDetails.textContent = [
-            data.message,
-            data.field_id ? `Saved field record: ${data.field_id}.` : '',
+            data.available ? '\u092f\u0939 \u0938\u093f\u0930\u094d\u092b \u0909\u092a\u0917\u094d\u0930\u0939 \u092e\u0947\u0902 \u0926\u093f\u0916\u0940 \u0939\u0930\u093f\u092f\u093e\u0932\u0940 \u0939\u0948; \u092f\u0939 \u092c\u0940\u092e\u093e\u0930\u0940 \u092f\u093e \u092a\u0948\u0926\u093e\u0935\u093e\u0930 \u0928\u0939\u0940\u0902 \u092c\u0924\u093e\u0924\u093e\u0964' : data.message,
             ...summaries,
             ...qualityWarnings,
-            data.weather_context || '',
-            data.weather_error || '',
-            'Sentinel-2 pixels are about 10 m; field-edge pixels may include neighboring land.'
+            data.available ? '\u0915\u093f\u0928\u093e\u0930\u0947 \u0915\u0940 \u091c\u092e\u0940\u0928 \u092d\u0940 \u0924\u0938\u094d\u0935\u0940\u0930 \u092e\u0947\u0902 \u0906 \u0938\u0915\u0924\u0940 \u0939\u0948\u0964 \u0916\u0947\u0924 \u092e\u0947\u0902 \u091c\u093e\u0915\u0930 \u092d\u0940 \u091c\u093e\u0902\u091a\u0947\u0902\u0964' : ''
           ].filter(Boolean).join(' ');
 
           ndviChart.replaceChildren();

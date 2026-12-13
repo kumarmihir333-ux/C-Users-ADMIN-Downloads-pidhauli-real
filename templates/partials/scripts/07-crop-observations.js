@@ -123,6 +123,7 @@
           const formData = new FormData(cropObservationForm);
           const monthValue = (name) => formData.get(name) ? Number(formData.get(name)) : null;
           const yieldInput = formData.get('yield_quintal_per_hectare');
+          const contactPhone = String(formData.get('contact_phone') || '').trim();
           const payload = {
             ...(selectedWeatherMismatchCellId ? { sample_id: selectedWeatherMismatchCellId } : { boundary: selectedCropObservationBoundary }),
             crop_type: formData.get('crop_type'),
@@ -132,7 +133,9 @@
             yield_quintal_per_hectare: yieldInput ? Number(yieldInput) : null,
             irrigation: formData.get('irrigation'),
             evidence_type: formData.get('evidence_type'),
-            note: formData.get('note')
+            note: formData.get('note'),
+            contact_phone: contactPhone,
+            contact_consent: formData.get('contact_consent') === 'on'
           };
           submitButton.disabled = true;
           cropObservationStatus.textContent = 'Saving this crop-season report…';

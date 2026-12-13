@@ -118,6 +118,13 @@
           });
         });
 
+        // Browser location permission is requested when the map opens. The
+        // coordinates remain client-side until the farmer submits a field.
+        if (navigator.geolocation) {
+          mapStatus.textContent = 'Asking permission to find your location…';
+          locateButton.click();
+        }
+
         window.addEventListener('pagehide', () => {
           if (locationWatchId !== null) navigator.geolocation.clearWatch(locationWatchId);
         }, { once: true });

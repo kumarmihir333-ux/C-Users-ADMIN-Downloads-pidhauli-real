@@ -2,6 +2,7 @@
 
 import math
 import json
+import re
 import uuid
 
 from flask import jsonify, request
@@ -135,12 +136,28 @@ def api_crop_observations():
     irrigation = payload.get("irrigation", "unknown")
     evidence_type = payload.get("evidence_type")
     note = payload.get("note", "")
+    contact_phone = payload.get("contact_phone", "")
+    contact_consent = payload.get("contact_consent") is True
     if not isinstance(irrigation, str) or irrigation not in IRRIGATION_TYPES:
         return jsonify({"error": "Choose a valid irrigation response."}), 400
     if not isinstance(evidence_type, str) or evidence_type not in EVIDENCE_TYPES:
         return jsonify({"error": "Choose how this crop observation was verified."}), 400
     if not isinstance(note, str) or len(note) > 300:
         return jsonify({"error": "The note must be 300 characters or fewer."}), 400
+    if not isinstance(contact_phone, str) or len(contact_phone) > 16:
+        return jsonify({"error": "Enter a valid Indian mobile number."}), 400
+    if contact_phone and not re.fullmatch(r"[+0-9() .-]+", contact_phone):
+        return jsonify({"error": "Enter a valid Indian mobile number."}), 400
+    phone_digits = ''.join(character for character in contact_phone if character.isdigit())
+    if contact_phone and not (
+        (len(phone_digits) == 10 and phone_digits[0] in "6789")
+        or (len(phone_digits) == 12 and phone_digits.startswith("91") and phone_digits[2] in "6789")
+    ):
+        return jsonify({"error": "Enter a 10-digit mobile number, with or without +91."}), 400
+    if contact_phone and not contact_consent:
+        return jsonify({"error": "Please agree before we save this phone number."}), 400
+    if contact_phone:
+        contact_phone = "+91" + phone_digits[-10:]
 
     connection = get_db_connection()
     try:
@@ -154,10 +171,10 @@ def api_crop_observations():
         cursor = connection.execute(
             "INSERT INTO crop_observations "
             "(sample_id, crop_type, crop_year, sowing_month, harvest_month, "
-            "yield_quintal_per_hectare, irrigation, evidence_type, note) "
-            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            "yield_quintal_per_hectare, irrigation, evidence_type, note, contact_phone) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (sample_id, crop_type, year, sowing_month, harvest_month, yield_value,
-             irrigation, evidence_type, note.strip()),
+             irrigation, evidence_type, note.strip(), contact_phone or None),
         )
         connection.commit()
         observation_id = cursor.lastrowid
@@ -167,5 +184,5 @@ def api_crop_observations():
         "id": observation_id,
         "sample_id": sample_id,
         "status": "user_reported_unverified",
-        "message": "Crop observation saved for research review.",
+        "message": "\u0906\u092a\u0915\u0947 \u0916\u0947\u0924 \u0915\u0940 \u091c\u093e\u0928\u0915\u093e\u0930\u0940 \u0938\u0941\u0930\u0915\u094d\u0937\u093f\u0924 \u0939\u094b \u0917\u0908\u0964 \u0906\u092a\u0915\u093e \u0928\u0902\u092c\u0930 \u0938\u093e\u0930\u094d\u0935\u091c\u0928\u093f\u0915 \u0928\u0939\u0940\u0902 \u0926\u093f\u0916\u0947\u0917\u093e\u0964 · Field details saved. Your number is not shown publicly.",
     }), 201

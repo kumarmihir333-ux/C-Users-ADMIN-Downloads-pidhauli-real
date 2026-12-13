@@ -1,40 +1,41 @@
         <section class="satellite">
           <div class="sat-head">
             <div>
-              <h3 class="sat-title">Satellite field map</h3>
-              <p>Choose a research grid or draw a field, then compare its satellite seasons.</p>
+              <h3 class="sat-title">अपना खेत नापें · Measure your field</h3>
+              <p>अपनी जगह ढूँढें, खेत की मेड़ बनाएँ और फसल की जानकारी जोड़ें।</p>
             </div>
             <div class="layer-switch">
               <button id="selectNewGrid" type="button">Select a new grid</button>
               <button id="toggleWeatherMismatch" class="primary-grid-action" type="button">Choose a research grid</button>
             </div>
           </div>
-          <p class="weather-mismatch-help">Zoom in to see the regional grid cells, then click one to analyze it. You can also choose a saved grid or draw your own field.</p>
+          <p class="weather-mismatch-help">कहीं से भी अपनी जगह ढूँढें। खेत न दिखे तो नक्शे को खिसकाकर या जूम करके अपनी जमीन तक जाएँ।</p>
           <div class="measure-tools">
-            <strong id="selectionStep" class="step-label">1 · Choose or draw an area</strong>
+            <strong id="selectionStep" class="step-label">1 · अपनी जगह ढूँढें या खेत चुनें</strong>
             <div class="measure-actions">
-              <button id="startMeasure" class="primary-action" type="button">Draw a field boundary</button>
-              <button id="undoMeasure" type="button" disabled>Undo point</button>
-              <button id="finishMeasure" type="button" disabled>Finish boundary</button>
-              <button id="clearMeasure" type="button" disabled>Clear</button>
-              <button id="checkSatellite" class="primary-action" type="button" disabled>Analyze this field</button>
+              <button id="locateDevice" class="primary-action" type="button">मेरी जगह ढूँढें · Find my location</button>
+              <button id="startMeasure" type="button">खेत की मेड़ बनाएँ · Draw field boundary</button>
+              <button id="undoMeasure" type="button" disabled>पिछला कोना हटाएँ · Undo</button>
+              <button id="finishMeasure" type="button" disabled>नाप पूरी करें · Finish</button>
+              <button id="clearMeasure" type="button" disabled>मिटाएँ · Clear</button>
+              <button id="checkSatellite" class="primary-action" type="button" disabled>मौसम और हरियाली देखें · Check field</button>
             </div>
-            <span id="measureInstructions" role="status">Choose a research grid above, or draw your field boundary here.</span>
+            <span id="measureInstructions" role="status">मोबाइल पर जगह ढूँढने की अनुमति दें। फिर खेत के कोनों पर नक्शे में टैप करें।</span>
             <details class="map-options">
               <summary>Map options</summary>
               <div class="map-option-actions">
                 <button class="active" data-layer="satellite" type="button">Satellite imagery</button>
                 <button data-layer="streets" type="button">Street map</button>
-                <button id="locateDevice" type="button">Use my location</button>
               </div>
               <small class="satellite-privacy">Seasonal analysis uses Sentinel-2 imagery with nearby rainfall and temperature context.</small>
             </details>
           </div>
           <div id="measureResult" class="measure-result" hidden aria-live="polite">
-            <div><strong id="areaAcres">0</strong><span>acres</span></div>
-            <div><strong id="areaHectares">0</strong><span>hectares</span></div>
-            <div><strong id="areaSqm">0</strong><span>m²</span></div>
-            <small id="measureNote">Area is estimated from the boundary you draw.</small>
+            <div id="areaBighaResult" hidden><strong id="areaBigha">0</strong><span>बीघा · कट्ठा (लगभग)</span></div>
+            <div><strong id="areaAcres">0</strong><span>एकड · acre</span></div>
+            <div><strong id="areaHectares">0</strong><span>हेक्टेयर · hectare</span></div>
+            <div><strong id="areaSqm">0</strong><span>वर्ग मीटर · square metres</span></div>
+            <small id="measureNote">बीघा का हिसाब लगभग है; गाँव के हिसाब से नाप बदल सकती है। यह सरकारी नाप नहीं।</small>
           </div>
           <div id="satelliteResult" class="satellite-result" hidden aria-live="polite">
             <strong id="satelliteTitle"></strong>
@@ -66,48 +67,50 @@
           </section>
           <details id="fieldResearchDetails" class="field-research-details" hidden>
             <summary>Crop reports and saved history</summary>
-            <button id="recordCustomField" type="button" disabled>Save crop details for this drawn field</button>
+            <button id="recordCustomField" type="button" disabled>फसल की जानकारी भरें · Add crop details</button>
           <section id="cropObservationSection" class="crop-observation-section" hidden aria-labelledby="cropObservationTitle">
-              <h4 id="cropObservationTitle">Add a crop-season observation</h4>
-              <p id="cropObservationContext">Report what grew in the selected place and when. Field boundaries and analysis history are saved on this shared research map by field ID; do not enter names or contact details.</p>
+              <h4 id="cropObservationTitle">अपने खेत की जानकारी दें · Tell us about your crop</h4>
+              <p id="cropObservationContext">यह जानकारी खेत के नक्शे से जुड़ेगी। आपका फोन नंबर दूसरों को नहीं दिखेगा।</p>
               <form id="cropObservationForm" class="crop-observation-form">
-                <label>Crop
+                <label>फसल · Crop
                   <select name="crop_type" required>
-                    <option value="">Choose crop</option>
-                    <option value="wheat">Wheat</option>
-                    <option value="maize">Maize</option>
-                    <option value="rice">Rice</option>
-                    <option value="potato">Potato</option>
-                    <option value="lentil">Lentil</option>
-                    <option value="mustard">Mustard</option>
-                    <option value="other">Other / mixed crop</option>
+                    <option value="">फसल चुनें · Choose crop</option>
+                    <option value="wheat">गेहूँ · Wheat</option>
+                    <option value="maize">मक्का · Maize</option>
+                    <option value="rice">धान · Rice</option>
+                    <option value="potato">आलू · Potato</option>
+                    <option value="lentil">मसूर · Lentil</option>
+                    <option value="mustard">सरसों · Mustard</option>
+                    <option value="other">अन्य / मिली-जुली · Other / mixed</option>
                   </select>
                 </label>
-                <label>Crop year
+                <label>फसल का साल · Crop year
                   <select name="crop_year" id="cropObservationYear" required>
-                    <option value="">Choose year</option>
+                    <option value="">साल चुनें · Choose year</option>
                   </select>
                 </label>
-                <label>Sowing month <select name="sowing_month" class="crop-month"><option value="">Unknown</option></select></label>
-                <label>Harvest month <select name="harvest_month" class="crop-month"><option value="">Unknown</option></select></label>
-                <label>Yield (quintals/hectare, optional)
+                <label>बुआई का महीना · Sowing month <select name="sowing_month" class="crop-month"><option value="">Unknown</option></select></label>
+                <label>कटाई का महीना · Harvest month <select name="harvest_month" class="crop-month"><option value="">Unknown</option></select></label>
+                <label>कितनी फसल हुई (वैकल्पिक) · Yield (optional)
                   <input name="yield_quintal_per_hectare" type="number" min="0" max="200" step="0.1" placeholder="e.g. 35" />
                 </label>
-                <label>Irrigation
-                  <select name="irrigation"><option value="unknown">Unknown</option><option value="yes">Irrigated</option><option value="no">Rain-fed</option></select>
+                <label>सिंचाई · Irrigation
+                  <select name="irrigation"><option value="unknown">पता नहीं</option><option value="yes">सिंचाई होती है</option><option value="no">बारिश पर निर्भर</option></select>
                 </label>
-                <label>Evidence basis
+                <label>किस ने बताया · Who reported this?
                   <select name="evidence_type" required>
-                    <option value="farmer_report">Farmer report</option>
-                    <option value="field_visit">Field visit</option>
-                    <option value="official_record">Official record</option>
-                    <option value="other">Other</option>
+                    <option value="farmer_report">किसान ने बताया · Farmer report</option>
+                    <option value="field_visit">खेत पर जाकर देखा · Field visit</option>
+                    <option value="official_record">सरकारी रिकॉर्ड · Official record</option>
+                    <option value="other">अन्य · Other</option>
                   </select>
                 </label>
-                <label class="crop-observation-note">Optional note
-                  <input name="note" type="text" maxlength="300" placeholder="Useful context; no personal details" />
+                <label>मोबाइल नंबर (वैकल्पिक) · Phone number (optional)<input name="contact_phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="10 अंकों का नंबर · 10-digit number" /></label>
+                <label class="crop-contact-consent"><input name="contact_consent" type="checkbox" />इस नंबर पर खेत के बारे में संपर्क करने की अनुमति है। · I agree to be contacted about this field.</label>
+                <label class="crop-observation-note">नोट (वैकल्पिक) · Optional note
+                  <input name="note" type="text" maxlength="300" placeholder="खेत की जरूरी बात · A detail about the field" />
                 </label>
-                <button type="submit">Save crop observation</button>
+                <button type="submit">जानकारी सुरक्षित करें · Save field details</button>
               </form>
               <span id="cropObservationStatus" role="status" aria-live="polite"></span>
               <div id="cropObservationReports" class="crop-observation-reports"></div>
