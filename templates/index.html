@@ -3,7 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f1e8d8" />
     <title>Pidhauli — Every field has a story</title>
+    <meta name="description" content="अपनी ज़मीन · आपका अनुभव · आपकी कहानी। Map your land, learn its approximate area, and keep a record of each crop season in Pidhauli, Bihar." />
     <link rel="preconnect" href="https://unpkg.com" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,33 +18,71 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
   </head>
   <body>
-    <div class="shell">
-{% include 'partials/navigation.html' %}      <main class="page-content">
-        <section class="dashboard-heading aspiration-hero">
-          <div class="aspiration-copy">
-            <p class="dashboard-kicker">आपकी ज़मीन · आपका अनुभव · आपकी कहानी</p>
-            <h1>हर खेत की अपनी कहानी।<span>Every field has a story.</span></h1>
-            <p class="dashboard-subtitle">अपने खेत का नक्शा बनाएँ, उसका रकबा जानें और हर मौसम की फसल का रिकॉर्ड रखें।<br />Map your land, learn its approximate area, and keep a record of each crop season.</p>
-            <a class="hero-map-link" href="#map">अपने खेत से शुरू करें <span aria-hidden="true">↓</span> · Start with your field</a>
+    <div class="shell" id="top">
+      {% include 'partials/navigation.html' %}
+      <main class="page-content">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <div class="hero-eyebrow"><span class="eyebrow-line"></span> आपकी ज़मीन · आपका अनुभव · आपकी कहानी</div>
+            <h1 id="hero-title">हर खेत की<br />अपनी <span>कहानी।<svg viewBox="0 0 330 22" aria-hidden="true"><path d="M3 12 Q150 -2 325 10 M16 19 Q160 7 314 15" /></svg></span></h1>
+            <p class="hero-english">Every field has a <em>story.</em></p>
+            <div class="hero-description">
+              <p lang="hi">अपने खेत का नक्शा बनाएँ, उसका रकबा जानें और हर मौसम की फसल का रिकॉर्ड रखें।</p>
+              <p>Map your land, learn its approximate area, and keep a record of each crop season.</p>
+            </div>
+            <a href="#map" class="hero-cta"><span lang="hi">अपने खेत से शुरू करें<small>Start with your field</small></span><span class="cta-arrow" aria-hidden="true">↗</span></a>
+            <div class="hero-bottom">
+              <span class="hero-bottom-icon" aria-hidden="true">✳</span>
+              <p>MADE FOR FIELDS IN BIHAR<span lang="hi">छोटे कदम। अपने खेत की बड़ी कहानी।</span></p>
+              <a href="#how" aria-label="Explore how it works">↓</a>
+            </div>
           </div>
-          <div class="hero-art" aria-hidden="true">
-            <span class="hero-sun"></span><span class="hero-field-line line-one"></span><span class="hero-field-line line-two"></span><span class="hero-field-line line-three"></span>
-            <p>आपकी मेहनत<br /><small>deserves a record</small></p>
+          <div class="hero-visual">
+            <video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-label="Fields in Bihar in a moving landscape">
+              <source src="{{ url_for('static', filename='hero-background.mp4') }}" type="video/mp4" />
+            </video>
+            <div class="photo-shade"></div>
+            <span class="photo-place"><span aria-hidden="true">⌖</span> PIDHAULI · BEGUSARAI</span>
+            <svg class="field-outline" viewBox="0 0 520 650" aria-hidden="true"><path d="M126 369 L282 307 L407 375 L272 463 Z" /><circle cx="126" cy="369" r="5" /><circle cx="282" cy="307" r="5" /><circle cx="407" cy="375" r="5" /><circle cx="272" cy="463" r="5" /></svg>
+            <div class="field-label"><span class="tiny-dot"></span> A story starts here<small lang="hi">एक खेत। अनगिनत संभावनाएँ।</small></div>
+            <div class="photo-caption"><span class="caption-line"></span><p lang="hi">ज़मीन से जुड़ाव।<span>A little closer to your land.</span></p><span class="photo-caption-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 26V13m0 6c-5 0-8-3-8-8 5 0 8 3 8 8Zm0-4c0-5 3-8 8-8 0 5-3 8-8 8Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span></div>
+            <div class="photo-stamp"><span aria-hidden="true">✳</span><span>GROWN WITH CARE<br />RECORDED WITH LOVE</span></div>
           </div>
-          <ol class="field-journey" aria-label="How to begin">
-            <li><span>१</span> Find your land</li>
-            <li><span>२</span> Mark its edges</li>
-            <li><span>३</span> Save your crop</li>
-          </ol>
         </section>
-{% include 'partials/map.html' %}      </main>
+
+        <section id="how" class="how-section reveal" aria-labelledby="how-title">
+          <div class="how-heading"><span class="section-kicker">SIMPLE BY NATURE · आसान शुरुआत</span><h2 id="how-title">आपकी मेहनत<br /><em>deserves a record.</em></h2></div>
+          <div class="steps">
+            <article class="step"><div class="step-top"><span>१</span><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M26 13c0 7-10 16-10 16S6 20 6 13a10 10 0 1 1 20 0Z" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="13" r="3" stroke="currentColor" stroke-width="1.5"/></svg></div><h3>Find your land</h3><p class="step-hindi" lang="hi">अपनी ज़मीन ढूँढें</p><p>Start where your story grows.</p></article>
+            <article class="step"><div class="step-top"><span>२</span><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m16 4 12 7v10l-12 7-12-7V11l12-7Z" stroke="currentColor" stroke-width="1.5"/><path d="m4 11 12 7 12-7M16 18v10" stroke="currentColor" stroke-width="1.5"/></svg></div><h3>Mark its edges</h3><p class="step-hindi" lang="hi">खेत की मेड़ बनाएँ</p><p>A few corners. A clearer picture.</p></article>
+            <article class="step"><div class="step-top"><span>३</span><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 28V13m0 7c-6 0-9-4-9-10 6 0 9 4 9 10Zm0-5c0-6 4-10 10-10 0 6-4 10-10 10Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Save your crop</h3><p class="step-hindi" lang="hi">फसल का रिकॉर्ड रखें</p><p>Every season, something to remember.</p></article>
+          </div>
+        </section>
+
+        <div class="map-section reveal"><div class="map-intro"><span class="section-kicker">YOUR FIELD · आपका खेत</span><p>Draw your boundary on the map below. The area is an estimate, not an official land survey.</p></div>{% include 'partials/map.html' %}</div>
+
+        <section class="closing-section reveal"><span class="closing-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 26V13m0 6c-5 0-8-3-8-8 5 0 8 3 8 8Zm0-4c0-5 3-8 8-8 0 5-3 8-8 8Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span><div><p lang="hi">आपकी ज़मीन। आपकी मेहनत। आपका रिकॉर्ड।</p><h2>Every season is a new chapter.</h2></div><a href="#map" aria-label="Start a field record">↗</a></section>
+      </main>
+      <footer class="site-footer"><a href="#top" class="footer-brand"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 26V13m0 6c-5 0-8-3-8-8 5 0 8 3 8 8Zm0-4c0-5 3-8 8-8 0 5-3 8-8 8Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg> Pidhauli</a><p>YOUR LAND · YOUR RECORD</p><span>Made for fields in Bihar · हर खेत की अपनी कहानी।</span></footer>
     </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-{% include 'partials/chatbot.html' %}
-
+    {% include 'partials/chatbot.html' %}
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
     <script>{% include 'partials/scripts/01-dashboard-data.js' %}{% include 'partials/scripts/02-market-map.js' %}{% include 'partials/scripts/03-field-measurement.js' %}{% include 'partials/scripts/04-satellite-analysis.js' %}{% include 'partials/scripts/06-weather-mismatch.js' %}{% include 'partials/scripts/07-crop-observations.js' %}{% include 'partials/scripts/08-analysis-jobs.js' %}{% include 'partials/scripts/05-map-interactions.js' %}</script>
     <script src="{{ url_for('static', filename='chatbot.js') }}" defer></script>
+    <script>
+      (() => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+          document.querySelectorAll('.reveal').forEach((element) => element.classList.add('revealed'));
+          return;
+        }
+        document.body.classList.add('reveal-enabled');
+        const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+          if (entry.isIntersecting) { entry.target.classList.add('revealed'); observer.unobserve(entry.target); }
+        }), { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
+      })();
+    </script>
   </body>
 </html>
