@@ -73,7 +73,7 @@
             <button id="recordCustomField" type="button" disabled hidden>Save field &amp; link history</button>
             <section id="cropObservationSection" class="crop-observation-section" hidden aria-labelledby="cropObservationTitle">
               <h4 id="cropObservationTitle">अपनी फसल की कहानी दर्ज करें · Add to your field’s story</h4>
-              <p id="cropObservationContext">फसल और बुआई-कटाई का समय दर्ज करें। चाहें तो बिक्री का भाव भी बताएँ—कम भाव भी मायने रखता है। बिक्री का दाम सार्वजनिक नक्शे पर नहीं दिखेगा। · Record the crop and its season. If you choose, share what you received when you sold it; low prices matter too. Sale prices are not shown on the public map.</p>
+              <p id="cropObservationContext">पहली खास पड़ताल बेगूसराय के मक्का खेतों की है। दूसरी फसल हो तो उसका भी रिकॉर्ड रखें। मौसम और बुआई-कटाई का असली महीना बताएँ; याद न हो तो “Not sure” चुनें। · Our first focused study is Begusarai maize. You can record other crops too. Share the actual season and sowing/harvest months; choose “Not sure” if unsure.</p>
               <form id="cropObservationForm" class="crop-observation-form">
                 <label>फसल · Crop
                   <select name="crop_type" required>
@@ -87,15 +87,29 @@
                     <option value="other">अन्य / मिली-जुली · Other / mixed</option>
                   </select>
                 </label>
+                <label>फसल का मौसम · Crop season
+                  <select name="crop_season" required>
+                    <option value="">मौसम चुनें · Choose season</option>
+                    <option value="rabi">रबी / सर्दी · Rabi / winter</option>
+                    <option value="kharif">खरीफ / बरसात · Kharif / monsoon</option>
+                    <option value="summer">गर्मी · Summer</option>
+                    <option value="unknown">पता नहीं · Not sure</option>
+                  </select>
+                </label>
                 <label>फसल का साल · Crop year
                   <select name="crop_year" id="cropObservationYear" required>
                     <option value="">साल चुनें · Choose year</option>
                   </select>
                 </label>
+                <p class="maize-season-prompt">मक्का के लिए असली बुआई और कटाई का महीना बताएँ। याद न हो तो Unknown छोड़ें। · For maize, add the actual sowing and harvest months if you remember them. Leave as unknown if unsure.</p>
+                <label>बुआई का महीना · Sowing month
+                  <select name="sowing_month" class="crop-month"><option value="">Unknown</option></select>
+                </label>
+                <label>कटाई का महीना · Harvest month
+                  <select name="harvest_month" class="crop-month"><option value="">Unknown</option></select>
+                </label>
                 <details class="optional-crop-details">
                   <summary>More crop details (optional)</summary>
-                  <label>बुआई का महीना · Sowing month <select name="sowing_month" class="crop-month"><option value="">Unknown</option></select></label>
-                  <label>कटाई का महीना · Harvest month <select name="harvest_month" class="crop-month"><option value="">Unknown</option></select></label>
                   <label>कितनी फसल हुई (वैकल्पिक) · Yield (optional)
                     <input name="yield_quintal_per_hectare" type="number" min="0" max="200" step="0.1" placeholder="e.g. 35" />
                   </label>

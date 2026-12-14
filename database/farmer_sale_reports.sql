@@ -2,6 +2,7 @@ CREATE TABLE IF NOT EXISTS farmer_sale_reports (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     sample_id TEXT NOT NULL,
     crop_type TEXT NOT NULL CHECK (crop_type IN ('wheat', 'maize', 'rice', 'potato', 'lentil', 'mustard', 'other')),
+    crop_season TEXT NOT NULL DEFAULT 'unknown' CHECK (crop_season IN ('rabi', 'kharif', 'summer', 'unknown')),
     crop_year INTEGER NOT NULL CHECK (crop_year BETWEEN 2016 AND 2026),
     sale_date TEXT NOT NULL,
     quantity_quintal REAL NOT NULL CHECK (quantity_quintal > 0 AND quantity_quintal <= 100000),

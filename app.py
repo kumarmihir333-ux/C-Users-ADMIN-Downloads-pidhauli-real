@@ -98,6 +98,19 @@ def init_db():
     }
     if 'contact_phone' not in crop_columns:
         conn.execute('ALTER TABLE crop_observations ADD COLUMN contact_phone TEXT')
+    if 'crop_season' not in crop_columns:
+        conn.execute(
+            "ALTER TABLE crop_observations ADD COLUMN crop_season TEXT NOT NULL DEFAULT 'unknown' "
+            "CHECK (crop_season IN ('rabi', 'kharif', 'summer', 'unknown'))"
+        )
+    sale_columns = {
+        row['name'] for row in conn.execute('PRAGMA table_info(farmer_sale_reports)').fetchall()
+    }
+    if 'crop_season' not in sale_columns:
+        conn.execute(
+            "ALTER TABLE farmer_sale_reports ADD COLUMN crop_season TEXT NOT NULL DEFAULT 'unknown' "
+            "CHECK (crop_season IN ('rabi', 'kharif', 'summer', 'unknown'))"
+        )
     inquiry_columns = {
         row['name'] for row in conn.execute('PRAGMA table_info(inquiries)').fetchall()
     }

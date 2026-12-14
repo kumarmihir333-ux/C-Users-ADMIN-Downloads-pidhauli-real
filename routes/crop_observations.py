@@ -14,6 +14,7 @@ from routes.environmental_anomalies import _load_mismatch_collection
 from routes.satellite_services import parse_satellite_geometry
 
 CROP_TYPES = {"wheat", "maize", "rice", "potato", "lentil", "mustard", "other"}
+CROP_SEASONS = {"rabi", "kharif", "summer", "unknown"}
 IRRIGATION_TYPES = {"yes", "no", "unknown"}
 EVIDENCE_TYPES = {"farmer_report", "field_visit", "official_record", "other"}
 FIELD_ACTIVITY_TYPES = {"sowing", "irrigation", "fertilizer", "manure", "harvest", "sale", "other"}
@@ -333,7 +334,7 @@ def api_crop_observations():
                 "SELECT COUNT(*) FROM crop_observations WHERE sample_id = ?", (sample_id,)
             ).fetchone()[0]
             rows = connection.execute(
-                "SELECT crop_type, crop_year, sowing_month, harvest_month, "
+                "SELECT crop_type, crop_season, crop_year, sowing_month, harvest_month, "
                 "yield_quintal_per_hectare, irrigation, evidence_type, note, submitted_at "
                 "FROM crop_observations WHERE sample_id = ? "
                 "ORDER BY submitted_at DESC, id DESC LIMIT 20",
@@ -360,6 +361,9 @@ def api_crop_observations():
     crop_type = payload.get("crop_type")
     if not isinstance(crop_type, str) or crop_type not in CROP_TYPES:
         return jsonify({"error": "Choose a crop from the list."}), 400
+    crop_season = payload.get("crop_season", "unknown")
+    if not isinstance(crop_season, str) or crop_season not in CROP_SEASONS:
+        return jsonify({"error": "Choose a valid crop season, or select not sure."}), 400
     year = payload.get("crop_year")
     if isinstance(year, bool) or not isinstance(year, int) or not 2016 <= year <= 2026:
         return jsonify({"error": "Crop year must be between 2016 and 2026."}), 400
@@ -461,7 +465,8 @@ def api_crop_observations():
         if not isinstance(market_name, str) or len(market_name.strip()) > 100:
             return jsonify({"error": "Market or buyer name must be 100 characters or fewer."}), 400
         sale_report = {
-            "sale_date": sale_date.isoformat(), "quantity_quintal": quantity_quintal,
+            "sale_date": sale_date.isoformat(), "crop_season": crop_season,
+            "quantity_quintal": quantity_quintal,
             "price_per_kg": price_per_kg, "sale_channel": sale_channel,
             "market_name": market_name.strip(), "stored_before_sale": stored_before_sale,
             "storage_cost_per_quintal": storage_cost, "transport_cost_per_quintal": transport_cost,
@@ -478,19 +483,19 @@ def api_crop_observations():
             )
         cursor = connection.execute(
             "INSERT INTO crop_observations "
-            "(sample_id, crop_type, crop_year, sowing_month, harvest_month, "
+            "(sample_id, crop_type, crop_season, crop_year, sowing_month, harvest_month, "
             "yield_quintal_per_hectare, irrigation, evidence_type, note, contact_phone) "
-            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-            (sample_id, crop_type, year, sowing_month, harvest_month, yield_value,
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (sample_id, crop_type, crop_season, year, sowing_month, harvest_month, yield_value,
              irrigation, evidence_type, note.strip(), contact_phone or None),
         )
         if sale_report:
             connection.execute(
                 "INSERT INTO farmer_sale_reports "
-                "(sample_id, crop_type, crop_year, sale_date, quantity_quintal, price_per_kg, "
+                "(sample_id, crop_type, crop_season, crop_year, sale_date, quantity_quintal, price_per_kg, "
                 "sale_channel, market_name, stored_before_sale, storage_cost_per_quintal, "
-                "transport_cost_per_quintal) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                (sample_id, crop_type, year, sale_report["sale_date"],
+                "transport_cost_per_quintal) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ",
+                (sample_id, crop_type, crop_season, year, sale_report["sale_date"],
                  sale_report["quantity_quintal"], sale_report["price_per_kg"],
                  sale_report["sale_channel"], sale_report["market_name"],
                  sale_report["stored_before_sale"], sale_report["storage_cost_per_quintal"],

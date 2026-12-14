@@ -315,7 +315,7 @@
             document.querySelector('#fieldResearchDetails').open = true;
             document.querySelector('#cropObservationSection').hidden = false;
             document.querySelector('#cropObservationContext').textContent =
-              `Your field analysis is saved as ${data.field_id}. Add a crop-season report or review the saved analysis history below.`;
+              `Your field analysis is saved as ${data.field_id}. Add the crop season and actual sowing/harvest months if known. Pidhauli is starting with Begusarai maize; other crop reports are welcome.`;
             loadCropObservations(data.field_id);
             loadFieldAnalysisHistory(data.field_id);
             loadCustomResearchFields();

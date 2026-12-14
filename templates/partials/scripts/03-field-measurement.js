@@ -214,7 +214,7 @@
           document.querySelector('#fieldResearchDetails').open = true;
           document.querySelector('#cropObservationSection').hidden = false;
           document.querySelector('#cropObservationContext').textContent =
-            'Your field boundary is ready. Add your crop and year to save this field. Your phone number is optional.';
+            'Your field boundary is ready. Our first focused study is Begusarai maize; other crops are welcome too. Add the actual season and sowing/harvest months if you know them. Phone is optional.';
           document.querySelector('#selectionStep').textContent = '2 · \u092e\u094c\u0938\u092e \u0914\u0930 \u0939\u0930\u093f\u092f\u093e\u0932\u0940 \u0926\u0947\u0916\u0947\u0902 · Check field';
           startMeasure.textContent = '＋ Measure again';
           undoMeasure.disabled = true;

@@ -36,7 +36,11 @@
               const card = document.createElement('article');
               card.className = 'crop-observation-report';
               const title = document.createElement('strong');
-              title.textContent = `${report.crop_type[0].toUpperCase()}${report.crop_type.slice(1)} · ${report.crop_year}`;
+              const seasonLabels = {
+                rabi: 'Rabi / winter', kharif: 'Kharif / monsoon',
+                summer: 'Summer', unknown: 'season not specified'
+              };
+              title.textContent = `${report.crop_type[0].toUpperCase()}${report.crop_type.slice(1)} · ${seasonLabels[report.crop_season] || seasonLabels.unknown} · ${report.crop_year}`;
               const timings = [
                 report.sowing_month ? `sown ${cropMonths[report.sowing_month - 1]}` : null,
                 report.harvest_month ? `harvested ${cropMonths[report.harvest_month - 1]}` : null,
@@ -206,7 +210,7 @@
           document.querySelector('#fieldResearchDetails').open = true;
           document.querySelector('#cropObservationSection').hidden = false;
           document.querySelector('#cropObservationContext').textContent =
-            `Saved field ${selectedWeatherMismatchCellId}. Crop reports and future satellite analyses will be kept with this boundary.`;
+            `Saved field ${selectedWeatherMismatchCellId}. Add the season and actual sowing/harvest months if known. Begusarai maize is our first focused study; reports on other crops are welcome.`;
           cropObservationStatus.textContent = '';
           loadCropObservations(selectedWeatherMismatchCellId);
           loadFieldAnalysisHistory(selectedWeatherMismatchCellId);
@@ -237,7 +241,7 @@
             document.querySelector('#fieldResearchDetails').open = true;
             document.querySelector('#cropObservationSection').hidden = false;
             document.querySelector('#cropObservationContext').textContent =
-              `Field saved. It overlaps ${data.linked_grid_count} research grid(s) with ${data.linked_observation_count.toLocaleString('en-IN')} existing satellite observations. These records are linked, not duplicated.`;
+              `Field saved. It links to ${data.linked_grid_count} research grid(s) and ${data.linked_observation_count.toLocaleString('en-IN')} existing satellite observations without duplicating them. Add the actual crop season and sowing/harvest months if known.`;
             cropObservationReports.replaceChildren();
             document.querySelector('#fieldAnalysisHistory').replaceChildren();
             document.querySelector('#fieldAnalysisHistoryStatus').textContent = 'No saved analysis yet for this new boundary.';
@@ -275,6 +279,7 @@
           const payload = {
             ...(selectedWeatherMismatchCellId ? { sample_id: selectedWeatherMismatchCellId } : { boundary: selectedCropObservationBoundary }),
             crop_type: formData.get('crop_type'),
+            crop_season: formData.get('crop_season') || 'unknown',
             crop_year: Number(formData.get('crop_year')),
             sowing_month: monthValue('sowing_month'),
             harvest_month: monthValue('harvest_month'),
@@ -288,6 +293,7 @@
           if (hasSaleReport) {
             payload.sale_report = {
               sale_date: formData.get('sale_date'),
+              crop_season: formData.get('crop_season') || 'unknown',
               price_per_kg: optionalNumber('price_per_kg'),
               quantity_quintal: optionalNumber('quantity_quintal'),
               sale_channel: formData.get('sale_channel'),
