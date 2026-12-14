@@ -168,6 +168,18 @@
             : 'Grid selection cancelled.';
         });
 
+        document.querySelector('#exploreGridResearch').addEventListener('click', () => {
+          const mapSection = document.querySelector('.map-section');
+          researchToolsDetails.open = true;
+          mapSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          window.setTimeout(() => {
+            const compareButton = document.querySelector('#toggleWeatherMismatch');
+            if (compareButton && !compareButton.disabled && !compareButton.textContent.includes('Hide')) {
+              compareButton.click();
+            }
+          }, 450);
+        });
+
         map.on('click', (event) => {
           if (!selectingNewGrid || drawingBoundary) return;
           selectingNewGrid = false;

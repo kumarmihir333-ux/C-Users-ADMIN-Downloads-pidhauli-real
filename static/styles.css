@@ -998,3 +998,94 @@ body {
   .crop-observation-form { grid-template-columns: 1fr; }
   .crop-observation-note { grid-column: auto; }
 }
+
+/* Evidence-led regional intelligence: warm Mithila colors, plain language, visible limits. */
+.nav-research { color: #756d63; font-size: 12px; font-weight: 600; }
+.nav-research:hover { color: #a44232; }
+.intelligence-panel {
+  position: relative; overflow: hidden; margin: 0 0 58px; padding: clamp(20px,3vw,38px);
+  border: 1px solid rgba(119,70,48,.25); border-radius: 15px;
+  background: #fff9ec; box-shadow: 0 14px 38px rgba(67,47,32,.08);
+}
+.intelligence-panel::before, .intelligence-panel::after {
+  position: absolute; width: 42px; height: 42px; border: 1px solid rgba(164,66,50,.22); border-radius: 50%;
+  content: ''; pointer-events: none;
+}
+.intelligence-panel::before { top: 13px; left: 13px; }
+.intelligence-panel::after { right: 13px; bottom: 13px; }
+.intelligence-heading { display: grid; grid-template-columns: minmax(0,1fr) 155px; gap: 28px; align-items: center; }
+.intelligence-heading h2 { margin: 12px 0 10px; color: #29243a; font: 500 clamp(29px,3.6vw,43px)/1.16 'Tiro Devanagari Hindi',Georgia,serif; letter-spacing: -.025em; }
+.intelligence-heading h2 em { color: #a44232; font: italic 500 .8em Georgia,serif; }
+.intelligence-heading p { max-width: 700px; margin: 8px 0; color: #625d57; font-size: 13px; line-height: 1.7; }
+.intelligence-heading p.intelligence-hindi { font: 13px/1.8 'Tiro Devanagari Hindi',sans-serif; color: #8d4538; }
+.intelligence-mark { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 142px; height: 142px; border: 1px solid rgba(164,66,50,.38); border-radius: 50%; color: #75644d; text-align: center; }
+.intelligence-mark::before { position: absolute; inset: 8px; border: 1px dashed rgba(196,122,44,.55); border-radius: 50%; content: ''; }
+.intelligence-mark span { color: #a44232; font: 12px 'Tiro Devanagari Hindi',serif; }
+.intelligence-mark strong { margin: -2px 0; color: #a44232; font: 500 47px/1 Georgia,serif; }
+.intelligence-mark small { font-size: 9px; line-height: 1.35; }
+.intelligence-stats { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); margin: 23px 0 15px; border: 1px solid rgba(119,70,48,.16); border-radius: 9px; background: #f5eddf; }
+.intelligence-stats > div { display: grid; gap: 4px; padding: 14px 17px; }
+.intelligence-stats > div + div { border-left: 1px solid rgba(119,70,48,.15); }
+.intelligence-stats strong { color: #344d38; font: 700 clamp(17px,2.2vw,24px) 'Manrope',sans-serif; letter-spacing: -.04em; }
+.intelligence-stats span { color: #766c5d; font-size: 10px; line-height: 1.4; }
+.intelligence-findings { display: grid; grid-template-columns: 1.02fr 1fr 1fr; gap: 10px; }
+.intelligence-finding { display: flex; flex-direction: column; align-items: flex-start; min-height: 223px; padding: 17px; border: 1px solid rgba(119,70,48,.17); border-radius: 9px; background: rgba(255,255,255,.48); }
+.intelligence-finding.finding-lead { background: #f6ead9; border-color: rgba(164,66,50,.28); }
+.finding-index { color: #927354; font: 600 9px/1.5 'DM Sans',sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+.finding-number { margin: 14px 0 4px; color: #a44232; font: 500 clamp(38px,5vw,57px)/1 Georgia,serif; }
+.finding-number small { font-size: .52em; }
+.intelligence-finding h3 { margin: 18px 0 7px; color: #344536; font: 700 15px/1.35 'Manrope',sans-serif; }
+.intelligence-finding p { margin: 7px 0 12px; color: #5f5a54; font-size: 11px; line-height: 1.65; }
+.intelligence-finding p b { color: #344d38; white-space: nowrap; }
+.intelligence-finding > small { margin-top: auto; color: #7b7165; font-size: 9px; line-height: 1.55; }
+.intelligence-finding .research-cta { margin-top: auto; padding-top: 10px; color: #963f32; }
+.research-cta-button { display: inline-flex; align-items: center; justify-content: space-between; gap: 15px; width: 100%; margin-top: auto; padding: 10px 11px; border: 1px solid rgba(164,66,50,.35); border-radius: 7px; background: #a44232; color: #fffaf0; text-align: left; font-size: 11px; font-weight: 700; }
+.research-cta-button:hover { background: #873b30; }
+.research-cta-button + .research-cta { margin-top: 4px; padding-top: 4px; }
+.intelligence-footnote { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 13px; padding: 12px 14px; border-left: 3px solid #c47a2c; background: #f4eddf; color: #6d655b; font-size: 10px; line-height: 1.55; }
+.intelligence-footnote b { color: #344536; }
+.intelligence-method { margin-top: 9px; border-top: 1px solid rgba(119,70,48,.14); }
+.intelligence-method summary { width: fit-content; padding: 11px 2px 3px; color: #8c4839; cursor: pointer; font-size: 10px; font-weight: 700; }
+.intelligence-method > div { display: grid; grid-template-columns: repeat(3,1fr); gap: 13px; padding-top: 10px; }
+.intelligence-method p { margin: 0; color: #746b60; font-size: 9px; line-height: 1.6; }
+.map-intro { align-items: flex-start; }
+.map-intro h2 { margin: 5px 0 0; color: #29243a; font: 500 clamp(24px,3vw,35px)/1.2 Georgia,serif; }
+.map-intro p { max-width: 760px; margin: 7px 0 0; color: #665f56; font-size: 12px; line-height: 1.6; }
+.map-intro p.map-intro-hindi { color: #934536; font: 12px/1.7 'Tiro Devanagari Hindi',sans-serif; }
+@media (max-width: 850px) {
+  .intelligence-findings { grid-template-columns: 1fr 1fr; }
+  .finding-lead { grid-row: span 2; }
+  .intelligence-finding { min-height: 205px; }
+}
+@media (max-width: 620px) {
+  .header-nav { gap: 11px; }
+  .nav-research { font-size: 11px; }
+  .intelligence-panel { margin-bottom: 42px; padding: 22px 15px; }
+  .intelligence-panel::before { top: 7px; left: 7px; width: 28px; height: 28px; }
+  .intelligence-panel::after { right: 7px; bottom: 7px; width: 28px; height: 28px; }
+  .intelligence-heading { grid-template-columns: minmax(0,1fr) 74px; gap: 8px; }
+  .intelligence-heading h2 { margin-top: 9px; font-size: clamp(25px,7vw,34px); }
+  .intelligence-heading p { font-size: 11px; line-height: 1.6; }
+  .intelligence-heading p.intelligence-hindi { font-size: 11px; }
+  .intelligence-mark { width: 70px; height: 70px; }
+  .intelligence-mark::before { inset: 4px; }
+  .intelligence-mark span { font-size: 8px; }
+  .intelligence-mark strong { font-size: 24px; }
+  .intelligence-mark small { font-size: 6px; }
+  .intelligence-stats { grid-template-columns: 1fr 1fr; margin-top: 15px; }
+  .intelligence-stats > div { padding: 10px 11px; }
+  .intelligence-stats > div:nth-child(3) { border-left: 0; border-top: 1px solid rgba(119,70,48,.15); }
+  .intelligence-stats > div:nth-child(4) { border-top: 1px solid rgba(119,70,48,.15); }
+  .intelligence-stats strong { font-size: 18px; }
+  .intelligence-stats span { font-size: 9px; }
+  .intelligence-findings { grid-template-columns: 1fr; }
+  .finding-lead { grid-row: auto; }
+  .intelligence-finding { min-height: 0; padding: 14px; }
+  .finding-number { margin-top: 10px; font-size: 45px; }
+  .intelligence-finding h3 { margin-top: 11px; }
+  .intelligence-footnote { grid-template-columns: 1fr; font-size: 9px; }
+  .intelligence-method > div { grid-template-columns: 1fr; gap: 8px; }
+  .intelligence-method p { font-size: 10px; }
+  .map-intro h2 { font-size: 25px; }
+  .map-intro p { font-size: 11px; }
+}
