@@ -1,0 +1,6845 @@
+{
+  "sample_id": "CUSTOM-9854B23F4E974486",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          85.92251121997835,
+          25.5277799630852
+        ],
+        [
+          85.92247366905214,
+          25.527402385982622
+        ],
+        [
+          85.9230101108551,
+          25.527082896736964
+        ],
+        [
+          85.92326223850252,
+          25.527353978575846
+        ],
+        [
+          85.92251121997835,
+          25.5277799630852
+        ]
+      ]
+    ]
+  },
+  "source": "Microsoft Planetary Computer Sentinel-2 L2A",
+  "start_date": "2024-12-15",
+  "end_date": "2026-12-15",
+  "max_candidate_scenes": 120,
+  "observations": [
+    {
+      "item_id": "S2A_MSIL2A_20241217T045221_R076_T45RUJ_20241217T073547",
+      "acquired_at": "2024-12-17T04:52:21.024000+00:00",
+      "cloud_cover_pct": 0.027963,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 2104.97,
+            "median": 2100.0,
+            "p10": 2054.0,
+            "p90": 2160.0
+          },
+          "B03": {
+            "mean": 2247.42,
+            "median": 2244.0,
+            "p10": 2186.0,
+            "p90": 2318.0
+          },
+          "B04": {
+            "mean": 2061.45,
+            "median": 2030.0,
+            "p10": 1966.0,
+            "p90": 2200.0
+          },
+          "B05": {
+            "mean": 2499.76,
+            "median": 2509.38,
+            "p10": 2419.75,
+            "p90": 2566.44
+          },
+          "B06": {
+            "mean": 3697.28,
+            "median": 3699.56,
+            "p10": 3420.56,
+            "p90": 3994.56
+          },
+          "B07": {
+            "mean": 4067.62,
+            "median": 4108.69,
+            "p10": 3713.0,
+            "p90": 4429.69
+          },
+          "B08": {
+            "mean": 4324.87,
+            "median": 4368.0,
+            "p10": 3447.0,
+            "p90": 4931.0
+          },
+          "B8A": {
+            "mean": 4222.11,
+            "median": 4236.69,
+            "p10": 3861.25,
+            "p90": 4623.5
+          },
+          "B11": {
+            "mean": 2919.68,
+            "median": 2922.88,
+            "p10": 2835.94,
+            "p90": 3013.5
+          },
+          "B12": {
+            "mean": 2191.66,
+            "median": 2207.44,
+            "p10": 2038.56,
+            "p90": 2316.94
+          }
+        },
+        "indices": {
+          "NDVI": 0.3494,
+          "NDMI": 0.1894,
+          "NDRE": 0.255
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2B_MSIL2A_20241222T045129_R076_T45RUJ_20241222T082708",
+      "acquired_at": "2024-12-22T04:51:29.024000+00:00",
+      "cloud_cover_pct": 0.02347,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1442.29,
+            "median": 1467.0,
+            "p10": 1324.0,
+            "p90": 1542.0
+          },
+          "B03": {
+            "mean": 1725.13,
+            "median": 1705.0,
+            "p10": 1617.0,
+            "p90": 1836.0
+          },
+          "B04": {
+            "mean": 1589.65,
+            "median": 1530.0,
+            "p10": 1444.0,
+            "p90": 1849.0
+          },
+          "B05": {
+            "mean": 2196.47,
+            "median": 2217.5,
+            "p10": 2069.56,
+            "p90": 2301.88
+          },
+          "B06": {
+            "mean": 3986.66,
+            "median": 3982.06,
+            "p10": 3444.06,
+            "p90": 4561.81
+          },
+          "B07": {
+            "mean": 4595.33,
+            "median": 4622.62,
+            "p10": 3881.19,
+            "p90": 5285.31
+          },
+          "B08": {
+            "mean": 5026.52,
+            "median": 5240.0,
+            "p10": 3422.0,
+            "p90": 6161.0
+          },
+          "B8A": {
+            "mean": 4709.18,
+            "median": 4755.0,
+            "p10": 4054.75,
+            "p90": 5346.0
+          },
+          "B11": {
+            "mean": 2978.32,
+            "median": 2980.56,
+            "p10": 2835.5,
+            "p90": 3088.0
+          },
+          "B12": {
+            "mean": 2197.41,
+            "median": 2218.75,
+            "p10": 1998.06,
+            "p90": 2407.38
+          }
+        },
+        "indices": {
+          "NDVI": 0.5051,
+          "NDMI": 0.243,
+          "NDRE": 0.36
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2A_MSIL2A_20241227T045221_R076_T45RUJ_20241227T083652",
+      "acquired_at": "2024-12-27T04:52:21.024000+00:00",
+      "cloud_cover_pct": 0.021374,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1908.94,
+            "median": 1905.0,
+            "p10": 1846.0,
+            "p90": 1979.0
+          },
+          "B03": {
+            "mean": 2075.65,
+            "median": 2062.0,
+            "p10": 2040.0,
+            "p90": 2128.0
+          },
+          "B04": {
+            "mean": 1892.06,
+            "median": 1862.0,
+            "p10": 1808.0,
+            "p90": 2026.0
+          },
+          "B05": {
+            "mean": 2389.22,
+            "median": 2400.0,
+            "p10": 2298.25,
+            "p90": 2459.5
+          },
+          "B06": {
+            "mean": 3748.44,
+            "median": 3755.75,
+            "p10": 3352.25,
+            "p90": 4104.0
+          },
+          "B07": {
+            "mean": 4172.28,
+            "median": 4222.75,
+            "p10": 3667.12,
+            "p90": 4649.75
+          },
+          "B08": {
+            "mean": 4498.0,
+            "median": 4644.0,
+            "p10": 3332.0,
+            "p90": 5328.0
+          },
+          "B8A": {
+            "mean": 4337.78,
+            "median": 4361.44,
+            "p10": 3809.06,
+            "p90": 4826.12
+          },
+          "B11": {
+            "mean": 2916.87,
+            "median": 2915.06,
+            "p10": 2824.56,
+            "p90": 2994.31
+          },
+          "B12": {
+            "mean": 2163.38,
+            "median": 2131.44,
+            "p10": 2006.0,
+            "p90": 2293.38
+          }
+        },
+        "indices": {
+          "NDVI": 0.3997,
+          "NDMI": 0.206,
+          "NDRE": 0.287
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2B_MSIL2A_20250111T045059_R076_T45RUJ_20250111T065421",
+      "acquired_at": "2025-01-11T04:50:59.024000+00:00",
+      "cloud_cover_pct": 0.050242,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1509.74,
+            "median": 1502.0,
+            "p10": 1413.0,
+            "p90": 1630.0
+          },
+          "B03": {
+            "mean": 1790.42,
+            "median": 1771.0,
+            "p10": 1701.0,
+            "p90": 1904.0
+          },
+          "B04": {
+            "mean": 1674.26,
+            "median": 1652.0,
+            "p10": 1522.0,
+            "p90": 1878.0
+          },
+          "B05": {
+            "mean": 2267.0,
+            "median": 2298.38,
+            "p10": 2110.31,
+            "p90": 2391.31
+          },
+          "B06": {
+            "mean": 3705.99,
+            "median": 3762.12,
+            "p10": 3253.88,
+            "p90": 4131.94
+          },
+          "B07": {
+            "mean": 4174.48,
+            "median": 4229.81,
+            "p10": 3628.0,
+            "p90": 4744.56
+          },
+          "B08": {
+            "mean": 4517.16,
+            "median": 4632.0,
+            "p10": 3476.0,
+            "p90": 5377.0
+          },
+          "B8A": {
+            "mean": 4353.24,
+            "median": 4384.31,
+            "p10": 3808.69,
+            "p90": 4868.94
+          },
+          "B11": {
+            "mean": 3027.36,
+            "median": 2997.75,
+            "p10": 2868.44,
+            "p90": 3213.69
+          },
+          "B12": {
+            "mean": 2262.42,
+            "median": 2269.25,
+            "p10": 2017.94,
+            "p90": 2473.12
+          }
+        },
+        "indices": {
+          "NDVI": 0.4506,
+          "NDMI": 0.1901,
+          "NDRE": 0.3122
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2C_MSIL2A_20250126T045121_R076_T45RUJ_20250126T083910",
+      "acquired_at": "2025-01-26T04:51:21.025000+00:00",
+      "cloud_cover_pct": 0.004489,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1572.39,
+            "median": 1563.0,
+            "p10": 1454.0,
+            "p90": 1700.0
+          },
+          "B03": {
+            "mean": 1841.35,
+            "median": 1838.0,
+            "p10": 1742.0,
+            "p90": 1946.0
+          },
+          "B04": {
+            "mean": 1628.29,
+            "median": 1566.0,
+            "p10": 1497.0,
+            "p90": 1874.0
+          },
+          "B05": {
+            "mean": 2234.81,
+            "median": 2243.25,
+            "p10": 2068.62,
+            "p90": 2364.19
+          },
+          "B06": {
+            "mean": 3775.23,
+            "median": 3743.56,
+            "p10": 3123.19,
+            "p90": 4382.62
+          },
+          "B07": {
+            "mean": 4188.7,
+            "median": 4175.0,
+            "p10": 3288.12,
+            "p90": 4924.88
+          },
+          "B08": {
+            "mean": 4665.9,
+            "median": 4947.0,
+            "p10": 3386.0,
+            "p90": 5560.0
+          },
+          "B8A": {
+            "mean": 4350.43,
+            "median": 4359.38,
+            "p10": 3473.44,
+            "p90": 5129.31
+          },
+          "B11": {
+            "mean": 2959.67,
+            "median": 2947.56,
+            "p10": 2784.81,
+            "p90": 3115.56
+          },
+          "B12": {
+            "mean": 2172.71,
+            "median": 2162.56,
+            "p10": 1922.0,
+            "p90": 2443.44
+          }
+        },
+        "indices": {
+          "NDVI": 0.4713,
+          "NDMI": 0.2138,
+          "NDRE": 0.3162
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2B_MSIL2A_20250131T044939_R076_T45RUJ_20250131T082914",
+      "acquired_at": "2025-01-31T04:49:39.024000+00:00",
+      "cloud_cover_pct": 1.543253,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1776.94,
+            "median": 1752.0,
+            "p10": 1697.0,
+            "p90": 1924.0
+          },
+          "B03": {
+            "mean": 1953.23,
+            "median": 1942.0,
+            "p10": 1894.0,
+            "p90": 2036.0
+          },
+          "B04": {
+            "mean": 1807.71,
+            "median": 1758.0,
+            "p10": 1714.0,
+            "p90": 2014.0
+          },
+          "B05": {
+            "mean": 2251.51,
+            "median": 2272.19,
+            "p10": 2137.62,
+            "p90": 2337.69
+          },
+          "B06": {
+            "mean": 3528.59,
+            "median": 3547.69,
+            "p10": 3135.19,
+            "p90": 3918.88
+          },
+          "B07": {
+            "mean": 3975.13,
+            "median": 3993.38,
+            "p10": 3423.75,
+            "p90": 4487.56
+          },
+          "B08": {
+            "mean": 4270.87,
+            "median": 4365.0,
+            "p10": 3498.0,
+            "p90": 4900.0
+          },
+          "B8A": {
+            "mean": 4104.42,
+            "median": 4146.81,
+            "p10": 3599.12,
+            "p90": 4606.81
+          },
+          "B11": {
+            "mean": 2997.07,
+            "median": 2997.5,
+            "p10": 2851.56,
+            "p90": 3133.88
+          },
+          "B12": {
+            "mean": 2285.32,
+            "median": 2283.5,
+            "p10": 2010.0,
+            "p90": 2537.81
+          }
+        },
+        "indices": {
+          "NDVI": 0.3984,
+          "NDMI": 0.1695,
+          "NDRE": 0.2887
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2C_MSIL2A_20250205T045031_R076_T45RUJ_20250205T075612",
+      "acquired_at": "2025-02-05T04:50:31.025000+00:00",
+      "cloud_cover_pct": 47.7593,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1464.23,
+            "median": 1453.0,
+            "p10": 1382.0,
+            "p90": 1578.0
+          },
+          "B03": {
+            "mean": 1773.77,
+            "median": 1770.0,
+            "p10": 1692.0,
+            "p90": 1833.0
+          },
+          "B04": {
+            "mean": 1648.39,
+            "median": 1593.0,
+            "p10": 1542.0,
+            "p90": 1874.0
+          },
+          "B05": {
+            "mean": 2204.6,
+            "median": 2243.12,
+            "p10": 2051.75,
+            "p90": 2315.81
+          },
+          "B06": {
+            "mean": 3461.32,
+            "median": 3467.81,
+            "p10": 3019.94,
+            "p90": 3919.38
+          },
+          "B07": {
+            "mean": 3774.8,
+            "median": 3731.0,
+            "p10": 3219.0,
+            "p90": 4324.88
+          },
+          "B08": {
+            "mean": 4086.9,
+            "median": 4228.0,
+            "p10": 3053.0,
+            "p90": 4745.0
+          },
+          "B8A": {
+            "mean": 3964.83,
+            "median": 4001.88,
+            "p10": 3371.0,
+            "p90": 4588.88
+          },
+          "B11": {
+            "mean": 2994.54,
+            "median": 2997.31,
+            "p10": 2844.94,
+            "p90": 3140.25
+          },
+          "B12": {
+            "mean": 2268.01,
+            "median": 2253.88,
+            "p10": 2021.94,
+            "p90": 2516.31
+          }
+        },
+        "indices": {
+          "NDVI": 0.4171,
+          "NDMI": 0.1476,
+          "NDRE": 0.2817
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2B_MSIL2A_20250210T044839_R076_T45RUJ_20250210T065139",
+      "acquired_at": "2025-02-10T04:48:39.024000+00:00",
+      "cloud_cover_pct": 0.004681,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1677.65,
+            "median": 1665.0,
+            "p10": 1603.0,
+            "p90": 1759.0
+          },
+          "B03": {
+            "mean": 1883.0,
+            "median": 1872.0,
+            "p10": 1794.0,
+            "p90": 1982.0
+          },
+          "B04": {
+            "mean": 1738.03,
+            "median": 1690.0,
+            "p10": 1614.0,
+            "p90": 1972.0
+          },
+          "B05": {
+            "mean": 2211.89,
+            "median": 2216.69,
+            "p10": 2055.75,
+            "p90": 2332.44
+          },
+          "B06": {
+            "mean": 3452.97,
+            "median": 3452.75,
+            "p10": 3042.19,
+            "p90": 3851.56
+          },
+          "B07": {
+            "mean": 3892.19,
+            "median": 3866.69,
+            "p10": 3441.81,
+            "p90": 4373.75
+          },
+          "B08": {
+            "mean": 4127.03,
+            "median": 4180.0,
+            "p10": 3065.0,
+            "p90": 4792.0
+          },
+          "B8A": {
+            "mean": 4001.32,
+            "median": 4061.44,
+            "p10": 3499.94,
+            "p90": 4483.94
+          },
+          "B11": {
+            "mean": 2978.53,
+            "median": 2983.62,
+            "p10": 2787.19,
+            "p90": 3153.12
+          },
+          "B12": {
+            "mean": 2290.36,
+            "median": 2292.38,
+            "p10": 2032.56,
+            "p90": 2558.81
+          }
+        },
+        "indices": {
+          "NDVI": 0.4005,
+          "NDMI": 0.1559,
+          "NDRE": 0.2855
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2B_MSIL2A_20250220T044739_R076_T45RUJ_20250220T073330",
+      "acquired_at": "2025-02-20T04:47:39.024000+00:00",
+      "cloud_cover_pct": 0.016393,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1585.94,
+            "median": 1552.0,
+            "p10": 1499.0,
+            "p90": 1746.0
+          },
+          "B03": {
+            "mean": 1803.39,
+            "median": 1772.0,
+            "p10": 1705.0,
+            "p90": 1959.0
+          },
+          "B04": {
+            "mean": 1695.23,
+            "median": 1614.0,
+            "p10": 1554.0,
+            "p90": 1946.0
+          },
+          "B05": {
+            "mean": 2179.79,
+            "median": 2170.69,
+            "p10": 1967.06,
+            "p90": 2374.5
+          },
+          "B06": {
+            "mean": 3538.8,
+            "median": 3570.38,
+            "p10": 3188.06,
+            "p90": 3883.12
+          },
+          "B07": {
+            "mean": 4140.84,
+            "median": 4169.12,
+            "p10": 3722.81,
+            "p90": 4599.38
+          },
+          "B08": {
+            "mean": 4336.81,
+            "median": 4432.0,
+            "p10": 3354.0,
+            "p90": 4796.0
+          },
+          "B8A": {
+            "mean": 4260.1,
+            "median": 4286.06,
+            "p10": 3838.69,
+            "p90": 4726.69
+          },
+          "B11": {
+            "mean": 3100.5,
+            "median": 3071.56,
+            "p10": 2824.19,
+            "p90": 3345.31
+          },
+          "B12": {
+            "mean": 2354.01,
+            "median": 2345.31,
+            "p10": 2046.62,
+            "p90": 2689.38
+          }
+        },
+        "indices": {
+          "NDVI": 0.4323,
+          "NDMI": 0.1618,
+          "NDRE": 0.3214
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2C_MSIL2A_20250225T044821_R076_T45RUJ_20250225T094112",
+      "acquired_at": "2025-02-25T04:48:21.025000+00:00",
+      "cloud_cover_pct": 36.035225,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1375.06,
+            "median": 1325.0,
+            "p10": 1242.0,
+            "p90": 1588.0
+          },
+          "B03": {
+            "mean": 1697.35,
+            "median": 1646.0,
+            "p10": 1516.0,
+            "p90": 1994.0
+          },
+          "B04": {
+            "mean": 1543.45,
+            "median": 1414.0,
+            "p10": 1348.0,
+            "p90": 1975.0
+          },
+          "B05": {
+            "mean": 2170.78,
+            "median": 2148.94,
+            "p10": 1861.81,
+            "p90": 2481.5
+          },
+          "B06": {
+            "mean": 3910.16,
+            "median": 3919.12,
+            "p10": 3407.44,
+            "p90": 4482.62
+          },
+          "B07": {
+            "mean": 4498.83,
+            "median": 4509.62,
+            "p10": 3888.38,
+            "p90": 5165.06
+          },
+          "B08": {
+            "mean": 4947.58,
+            "median": 5068.0,
+            "p10": 3596.0,
+            "p90": 5864.0
+          },
+          "B8A": {
+            "mean": 4654.41,
+            "median": 4699.94,
+            "p10": 3915.12,
+            "p90": 5242.25
+          },
+          "B11": {
+            "mean": 3109.11,
+            "median": 3093.31,
+            "p10": 2815.44,
+            "p90": 3417.0
+          },
+          "B12": {
+            "mean": 2287.99,
+            "median": 2280.12,
+            "p10": 1967.19,
+            "p90": 2654.19
+          }
+        },
+        "indices": {
+          "NDVI": 0.5159,
+          "NDMI": 0.2211,
+          "NDRE": 0.3616
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2B_MSIL2A_20250302T044659_R076_T45RUJ_20250302T065927",
+      "acquired_at": "2025-03-02T04:46:59.024000+00:00",
+      "cloud_cover_pct": 0.003477,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1509.61,
+            "median": 1470.0,
+            "p10": 1384.0,
+            "p90": 1754.0
+          },
+          "B03": {
+            "mean": 1729.26,
+            "median": 1696.0,
+            "p10": 1543.0,
+            "p90": 2010.0
+          },
+          "B04": {
+            "mean": 1574.58,
+            "median": 1470.0,
+            "p10": 1398.0,
+            "p90": 1924.0
+          },
+          "B05": {
+            "mean": 2085.11,
+            "median": 2045.38,
+            "p10": 1790.56,
+            "p90": 2350.0
+          },
+          "B06": {
+            "mean": 3739.4,
+            "median": 3730.25,
+            "p10": 3256.19,
+            "p90": 4296.38
+          },
+          "B07": {
+            "mean": 4483.58,
+            "median": 4490.56,
+            "p10": 3931.56,
+            "p90": 5165.5
+          },
+          "B08": {
+            "mean": 4758.32,
+            "median": 4808.0,
+            "p10": 3560.0,
+            "p90": 5887.0
+          },
+          "B8A": {
+            "mean": 4567.17,
+            "median": 4557.62,
+            "p10": 4048.12,
+            "p90": 5181.31
+          },
+          "B11": {
+            "mean": 3063.17,
+            "median": 3029.81,
+            "p10": 2792.25,
+            "p90": 3381.69
+          },
+          "B12": {
+            "mean": 2327.5,
+            "median": 2341.81,
+            "p10": 1984.88,
+            "p90": 2695.44
+          }
+        },
+        "indices": {
+          "NDVI": 0.4934,
+          "NDMI": 0.2091,
+          "NDRE": 0.3714
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2C_MSIL2A_20250307T044721_R076_T45RUJ_20250307T093911",
+      "acquired_at": "2025-03-07T04:47:21.025000+00:00",
+      "cloud_cover_pct": 0.005003,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1375.52,
+            "median": 1327.0,
+            "p10": 1233.0,
+            "p90": 1594.0
+          },
+          "B03": {
+            "mean": 1687.81,
+            "median": 1656.0,
+            "p10": 1493.0,
+            "p90": 2000.0
+          },
+          "B04": {
+            "mean": 1574.87,
+            "median": 1470.0,
+            "p10": 1375.0,
+            "p90": 1975.0
+          },
+          "B05": {
+            "mean": 2186.23,
+            "median": 2138.69,
+            "p10": 1851.69,
+            "p90": 2481.75
+          },
+          "B06": {
+            "mean": 3796.1,
+            "median": 3770.88,
+            "p10": 3317.69,
+            "p90": 4321.88
+          },
+          "B07": {
+            "mean": 4370.04,
+            "median": 4438.31,
+            "p10": 3763.38,
+            "p90": 4963.69
+          },
+          "B08": {
+            "mean": 4812.0,
+            "median": 4836.0,
+            "p10": 3689.0,
+            "p90": 6024.0
+          },
+          "B8A": {
+            "mean": 4531.86,
+            "median": 4593.56,
+            "p10": 3961.75,
+            "p90": 5104.56
+          },
+          "B11": {
+            "mean": 3125.42,
+            "median": 3128.88,
+            "p10": 2859.75,
+            "p90": 3428.06
+          },
+          "B12": {
+            "mean": 2350.07,
+            "median": 2339.5,
+            "p10": 2047.75,
+            "p90": 2674.88
+          }
+        },
+        "indices": {
+          "NDVI": 0.4987,
+          "NDMI": 0.2059,
+          "NDRE": 0.3477
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2B_MSIL2A_20250312T044659_R076_T45RUJ_20250312T073759",
+      "acquired_at": "2025-03-12T04:46:59.024000+00:00",
+      "cloud_cover_pct": 0.002147,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1468.48,
+            "median": 1412.0,
+            "p10": 1320.0,
+            "p90": 1728.0
+          },
+          "B03": {
+            "mean": 1711.42,
+            "median": 1723.0,
+            "p10": 1518.0,
+            "p90": 2007.0
+          },
+          "B04": {
+            "mean": 1637.42,
+            "median": 1565.0,
+            "p10": 1425.0,
+            "p90": 2082.0
+          },
+          "B05": {
+            "mean": 2142.29,
+            "median": 2168.88,
+            "p10": 1854.5,
+            "p90": 2402.94
+          },
+          "B06": {
+            "mean": 3593.36,
+            "median": 3570.0,
+            "p10": 3164.81,
+            "p90": 4147.56
+          },
+          "B07": {
+            "mean": 4276.6,
+            "median": 4366.75,
+            "p10": 3740.31,
+            "p90": 4719.81
+          },
+          "B08": {
+            "mean": 4537.35,
+            "median": 4512.0,
+            "p10": 3496.0,
+            "p90": 5432.0
+          },
+          "B8A": {
+            "mean": 4403.85,
+            "median": 4442.62,
+            "p10": 3847.88,
+            "p90": 4902.56
+          },
+          "B11": {
+            "mean": 3263.59,
+            "median": 3236.12,
+            "p10": 3010.56,
+            "p90": 3542.19
+          },
+          "B12": {
+            "mean": 2535.0,
+            "median": 2555.88,
+            "p10": 2243.25,
+            "p90": 2819.5
+          }
+        },
+        "indices": {
+          "NDVI": 0.4631,
+          "NDMI": 0.1579,
+          "NDRE": 0.3444
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2C_MSIL2A_20250317T044721_R076_T45RUJ_20250317T094104",
+      "acquired_at": "2025-03-17T04:47:21.025000+00:00",
+      "cloud_cover_pct": 41.493931,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1392.29,
+            "median": 1332.0,
+            "p10": 1224.0,
+            "p90": 1652.0
+          },
+          "B03": {
+            "mean": 1726.58,
+            "median": 1674.0,
+            "p10": 1520.0,
+            "p90": 2060.0
+          },
+          "B04": {
+            "mean": 1655.06,
+            "median": 1590.0,
+            "p10": 1439.0,
+            "p90": 2058.0
+          },
+          "B05": {
+            "mean": 2282.03,
+            "median": 2308.88,
+            "p10": 1995.0,
+            "p90": 2561.56
+          },
+          "B06": {
+            "mean": 3721.94,
+            "median": 3675.81,
+            "p10": 3387.12,
+            "p90": 4099.0
+          },
+          "B07": {
+            "mean": 4258.2,
+            "median": 4295.12,
+            "p10": 3767.56,
+            "p90": 4609.62
+          },
+          "B08": {
+            "mean": 4500.81,
+            "median": 4572.0,
+            "p10": 3653.0,
+            "p90": 5000.0
+          },
+          "B8A": {
+            "mean": 4404.14,
+            "median": 4444.62,
+            "p10": 4013.88,
+            "p90": 4697.88
+          },
+          "B11": {
+            "mean": 3388.02,
+            "median": 3372.06,
+            "p10": 3147.56,
+            "p90": 3642.75
+          },
+          "B12": {
+            "mean": 2557.88,
+            "median": 2547.25,
+            "p10": 2291.75,
+            "p90": 2816.12
+          }
+        },
+        "indices": {
+          "NDVI": 0.459,
+          "NDMI": 0.138,
+          "NDRE": 0.3176
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2B_MSIL2A_20250322T044659_R076_T45RUJ_20250322T070751",
+      "acquired_at": "2025-03-22T04:46:59.024000+00:00",
+      "cloud_cover_pct": 0.002608,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1612.03,
+            "median": 1564.0,
+            "p10": 1493.0,
+            "p90": 1807.0
+          },
+          "B03": {
+            "mean": 1811.68,
+            "median": 1774.0,
+            "p10": 1656.0,
+            "p90": 2016.0
+          },
+          "B04": {
+            "mean": 1703.84,
+            "median": 1677.0,
+            "p10": 1530.0,
+            "p90": 1994.0
+          },
+          "B05": {
+            "mean": 2185.44,
+            "median": 2254.19,
+            "p10": 1970.12,
+            "p90": 2387.88
+          },
+          "B06": {
+            "mean": 3507.59,
+            "median": 3502.81,
+            "p10": 3257.62,
+            "p90": 3828.31
+          },
+          "B07": {
+            "mean": 4102.96,
+            "median": 4132.25,
+            "p10": 3759.19,
+            "p90": 4338.62
+          },
+          "B08": {
+            "mean": 4280.1,
+            "median": 4372.0,
+            "p10": 3510.0,
+            "p90": 4619.0
+          },
+          "B8A": {
+            "mean": 4258.48,
+            "median": 4274.31,
+            "p10": 3918.69,
+            "p90": 4484.56
+          },
+          "B11": {
+            "mean": 3293.98,
+            "median": 3305.62,
+            "p10": 3040.62,
+            "p90": 3530.5
+          },
+          "B12": {
+            "mean": 2553.82,
+            "median": 2545.12,
+            "p10": 2267.0,
+            "p90": 2837.88
+          }
+        },
+        "indices": {
+          "NDVI": 0.4273,
+          "NDMI": 0.1276,
+          "NDRE": 0.3218
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2C_MSIL2A_20250327T044721_R076_T45RUJ_20250327T094313",
+      "acquired_at": "2025-03-27T04:47:21.025000+00:00",
+      "cloud_cover_pct": 0.002697,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1416.0,
+            "median": 1359.0,
+            "p10": 1264.0,
+            "p90": 1688.0
+          },
+          "B03": {
+            "mean": 1713.74,
+            "median": 1668.0,
+            "p10": 1491.0,
+            "p90": 2046.0
+          },
+          "B04": {
+            "mean": 1638.81,
+            "median": 1620.0,
+            "p10": 1402.0,
+            "p90": 2042.0
+          },
+          "B05": {
+            "mean": 2219.69,
+            "median": 2244.44,
+            "p10": 1922.0,
+            "p90": 2508.56
+          },
+          "B06": {
+            "mean": 3576.57,
+            "median": 3518.62,
+            "p10": 3279.44,
+            "p90": 3930.12
+          },
+          "B07": {
+            "mean": 4034.83,
+            "median": 4070.69,
+            "p10": 3726.75,
+            "p90": 4293.0
+          },
+          "B08": {
+            "mean": 4341.81,
+            "median": 4375.0,
+            "p10": 3609.0,
+            "p90": 4821.0
+          },
+          "B8A": {
+            "mean": 4213.68,
+            "median": 4234.44,
+            "p10": 3856.81,
+            "p90": 4514.94
+          },
+          "B11": {
+            "mean": 3348.47,
+            "median": 3340.88,
+            "p10": 3075.12,
+            "p90": 3618.0
+          },
+          "B12": {
+            "mean": 2575.48,
+            "median": 2560.56,
+            "p10": 2255.44,
+            "p90": 2899.94
+          }
+        },
+        "indices": {
+          "NDVI": 0.4484,
+          "NDMI": 0.1261,
+          "NDRE": 0.3106
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2A_MSIL2A_20250329T045231_R076_T45RUJ_20250329T100559",
+      "acquired_at": "2025-03-29T04:52:31.024000+00:00",
+      "cloud_cover_pct": 0.380603,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1566.84,
+            "median": 1476.0,
+            "p10": 1415.0,
+            "p90": 1821.0
+          },
+          "B03": {
+            "mean": 1849.45,
+            "median": 1819.0,
+            "p10": 1660.0,
+            "p90": 2126.0
+          },
+          "B04": {
+            "mean": 1787.74,
+            "median": 1706.0,
+            "p10": 1560.0,
+            "p90": 2186.0
+          },
+          "B05": {
+            "mean": 2279.9,
+            "median": 2313.69,
+            "p10": 2045.12,
+            "p90": 2533.56
+          },
+          "B06": {
+            "mean": 3535.33,
+            "median": 3548.62,
+            "p10": 3304.0,
+            "p90": 3792.88
+          },
+          "B07": {
+            "mean": 4045.72,
+            "median": 4047.94,
+            "p10": 3761.44,
+            "p90": 4333.38
+          },
+          "B08": {
+            "mean": 4390.13,
+            "median": 4420.0,
+            "p10": 3692.0,
+            "p90": 4904.0
+          },
+          "B8A": {
+            "mean": 4228.7,
+            "median": 4240.56,
+            "p10": 3981.62,
+            "p90": 4488.44
+          },
+          "B11": {
+            "mean": 3396.27,
+            "median": 3388.88,
+            "p10": 3184.88,
+            "p90": 3632.12
+          },
+          "B12": {
+            "mean": 2681.15,
+            "median": 2676.69,
+            "p10": 2395.0,
+            "p90": 2960.12
+          }
+        },
+        "indices": {
+          "NDVI": 0.4184,
+          "NDMI": 0.125,
+          "NDRE": 0.2997
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2B_MSIL2A_20250401T044659_R076_T45RUJ_20250401T065324",
+      "acquired_at": "2025-04-01T04:46:59.024000+00:00",
+      "cloud_cover_pct": 0.002259,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1585.32,
+            "median": 1544.0,
+            "p10": 1440.0,
+            "p90": 1831.0
+          },
+          "B03": {
+            "mean": 1818.39,
+            "median": 1778.0,
+            "p10": 1628.0,
+            "p90": 2052.0
+          },
+          "B04": {
+            "mean": 1745.87,
+            "median": 1679.0,
+            "p10": 1505.0,
+            "p90": 2180.0
+          },
+          "B05": {
+            "mean": 2211.66,
+            "median": 2249.81,
+            "p10": 1965.06,
+            "p90": 2488.62
+          },
+          "B06": {
+            "mean": 3480.98,
+            "median": 3423.19,
+            "p10": 3259.38,
+            "p90": 3791.56
+          },
+          "B07": {
+            "mean": 4024.78,
+            "median": 4031.5,
+            "p10": 3702.94,
+            "p90": 4288.25
+          },
+          "B08": {
+            "mean": 4319.29,
+            "median": 4348.0,
+            "p10": 3730.0,
+            "p90": 5028.0
+          },
+          "B8A": {
+            "mean": 4177.26,
+            "median": 4184.12,
+            "p10": 3882.69,
+            "p90": 4417.0
+          },
+          "B11": {
+            "mean": 3373.46,
+            "median": 3346.94,
+            "p10": 3117.56,
+            "p90": 3630.06
+          },
+          "B12": {
+            "mean": 2694.36,
+            "median": 2672.88,
+            "p10": 2363.0,
+            "p90": 3029.31
+          }
+        },
+        "indices": {
+          "NDVI": 0.4217,
+          "NDMI": 0.1207,
+          "NDRE": 0.3082
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2C_MSIL2A_20250406T044721_R076_T45RUJ_20250406T102258",
+      "acquired_at": "2025-04-06T04:47:21.025000+00:00",
+      "cloud_cover_pct": 0.028046,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1690.61,
+            "median": 1644.0,
+            "p10": 1592.0,
+            "p90": 1842.0
+          },
+          "B03": {
+            "mean": 1936.71,
+            "median": 1929.0,
+            "p10": 1810.0,
+            "p90": 2098.0
+          },
+          "B04": {
+            "mean": 1924.58,
+            "median": 1846.0,
+            "p10": 1766.0,
+            "p90": 2168.0
+          },
+          "B05": {
+            "mean": 2384.09,
+            "median": 2402.62,
+            "p10": 2206.38,
+            "p90": 2556.75
+          },
+          "B06": {
+            "mean": 3349.83,
+            "median": 3331.62,
+            "p10": 3218.62,
+            "p90": 3474.44
+          },
+          "B07": {
+            "mean": 3727.13,
+            "median": 3765.88,
+            "p10": 3522.88,
+            "p90": 3875.5
+          },
+          "B08": {
+            "mean": 3936.32,
+            "median": 3986.0,
+            "p10": 3588.0,
+            "p90": 4328.0
+          },
+          "B8A": {
+            "mean": 3919.83,
+            "median": 3962.81,
+            "p10": 3713.88,
+            "p90": 4053.38
+          },
+          "B11": {
+            "mean": 3383.61,
+            "median": 3391.5,
+            "p10": 3197.62,
+            "p90": 3574.69
+          },
+          "B12": {
+            "mean": 2687.64,
+            "median": 2690.44,
+            "p10": 2445.75,
+            "p90": 2930.12
+          }
+        },
+        "indices": {
+          "NDVI": 0.342,
+          "NDMI": 0.0744,
+          "NDRE": 0.2437
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2B_MSIL2A_20250411T044659_R076_T45RUJ_20250411T065126",
+      "acquired_at": "2025-04-11T04:46:59.024000+00:00",
+      "cloud_cover_pct": 4.357371,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1613.77,
+            "median": 1575.0,
+            "p10": 1478.0,
+            "p90": 1778.0
+          },
+          "B03": {
+            "mean": 1845.84,
+            "median": 1824.0,
+            "p10": 1652.0,
+            "p90": 2142.0
+          },
+          "B04": {
+            "mean": 1772.97,
+            "median": 1710.0,
+            "p10": 1505.0,
+            "p90": 2061.0
+          },
+          "B05": {
+            "mean": 2271.07,
+            "median": 2299.06,
+            "p10": 2046.19,
+            "p90": 2515.25
+          },
+          "B06": {
+            "mean": 3441.89,
+            "median": 3470.31,
+            "p10": 3300.38,
+            "p90": 3551.12
+          },
+          "B07": {
+            "mean": 4049.31,
+            "median": 4027.75,
+            "p10": 3822.62,
+            "p90": 4341.0
+          },
+          "B08": {
+            "mean": 4179.03,
+            "median": 4200.0,
+            "p10": 3698.0,
+            "p90": 4563.0
+          },
+          "B8A": {
+            "mean": 4249.54,
+            "median": 4237.56,
+            "p10": 4017.62,
+            "p90": 4553.69
+          },
+          "B11": {
+            "mean": 3324.64,
+            "median": 3332.62,
+            "p10": 3112.94,
+            "p90": 3557.69
+          },
+          "B12": {
+            "mean": 2561.18,
+            "median": 2570.19,
+            "p10": 2266.0,
+            "p90": 2850.25
+          }
+        },
+        "indices": {
+          "NDVI": 0.4037,
+          "NDMI": 0.1125,
+          "NDRE": 0.3034
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2C_MSIL2A_20250416T044721_R076_T45RUJ_20250416T094315",
+      "acquired_at": "2025-04-16T04:47:21.025000+00:00",
+      "cloud_cover_pct": 0.019297,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 2001.61,
+            "median": 1977.0,
+            "p10": 1914.0,
+            "p90": 2112.0
+          },
+          "B03": {
+            "mean": 2156.55,
+            "median": 2128.0,
+            "p10": 2052.0,
+            "p90": 2306.0
+          },
+          "B04": {
+            "mean": 2064.71,
+            "median": 2018.0,
+            "p10": 1882.0,
+            "p90": 2284.0
+          },
+          "B05": {
+            "mean": 2561.42,
+            "median": 2556.5,
+            "p10": 2379.06,
+            "p90": 2723.75
+          },
+          "B06": {
+            "mean": 3564.27,
+            "median": 3591.06,
+            "p10": 3463.81,
+            "p90": 3620.69
+          },
+          "B07": {
+            "mean": 3906.76,
+            "median": 3891.19,
+            "p10": 3752.75,
+            "p90": 4064.31
+          },
+          "B08": {
+            "mean": 4007.29,
+            "median": 4060.0,
+            "p10": 3770.0,
+            "p90": 4224.0
+          },
+          "B8A": {
+            "mean": 4161.27,
+            "median": 4151.69,
+            "p10": 4000.69,
+            "p90": 4330.62
+          },
+          "B11": {
+            "mean": 3552.58,
+            "median": 3536.12,
+            "p10": 3265.81,
+            "p90": 3838.5
+          },
+          "B12": {
+            "mean": 2774.84,
+            "median": 2796.88,
+            "p10": 2409.12,
+            "p90": 3077.25
+          }
+        },
+        "indices": {
+          "NDVI": 0.3201,
+          "NDMI": 0.0603,
+          "NDRE": 0.238
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2B_MSIL2A_20250421T044659_R076_T45RUJ_20250421T065233",
+      "acquired_at": "2025-04-21T04:46:59.024000+00:00",
+      "cloud_cover_pct": 0.019628,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1649.13,
+            "median": 1611.0,
+            "p10": 1506.0,
+            "p90": 1883.0
+          },
+          "B03": {
+            "mean": 1956.06,
+            "median": 1928.0,
+            "p10": 1791.0,
+            "p90": 2122.0
+          },
+          "B04": {
+            "mean": 1935.71,
+            "median": 1871.0,
+            "p10": 1725.0,
+            "p90": 2246.0
+          },
+          "B05": {
+            "mean": 2490.46,
+            "median": 2480.5,
+            "p10": 2340.69,
+            "p90": 2653.12
+          },
+          "B06": {
+            "mean": 3553.28,
+            "median": 3559.56,
+            "p10": 3444.75,
+            "p90": 3641.88
+          },
+          "B07": {
+            "mean": 4075.56,
+            "median": 4059.31,
+            "p10": 3874.06,
+            "p90": 4327.69
+          },
+          "B08": {
+            "mean": 4196.48,
+            "median": 4252.0,
+            "p10": 3806.0,
+            "p90": 4520.0
+          },
+          "B8A": {
+            "mean": 4340.64,
+            "median": 4319.38,
+            "p10": 4108.75,
+            "p90": 4639.81
+          },
+          "B11": {
+            "mean": 3592.9,
+            "median": 3592.31,
+            "p10": 3447.56,
+            "p90": 3731.25
+          },
+          "B12": {
+            "mean": 2803.0,
+            "median": 2802.19,
+            "p10": 2555.56,
+            "p90": 2975.62
+          }
+        },
+        "indices": {
+          "NDVI": 0.3681,
+          "NDMI": 0.0763,
+          "NDRE": 0.2704
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2C_MSIL2A_20250426T044721_R076_T45RUJ_20250426T093204",
+      "acquired_at": "2025-04-26T04:47:21.025000+00:00",
+      "cloud_cover_pct": 3.771441,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1724.81,
+            "median": 1702.0,
+            "p10": 1367.0,
+            "p90": 2062.0
+          },
+          "B03": {
+            "mean": 2127.35,
+            "median": 2116.0,
+            "p10": 1792.0,
+            "p90": 2530.0
+          },
+          "B04": {
+            "mean": 2275.45,
+            "median": 2256.0,
+            "p10": 1825.0,
+            "p90": 2897.0
+          },
+          "B05": {
+            "mean": 2762.3,
+            "median": 2784.56,
+            "p10": 2553.44,
+            "p90": 2976.0
+          },
+          "B06": {
+            "mean": 3595.53,
+            "median": 3546.56,
+            "p10": 3420.44,
+            "p90": 3869.88
+          },
+          "B07": {
+            "mean": 3920.35,
+            "median": 3853.81,
+            "p10": 3633.06,
+            "p90": 4325.06
+          },
+          "B08": {
+            "mean": 4141.74,
+            "median": 4129.0,
+            "p10": 3668.0,
+            "p90": 4636.0
+          },
+          "B8A": {
+            "mean": 4122.91,
+            "median": 4093.88,
+            "p10": 3816.5,
+            "p90": 4546.81
+          },
+          "B11": {
+            "mean": 3897.28,
+            "median": 3872.12,
+            "p10": 3703.06,
+            "p90": 4129.25
+          },
+          "B12": {
+            "mean": 3195.07,
+            "median": 3204.06,
+            "p10": 2834.38,
+            "p90": 3589.19
+          }
+        },
+        "indices": {
+          "NDVI": 0.2914,
+          "NDMI": 0.0284,
+          "NDRE": 0.1967
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2A_MSIL2A_20250508T045231_R076_T45RUJ_20250508T072516",
+      "acquired_at": "2025-05-08T04:52:31.024000+00:00",
+      "cloud_cover_pct": 0.127292,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1981.32,
+            "median": 1896.0,
+            "p10": 1753.0,
+            "p90": 2288.0
+          },
+          "B03": {
+            "mean": 2363.9,
+            "median": 2289.0,
+            "p10": 2111.0,
+            "p90": 2620.0
+          },
+          "B04": {
+            "mean": 2630.84,
+            "median": 2686.0,
+            "p10": 2302.0,
+            "p90": 2987.0
+          },
+          "B05": {
+            "mean": 3083.14,
+            "median": 3104.06,
+            "p10": 2917.06,
+            "p90": 3245.81
+          },
+          "B06": {
+            "mean": 3721.85,
+            "median": 3740.81,
+            "p10": 3567.75,
+            "p90": 3822.31
+          },
+          "B07": {
+            "mean": 3987.78,
+            "median": 3963.5,
+            "p10": 3834.69,
+            "p90": 4149.94
+          },
+          "B08": {
+            "mean": 4011.29,
+            "median": 3951.0,
+            "p10": 3840.0,
+            "p90": 4280.0
+          },
+          "B8A": {
+            "mean": 4257.1,
+            "median": 4233.81,
+            "p10": 4146.06,
+            "p90": 4401.88
+          },
+          "B11": {
+            "mean": 4353.42,
+            "median": 4341.25,
+            "p10": 4122.25,
+            "p90": 4614.94
+          },
+          "B12": {
+            "mean": 3695.93,
+            "median": 3700.81,
+            "p10": 3404.06,
+            "p90": 3950.06
+          }
+        },
+        "indices": {
+          "NDVI": 0.209,
+          "NDMI": -0.0409,
+          "NDRE": 0.1601
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2B_MSIL2A_20250511T044659_R076_T45RUJ_20250511T071600",
+      "acquired_at": "2025-05-11T04:46:59.024000+00:00",
+      "cloud_cover_pct": 32.572848,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 2185.45,
+            "median": 2154.0,
+            "p10": 2016.0,
+            "p90": 2350.0
+          },
+          "B03": {
+            "mean": 2444.97,
+            "median": 2394.0,
+            "p10": 2278.0,
+            "p90": 2660.0
+          },
+          "B04": {
+            "mean": 2644.84,
+            "median": 2710.0,
+            "p10": 2392.0,
+            "p90": 2896.0
+          },
+          "B05": {
+            "mean": 2992.07,
+            "median": 2991.94,
+            "p10": 2846.44,
+            "p90": 3093.06
+          },
+          "B06": {
+            "mean": 3619.69,
+            "median": 3623.38,
+            "p10": 3523.38,
+            "p90": 3725.62
+          },
+          "B07": {
+            "mean": 3963.5,
+            "median": 3976.81,
+            "p10": 3831.44,
+            "p90": 4078.5
+          },
+          "B08": {
+            "mean": 3948.0,
+            "median": 3898.0,
+            "p10": 3776.0,
+            "p90": 4260.0
+          },
+          "B8A": {
+            "mean": 4221.13,
+            "median": 4194.31,
+            "p10": 4126.25,
+            "p90": 4316.12
+          },
+          "B11": {
+            "mean": 4320.61,
+            "median": 4297.62,
+            "p10": 4075.69,
+            "p90": 4585.06
+          },
+          "B12": {
+            "mean": 3779.29,
+            "median": 3821.06,
+            "p10": 3437.19,
+            "p90": 4085.19
+          }
+        },
+        "indices": {
+          "NDVI": 0.1982,
+          "NDMI": -0.0449,
+          "NDRE": 0.1704
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2B_MSIL2A_20250521T044659_R076_T45RUJ_20250521T065008",
+      "acquired_at": "2025-05-21T04:46:59.024000+00:00",
+      "cloud_cover_pct": 19.247097,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 2280.9,
+            "median": 2280.0,
+            "p10": 2210.0,
+            "p90": 2362.0
+          },
+          "B03": {
+            "mean": 2519.68,
+            "median": 2520.0,
+            "p10": 2422.0,
+            "p90": 2620.0
+          },
+          "B04": {
+            "mean": 2660.26,
+            "median": 2650.0,
+            "p10": 2404.0,
+            "p90": 2968.0
+          },
+          "B05": {
+            "mean": 3034.91,
+            "median": 3001.0,
+            "p10": 2873.31,
+            "p90": 3212.44
+          },
+          "B06": {
+            "mean": 3778.44,
+            "median": 3775.19,
+            "p10": 3681.69,
+            "p90": 3888.81
+          },
+          "B07": {
+            "mean": 4196.97,
+            "median": 4179.0,
+            "p10": 4092.38,
+            "p90": 4336.19
+          },
+          "B08": {
+            "mean": 4155.35,
+            "median": 4152.0,
+            "p10": 4062.0,
+            "p90": 4300.0
+          },
+          "B8A": {
+            "mean": 4429.17,
+            "median": 4441.5,
+            "p10": 4267.12,
+            "p90": 4514.5
+          },
+          "B11": {
+            "mean": 4247.49,
+            "median": 4232.62,
+            "p10": 3928.25,
+            "p90": 4558.81
+          },
+          "B12": {
+            "mean": 3563.25,
+            "median": 3588.88,
+            "p10": 3265.44,
+            "p90": 3836.44
+          }
+        },
+        "indices": {
+          "NDVI": 0.2203,
+          "NDMI": -0.0103,
+          "NDRE": 0.187
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2B_MSIL2A_20250531T044659_R076_T45RUJ_20250531T071320",
+      "acquired_at": "2025-05-31T04:46:59.024000+00:00",
+      "cloud_cover_pct": 50.889671,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 2416.42,
+            "median": 2444.0,
+            "p10": 2275.0,
+            "p90": 2553.0
+          },
+          "B03": {
+            "mean": 2660.77,
+            "median": 2638.0,
+            "p10": 2476.0,
+            "p90": 2842.0
+          },
+          "B04": {
+            "mean": 2809.23,
+            "median": 2728.0,
+            "p10": 2372.0,
+            "p90": 3348.0
+          },
+          "B05": {
+            "mean": 3133.76,
+            "median": 3149.12,
+            "p10": 2911.0,
+            "p90": 3366.12
+          },
+          "B06": {
+            "mean": 3979.03,
+            "median": 3961.69,
+            "p10": 3831.56,
+            "p90": 4135.75
+          },
+          "B07": {
+            "mean": 4496.64,
+            "median": 4493.31,
+            "p10": 4296.12,
+            "p90": 4725.44
+          },
+          "B08": {
+            "mean": 4843.35,
+            "median": 4796.0,
+            "p10": 4544.0,
+            "p90": 5196.0
+          },
+          "B8A": {
+            "mean": 5316.32,
+            "median": 5333.38,
+            "p10": 5036.06,
+            "p90": 5610.62
+          },
+          "B11": {
+            "mean": 4529.04,
+            "median": 4578.44,
+            "p10": 4144.12,
+            "p90": 4958.62
+          },
+          "B12": {
+            "mean": 3688.64,
+            "median": 3711.25,
+            "p10": 3276.44,
+            "p90": 4116.5
+          }
+        },
+        "indices": {
+          "NDVI": 0.2673,
+          "NDMI": 0.034,
+          "NDRE": 0.2581
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2B_MSIL2A_20250610T044659_R076_T45RUJ_20250610T070750",
+      "acquired_at": "2025-06-10T04:46:59.024000+00:00",
+      "cloud_cover_pct": 0.651106,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 2041.87,
+            "median": 2048.0,
+            "p10": 1894.0,
+            "p90": 2186.0
+          },
+          "B03": {
+            "mean": 2241.55,
+            "median": 2230.0,
+            "p10": 2082.0,
+            "p90": 2440.0
+          },
+          "B04": {
+            "mean": 2249.61,
+            "median": 2278.0,
+            "p10": 1892.0,
+            "p90": 2474.0
+          },
+          "B05": {
+            "mean": 2685.34,
+            "median": 2687.5,
+            "p10": 2556.62,
+            "p90": 2850.31
+          },
+          "B06": {
+            "mean": 3540.48,
+            "median": 3451.25,
+            "p10": 3202.0,
+            "p90": 3870.88
+          },
+          "B07": {
+            "mean": 3997.72,
+            "median": 3934.0,
+            "p10": 3531.94,
+            "p90": 4477.75
+          },
+          "B08": {
+            "mean": 3889.1,
+            "median": 3874.0,
+            "p10": 3132.0,
+            "p90": 4520.0
+          },
+          "B8A": {
+            "mean": 4175.5,
+            "median": 4113.12,
+            "p10": 3696.88,
+            "p90": 4674.69
+          },
+          "B11": {
+            "mean": 3782.86,
+            "median": 3786.38,
+            "p10": 3645.69,
+            "p90": 3918.94
+          },
+          "B12": {
+            "mean": 3227.62,
+            "median": 3238.94,
+            "p10": 2879.88,
+            "p90": 3567.25
+          }
+        },
+        "indices": {
+          "NDVI": 0.2618,
+          "NDMI": 0.0089,
+          "NDRE": 0.2148
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2C_MSIL2A_20250615T044721_R076_T45RUJ_20250615T074204",
+      "acquired_at": "2025-06-15T04:47:21.025000+00:00",
+      "cloud_cover_pct": 84.707206,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1725.97,
+            "median": 1658.0,
+            "p10": 1477.0,
+            "p90": 2098.0
+          },
+          "B03": {
+            "mean": 2136.52,
+            "median": 2094.0,
+            "p10": 1921.0,
+            "p90": 2434.0
+          },
+          "B04": {
+            "mean": 2176.23,
+            "median": 2242.0,
+            "p10": 1716.0,
+            "p90": 2504.0
+          },
+          "B05": {
+            "mean": 2721.85,
+            "median": 2703.44,
+            "p10": 2559.75,
+            "p90": 2899.25
+          },
+          "B06": {
+            "mean": 3843.63,
+            "median": 3689.19,
+            "p10": 3292.38,
+            "p90": 4487.88
+          },
+          "B07": {
+            "mean": 4232.12,
+            "median": 4221.25,
+            "p10": 3542.0,
+            "p90": 5065.5
+          },
+          "B08": {
+            "mean": 4334.19,
+            "median": 4284.0,
+            "p10": 3214.0,
+            "p90": 5608.0
+          },
+          "B8A": {
+            "mean": 4687.43,
+            "median": 4677.19,
+            "p10": 3927.06,
+            "p90": 5651.19
+          },
+          "B11": {
+            "mean": 4030.58,
+            "median": 4019.25,
+            "p10": 3918.0,
+            "p90": 4168.81
+          },
+          "B12": {
+            "mean": 3196.3,
+            "median": 3230.62,
+            "p10": 2923.88,
+            "p90": 3448.12
+          }
+        },
+        "indices": {
+          "NDVI": 0.3192,
+          "NDMI": 0.0253,
+          "NDRE": 0.2596
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2B_MSIL2A_20250809T044659_R076_T45RUJ_20250809T071145",
+      "acquired_at": "2025-08-09T04:46:59.024000+00:00",
+      "cloud_cover_pct": 82.499546,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1720.16,
+            "median": 1647.0,
+            "p10": 1588.0,
+            "p90": 2006.0
+          },
+          "B03": {
+            "mean": 1974.87,
+            "median": 1918.0,
+            "p10": 1879.0,
+            "p90": 2122.0
+          },
+          "B04": {
+            "mean": 1669.13,
+            "median": 1572.0,
+            "p10": 1483.0,
+            "p90": 1965.0
+          },
+          "B05": {
+            "mean": 2351.15,
+            "median": 2362.81,
+            "p10": 2218.5,
+            "p90": 2468.56
+          },
+          "B06": {
+            "mean": 4427.79,
+            "median": 4447.81,
+            "p10": 4023.44,
+            "p90": 4843.88
+          },
+          "B07": {
+            "mean": 5349.65,
+            "median": 5396.94,
+            "p10": 4720.12,
+            "p90": 6060.25
+          },
+          "B08": {
+            "mean": 5323.48,
+            "median": 5388.0,
+            "p10": 4440.0,
+            "p90": 6128.0
+          },
+          "B8A": {
+            "mean": 5624.23,
+            "median": 5623.19,
+            "p10": 4939.06,
+            "p90": 6373.75
+          },
+          "B11": {
+            "mean": 3443.01,
+            "median": 3450.19,
+            "p10": 3321.5,
+            "p90": 3517.38
+          },
+          "B12": {
+            "mean": 2434.04,
+            "median": 2444.06,
+            "p10": 2207.44,
+            "p90": 2649.31
+          }
+        },
+        "indices": {
+          "NDVI": 0.5166,
+          "NDMI": 0.2099,
+          "NDRE": 0.4071
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2B_MSIL2A_20250819T044659_R076_T45RUJ_20250819T070626",
+      "acquired_at": "2025-08-19T04:46:59.024000+00:00",
+      "cloud_cover_pct": 48.940152,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1659.71,
+            "median": 1597.0,
+            "p10": 1471.0,
+            "p90": 1974.0
+          },
+          "B03": {
+            "mean": 1914.16,
+            "median": 1894.0,
+            "p10": 1656.0,
+            "p90": 2168.0
+          },
+          "B04": {
+            "mean": 1693.58,
+            "median": 1692.0,
+            "p10": 1386.0,
+            "p90": 2011.0
+          },
+          "B05": {
+            "mean": 2221.38,
+            "median": 2279.62,
+            "p10": 1836.94,
+            "p90": 2436.44
+          },
+          "B06": {
+            "mean": 3637.43,
+            "median": 3722.44,
+            "p10": 3096.25,
+            "p90": 4118.94
+          },
+          "B07": {
+            "mean": 4190.39,
+            "median": 4260.19,
+            "p10": 3660.88,
+            "p90": 4715.44
+          },
+          "B08": {
+            "mean": 4178.39,
+            "median": 4045.0,
+            "p10": 3608.0,
+            "p90": 4780.0
+          },
+          "B8A": {
+            "mean": 4264.61,
+            "median": 4386.12,
+            "p10": 3631.69,
+            "p90": 4819.06
+          },
+          "B11": {
+            "mean": 2940.65,
+            "median": 3020.5,
+            "p10": 2435.88,
+            "p90": 3322.44
+          },
+          "B12": {
+            "mean": 2243.19,
+            "median": 2355.25,
+            "p10": 1806.38,
+            "p90": 2579.62
+          }
+        },
+        "indices": {
+          "NDVI": 0.4228,
+          "NDMI": 0.174,
+          "NDRE": 0.3151
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2C_MSIL2A_20250903T044721_R076_T45RUJ_20250903T093217",
+      "acquired_at": "2025-09-03T04:47:21.025000+00:00",
+      "cloud_cover_pct": 30.442435,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1525.16,
+            "median": 1476.0,
+            "p10": 1342.0,
+            "p90": 1736.0
+          },
+          "B03": {
+            "mean": 1889.26,
+            "median": 1868.0,
+            "p10": 1722.0,
+            "p90": 2090.0
+          },
+          "B04": {
+            "mean": 1666.32,
+            "median": 1672.0,
+            "p10": 1424.0,
+            "p90": 1908.0
+          },
+          "B05": {
+            "mean": 2421.73,
+            "median": 2428.19,
+            "p10": 2319.19,
+            "p90": 2529.25
+          },
+          "B06": {
+            "mean": 4116.89,
+            "median": 4104.19,
+            "p10": 3808.88,
+            "p90": 4396.69
+          },
+          "B07": {
+            "mean": 4586.59,
+            "median": 4547.25,
+            "p10": 4150.94,
+            "p90": 4994.25
+          },
+          "B08": {
+            "mean": 4637.39,
+            "median": 4560.0,
+            "p10": 4086.0,
+            "p90": 5320.0
+          },
+          "B8A": {
+            "mean": 4869.31,
+            "median": 4894.12,
+            "p10": 4353.5,
+            "p90": 5289.31
+          },
+          "B11": {
+            "mean": 3395.27,
+            "median": 3392.5,
+            "p10": 3291.0,
+            "p90": 3512.31
+          },
+          "B12": {
+            "mean": 2456.23,
+            "median": 2418.38,
+            "p10": 2319.38,
+            "p90": 2714.88
+          }
+        },
+        "indices": {
+          "NDVI": 0.4679,
+          "NDMI": 0.1517,
+          "NDRE": 0.3345
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2C_MSIL2A_20251013T044751_R076_T45RUJ_20251013T092621",
+      "acquired_at": "2025-10-13T04:47:51.025000+00:00",
+      "cloud_cover_pct": 0.026967,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1626.84,
+            "median": 1606.0,
+            "p10": 1521.0,
+            "p90": 1722.0
+          },
+          "B03": {
+            "mean": 1915.13,
+            "median": 1920.0,
+            "p10": 1778.0,
+            "p90": 2028.0
+          },
+          "B04": {
+            "mean": 1915.71,
+            "median": 1940.0,
+            "p10": 1776.0,
+            "p90": 2014.0
+          },
+          "B05": {
+            "mean": 2326.42,
+            "median": 2318.56,
+            "p10": 2193.94,
+            "p90": 2459.88
+          },
+          "B06": {
+            "mean": 2913.95,
+            "median": 2809.12,
+            "p10": 2544.69,
+            "p90": 3632.25
+          },
+          "B07": {
+            "mean": 3096.32,
+            "median": 2961.69,
+            "p10": 2674.12,
+            "p90": 3897.44
+          },
+          "B08": {
+            "mean": 2941.0,
+            "median": 2742.0,
+            "p10": 2642.0,
+            "p90": 3618.0
+          },
+          "B8A": {
+            "mean": 3233.39,
+            "median": 3116.56,
+            "p10": 2773.56,
+            "p90": 4006.25
+          },
+          "B11": {
+            "mean": 3048.02,
+            "median": 3058.12,
+            "p10": 2883.75,
+            "p90": 3172.38
+          },
+          "B12": {
+            "mean": 2471.43,
+            "median": 2461.31,
+            "p10": 2346.62,
+            "p90": 2613.88
+          }
+        },
+        "indices": {
+          "NDVI": 0.2059,
+          "NDMI": -0.0223,
+          "NDRE": 0.1595
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2A_MSIL2A_20251025T045241_R076_T45RUJ_20251025T075715",
+      "acquired_at": "2025-10-25T04:52:41.024000+00:00",
+      "cloud_cover_pct": 5.670907,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 2210.19,
+            "median": 2204.0,
+            "p10": 2168.0,
+            "p90": 2250.0
+          },
+          "B03": {
+            "mean": 2290.26,
+            "median": 2298.0,
+            "p10": 2232.0,
+            "p90": 2332.0
+          },
+          "B04": {
+            "mean": 2245.48,
+            "median": 2248.0,
+            "p10": 2170.0,
+            "p90": 2308.0
+          },
+          "B05": {
+            "mean": 2516.48,
+            "median": 2521.69,
+            "p10": 2466.25,
+            "p90": 2549.81
+          },
+          "B06": {
+            "mean": 2965.17,
+            "median": 2952.31,
+            "p10": 2843.62,
+            "p90": 3184.69
+          },
+          "B07": {
+            "mean": 3126.52,
+            "median": 3068.38,
+            "p10": 2952.12,
+            "p90": 3479.38
+          },
+          "B08": {
+            "mean": 2921.61,
+            "median": 2840.0,
+            "p10": 2758.0,
+            "p90": 3176.0
+          },
+          "B8A": {
+            "mean": 3230.09,
+            "median": 3192.25,
+            "p10": 3049.0,
+            "p90": 3553.31
+          },
+          "B11": {
+            "mean": 3035.54,
+            "median": 3033.31,
+            "p10": 2989.38,
+            "p90": 3093.19
+          },
+          "B12": {
+            "mean": 2639.77,
+            "median": 2663.19,
+            "p10": 2539.19,
+            "p90": 2725.56
+          }
+        },
+        "indices": {
+          "NDVI": 0.1297,
+          "NDMI": -0.0202,
+          "NDRE": 0.1234
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2B_MSIL2A_20251107T044909_R076_T45RUJ_20251107T070503",
+      "acquired_at": "2025-11-07T04:49:09.024000+00:00",
+      "cloud_cover_pct": 0.018796,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1728.61,
+            "median": 1736.0,
+            "p10": 1640.0,
+            "p90": 1792.0
+          },
+          "B03": {
+            "mean": 1886.77,
+            "median": 1908.0,
+            "p10": 1776.0,
+            "p90": 1982.0
+          },
+          "B04": {
+            "mean": 1890.39,
+            "median": 1907.0,
+            "p10": 1762.0,
+            "p90": 2024.0
+          },
+          "B05": {
+            "mean": 2199.12,
+            "median": 2210.0,
+            "p10": 2121.62,
+            "p90": 2285.88
+          },
+          "B06": {
+            "mean": 2695.83,
+            "median": 2694.69,
+            "p10": 2403.62,
+            "p90": 3074.75
+          },
+          "B07": {
+            "mean": 2906.09,
+            "median": 2854.75,
+            "p10": 2529.81,
+            "p90": 3386.75
+          },
+          "B08": {
+            "mean": 2750.16,
+            "median": 2709.0,
+            "p10": 2403.0,
+            "p90": 3282.0
+          },
+          "B8A": {
+            "mean": 2995.09,
+            "median": 2948.81,
+            "p10": 2648.88,
+            "p90": 3527.62
+          },
+          "B11": {
+            "mean": 2875.33,
+            "median": 2861.88,
+            "p10": 2773.56,
+            "p90": 2978.25
+          },
+          "B12": {
+            "mean": 2473.63,
+            "median": 2470.56,
+            "p10": 2394.0,
+            "p90": 2552.38
+          }
+        },
+        "indices": {
+          "NDVI": 0.1818,
+          "NDMI": -0.0254,
+          "NDRE": 0.1507
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2C_MSIL2A_20251112T045051_R076_T45RUJ_20251112T083114",
+      "acquired_at": "2025-11-12T04:50:51.025000+00:00",
+      "cloud_cover_pct": 0.041032,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1894.52,
+            "median": 1874.0,
+            "p10": 1825.0,
+            "p90": 1997.0
+          },
+          "B03": {
+            "mean": 2105.19,
+            "median": 2116.0,
+            "p10": 1991.0,
+            "p90": 2190.0
+          },
+          "B04": {
+            "mean": 2088.45,
+            "median": 2098.0,
+            "p10": 1932.0,
+            "p90": 2246.0
+          },
+          "B05": {
+            "mean": 2455.77,
+            "median": 2465.38,
+            "p10": 2349.62,
+            "p90": 2552.56
+          },
+          "B06": {
+            "mean": 3041.08,
+            "median": 3058.75,
+            "p10": 2770.12,
+            "p90": 3299.19
+          },
+          "B07": {
+            "mean": 3178.64,
+            "median": 3181.81,
+            "p10": 2896.31,
+            "p90": 3464.5
+          },
+          "B08": {
+            "mean": 3136.97,
+            "median": 3080.0,
+            "p10": 2825.0,
+            "p90": 3512.0
+          },
+          "B8A": {
+            "mean": 3296.79,
+            "median": 3275.12,
+            "p10": 2980.19,
+            "p90": 3615.44
+          },
+          "B11": {
+            "mean": 3074.25,
+            "median": 3058.38,
+            "p10": 2992.25,
+            "p90": 3185.19
+          },
+          "B12": {
+            "mean": 2547.78,
+            "median": 2559.06,
+            "p10": 2454.94,
+            "p90": 2631.38
+          }
+        },
+        "indices": {
+          "NDVI": 0.1991,
+          "NDMI": 0.0084,
+          "NDRE": 0.1451
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2A_MSIL2A_20251114T045231_R076_T45RUJ_20251114T071709",
+      "acquired_at": "2025-11-14T04:52:31.024000+00:00",
+      "cloud_cover_pct": 0.093732,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 2018.97,
+            "median": 2002.0,
+            "p10": 1932.0,
+            "p90": 2114.0
+          },
+          "B03": {
+            "mean": 2193.81,
+            "median": 2190.0,
+            "p10": 2104.0,
+            "p90": 2274.0
+          },
+          "B04": {
+            "mean": 2135.16,
+            "median": 2136.0,
+            "p10": 2022.0,
+            "p90": 2252.0
+          },
+          "B05": {
+            "mean": 2483.46,
+            "median": 2486.94,
+            "p10": 2410.19,
+            "p90": 2555.69
+          },
+          "B06": {
+            "mean": 3043.61,
+            "median": 3080.81,
+            "p10": 2832.69,
+            "p90": 3250.75
+          },
+          "B07": {
+            "mean": 3237.88,
+            "median": 3240.88,
+            "p10": 2984.81,
+            "p90": 3459.62
+          },
+          "B08": {
+            "mean": 3138.58,
+            "median": 3099.0,
+            "p10": 2836.0,
+            "p90": 3491.0
+          },
+          "B8A": {
+            "mean": 3337.76,
+            "median": 3322.12,
+            "p10": 3079.69,
+            "p90": 3704.38
+          },
+          "B11": {
+            "mean": 3005.34,
+            "median": 2998.75,
+            "p10": 2957.12,
+            "p90": 3049.31
+          },
+          "B12": {
+            "mean": 2440.98,
+            "median": 2427.38,
+            "p10": 2377.31,
+            "p90": 2536.31
+          }
+        },
+        "indices": {
+          "NDVI": 0.189,
+          "NDMI": 0.0203,
+          "NDRE": 0.1458
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2B_MSIL2A_20251117T044959_R076_T45RUJ_20251117T065411",
+      "acquired_at": "2025-11-17T04:49:59.024000+00:00",
+      "cloud_cover_pct": 0.144757,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1931.35,
+            "median": 1924.0,
+            "p10": 1886.0,
+            "p90": 1988.0
+          },
+          "B03": {
+            "mean": 2087.23,
+            "median": 2082.0,
+            "p10": 2028.0,
+            "p90": 2128.0
+          },
+          "B04": {
+            "mean": 2034.39,
+            "median": 2032.0,
+            "p10": 1955.0,
+            "p90": 2126.0
+          },
+          "B05": {
+            "mean": 2424.86,
+            "median": 2426.69,
+            "p10": 2352.62,
+            "p90": 2484.81
+          },
+          "B06": {
+            "mean": 3090.53,
+            "median": 3105.75,
+            "p10": 2905.5,
+            "p90": 3251.69
+          },
+          "B07": {
+            "mean": 3328.87,
+            "median": 3314.0,
+            "p10": 3115.06,
+            "p90": 3515.06
+          },
+          "B08": {
+            "mean": 3225.0,
+            "median": 3178.0,
+            "p10": 3006.0,
+            "p90": 3529.0
+          },
+          "B8A": {
+            "mean": 3413.52,
+            "median": 3399.88,
+            "p10": 3184.81,
+            "p90": 3612.94
+          },
+          "B11": {
+            "mean": 3012.51,
+            "median": 3015.44,
+            "p10": 2956.44,
+            "p90": 3058.69
+          },
+          "B12": {
+            "mean": 2462.37,
+            "median": 2451.69,
+            "p10": 2397.56,
+            "p90": 2540.56
+          }
+        },
+        "indices": {
+          "NDVI": 0.2253,
+          "NDMI": 0.0331,
+          "NDRE": 0.1686
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2C_MSIL2A_20251122T045131_R076_T45RUJ_20251122T083010",
+      "acquired_at": "2025-11-22T04:51:31.025000+00:00",
+      "cloud_cover_pct": 0.632403,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1844.23,
+            "median": 1848.0,
+            "p10": 1761.0,
+            "p90": 1922.0
+          },
+          "B03": {
+            "mean": 2103.42,
+            "median": 2120.0,
+            "p10": 2052.0,
+            "p90": 2168.0
+          },
+          "B04": {
+            "mean": 1939.03,
+            "median": 1924.0,
+            "p10": 1852.0,
+            "p90": 2028.0
+          },
+          "B05": {
+            "mean": 2515.04,
+            "median": 2529.44,
+            "p10": 2416.38,
+            "p90": 2583.44
+          },
+          "B06": {
+            "mean": 3567.76,
+            "median": 3500.81,
+            "p10": 3330.69,
+            "p90": 3984.31
+          },
+          "B07": {
+            "mean": 3761.57,
+            "median": 3678.5,
+            "p10": 3463.06,
+            "p90": 4270.56
+          },
+          "B08": {
+            "mean": 3714.55,
+            "median": 3676.0,
+            "p10": 3332.0,
+            "p90": 4072.0
+          },
+          "B8A": {
+            "mean": 3896.32,
+            "median": 3827.69,
+            "p10": 3595.69,
+            "p90": 4315.62
+          },
+          "B11": {
+            "mean": 3129.44,
+            "median": 3145.06,
+            "p10": 2998.31,
+            "p90": 3238.12
+          },
+          "B12": {
+            "mean": 2350.09,
+            "median": 2380.62,
+            "p10": 2234.81,
+            "p90": 2480.44
+          }
+        },
+        "indices": {
+          "NDVI": 0.3116,
+          "NDMI": 0.0835,
+          "NDRE": 0.2142
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2B_MSIL2A_20251127T045029_R076_T45RUJ_20251127T065028",
+      "acquired_at": "2025-11-27T04:50:29.024000+00:00",
+      "cloud_cover_pct": 48.173407,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1735.58,
+            "median": 1710.0,
+            "p10": 1660.0,
+            "p90": 1860.0
+          },
+          "B03": {
+            "mean": 1944.32,
+            "median": 1949.0,
+            "p10": 1852.0,
+            "p90": 2064.0
+          },
+          "B04": {
+            "mean": 1752.52,
+            "median": 1714.0,
+            "p10": 1637.0,
+            "p90": 1975.0
+          },
+          "B05": {
+            "mean": 2309.59,
+            "median": 2336.44,
+            "p10": 2197.38,
+            "p90": 2385.94
+          },
+          "B06": {
+            "mean": 3627.59,
+            "median": 3560.44,
+            "p10": 3225.56,
+            "p90": 4119.94
+          },
+          "B07": {
+            "mean": 3990.74,
+            "median": 3883.5,
+            "p10": 3558.75,
+            "p90": 4700.5
+          },
+          "B08": {
+            "mean": 4009.35,
+            "median": 4046.0,
+            "p10": 3454.0,
+            "p90": 4576.0
+          },
+          "B8A": {
+            "mean": 4089.47,
+            "median": 4049.69,
+            "p10": 3668.0,
+            "p90": 4684.94
+          },
+          "B11": {
+            "mean": 2989.33,
+            "median": 2998.19,
+            "p10": 2859.0,
+            "p90": 3115.5
+          },
+          "B12": {
+            "mean": 2276.53,
+            "median": 2264.25,
+            "p10": 2080.94,
+            "p90": 2456.75
+          }
+        },
+        "indices": {
+          "NDVI": 0.3865,
+          "NDMI": 0.1411,
+          "NDRE": 0.2759
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2C_MSIL2A_20251202T045151_R076_T45RUJ_20251202T082114",
+      "acquired_at": "2025-12-02T04:51:51.025000+00:00",
+      "cloud_cover_pct": 0.047744,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1491.29,
+            "median": 1472.0,
+            "p10": 1400.0,
+            "p90": 1632.0
+          },
+          "B03": {
+            "mean": 1809.19,
+            "median": 1808.0,
+            "p10": 1692.0,
+            "p90": 1900.0
+          },
+          "B04": {
+            "mean": 1600.16,
+            "median": 1522.0,
+            "p10": 1458.0,
+            "p90": 1832.0
+          },
+          "B05": {
+            "mean": 2336.09,
+            "median": 2357.81,
+            "p10": 2214.81,
+            "p90": 2411.62
+          },
+          "B06": {
+            "mean": 3977.57,
+            "median": 3913.0,
+            "p10": 3431.88,
+            "p90": 4571.0
+          },
+          "B07": {
+            "mean": 4274.18,
+            "median": 4222.69,
+            "p10": 3628.56,
+            "p90": 5066.06
+          },
+          "B08": {
+            "mean": 4511.32,
+            "median": 4661.0,
+            "p10": 3464.0,
+            "p90": 5233.0
+          },
+          "B8A": {
+            "mean": 4400.35,
+            "median": 4357.56,
+            "p10": 3870.44,
+            "p90": 5067.94
+          },
+          "B11": {
+            "mean": 2986.26,
+            "median": 2989.31,
+            "p10": 2796.44,
+            "p90": 3136.44
+          },
+          "B12": {
+            "mean": 2150.87,
+            "median": 2175.81,
+            "p10": 1939.62,
+            "p90": 2338.25
+          }
+        },
+        "indices": {
+          "NDVI": 0.4677,
+          "NDMI": 0.1959,
+          "NDRE": 0.3031
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2A_MSIL2A_20251204T045241_R076_T45RUJ_20251204T073813",
+      "acquired_at": "2025-12-04T04:52:41.024000+00:00",
+      "cloud_cover_pct": 0.011208,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1540.1,
+            "median": 1510.0,
+            "p10": 1407.0,
+            "p90": 1672.0
+          },
+          "B03": {
+            "mean": 1843.45,
+            "median": 1844.0,
+            "p10": 1716.0,
+            "p90": 1938.0
+          },
+          "B04": {
+            "mean": 1629.74,
+            "median": 1558.0,
+            "p10": 1476.0,
+            "p90": 1864.0
+          },
+          "B05": {
+            "mean": 2244.67,
+            "median": 2277.38,
+            "p10": 2102.81,
+            "p90": 2339.06
+          },
+          "B06": {
+            "mean": 3885.88,
+            "median": 3826.5,
+            "p10": 3322.94,
+            "p90": 4523.0
+          },
+          "B07": {
+            "mean": 4256.93,
+            "median": 4161.5,
+            "p10": 3619.0,
+            "p90": 5013.19
+          },
+          "B08": {
+            "mean": 4400.45,
+            "median": 4544.0,
+            "p10": 3413.0,
+            "p90": 5188.0
+          },
+          "B8A": {
+            "mean": 4356.95,
+            "median": 4256.75,
+            "p10": 3740.94,
+            "p90": 5204.0
+          },
+          "B11": {
+            "mean": 2939.35,
+            "median": 2944.81,
+            "p10": 2822.12,
+            "p90": 3027.06
+          },
+          "B12": {
+            "mean": 2138.52,
+            "median": 2136.94,
+            "p10": 1966.56,
+            "p90": 2306.94
+          }
+        },
+        "indices": {
+          "NDVI": 0.4497,
+          "NDMI": 0.1905,
+          "NDRE": 0.3157
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2B_MSIL2A_20251207T045109_R076_T45RUJ_20251207T064854",
+      "acquired_at": "2025-12-07T04:51:09.024000+00:00",
+      "cloud_cover_pct": 25.111175,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1639.35,
+            "median": 1640.0,
+            "p10": 1558.0,
+            "p90": 1778.0
+          },
+          "B03": {
+            "mean": 1893.77,
+            "median": 1880.0,
+            "p10": 1780.0,
+            "p90": 2040.0
+          },
+          "B04": {
+            "mean": 1744.55,
+            "median": 1692.0,
+            "p10": 1612.0,
+            "p90": 1924.0
+          },
+          "B05": {
+            "mean": 2229.67,
+            "median": 2245.88,
+            "p10": 2113.19,
+            "p90": 2327.19
+          },
+          "B06": {
+            "mean": 3793.63,
+            "median": 3769.94,
+            "p10": 3328.75,
+            "p90": 4262.12
+          },
+          "B07": {
+            "mean": 4277.38,
+            "median": 4207.75,
+            "p10": 3652.19,
+            "p90": 4974.31
+          },
+          "B08": {
+            "mean": 4415.0,
+            "median": 4536.0,
+            "p10": 3535.0,
+            "p90": 5065.0
+          },
+          "B8A": {
+            "mean": 4335.91,
+            "median": 4280.38,
+            "p10": 3805.06,
+            "p90": 4941.69
+          },
+          "B11": {
+            "mean": 2929.51,
+            "median": 2939.19,
+            "p10": 2834.19,
+            "p90": 3011.19
+          },
+          "B12": {
+            "mean": 2209.4,
+            "median": 2230.38,
+            "p10": 2015.31,
+            "p90": 2383.0
+          }
+        },
+        "indices": {
+          "NDVI": 0.4265,
+          "NDMI": 0.1961,
+          "NDRE": 0.3179
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2C_MSIL2A_20251212T045221_R076_T45RUJ_20251212T081316",
+      "acquired_at": "2025-12-12T04:52:21.024000+00:00",
+      "cloud_cover_pct": 1.649467,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1826.84,
+            "median": 1786.0,
+            "p10": 1716.0,
+            "p90": 1976.0
+          },
+          "B03": {
+            "mean": 2135.23,
+            "median": 2142.0,
+            "p10": 2038.0,
+            "p90": 2226.0
+          },
+          "B04": {
+            "mean": 1998.0,
+            "median": 1952.0,
+            "p10": 1898.0,
+            "p90": 2178.0
+          },
+          "B05": {
+            "mean": 2599.02,
+            "median": 2611.5,
+            "p10": 2521.75,
+            "p90": 2650.69
+          },
+          "B06": {
+            "mean": 3977.07,
+            "median": 3984.75,
+            "p10": 3413.25,
+            "p90": 4446.25
+          },
+          "B07": {
+            "mean": 4307.38,
+            "median": 4301.62,
+            "p10": 3728.94,
+            "p90": 4950.62
+          },
+          "B08": {
+            "mean": 4562.03,
+            "median": 4704.0,
+            "p10": 3644.0,
+            "p90": 5220.0
+          },
+          "B8A": {
+            "mean": 4453.85,
+            "median": 4445.0,
+            "p10": 3852.12,
+            "p90": 5081.88
+          },
+          "B11": {
+            "mean": 3062.36,
+            "median": 3059.75,
+            "p10": 2977.06,
+            "p90": 3145.06
+          },
+          "B12": {
+            "mean": 2171.67,
+            "median": 2175.38,
+            "p10": 1949.88,
+            "p90": 2383.12
+          }
+        },
+        "indices": {
+          "NDVI": 0.3845,
+          "NDMI": 0.1911,
+          "NDRE": 0.2601
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2C_MSIL2A_20260101T045221_R076_T45RUJ_20260101T082811",
+      "acquired_at": "2026-01-01T04:52:21.025000+00:00",
+      "cloud_cover_pct": 2.082817,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 2477.23,
+            "median": 2480.0,
+            "p10": 2438.0,
+            "p90": 2518.0
+          },
+          "B03": {
+            "mean": 2634.26,
+            "median": 2622.0,
+            "p10": 2596.0,
+            "p90": 2684.0
+          },
+          "B04": {
+            "mean": 2485.1,
+            "median": 2462.0,
+            "p10": 2432.0,
+            "p90": 2594.0
+          },
+          "B05": {
+            "mean": 2934.41,
+            "median": 2934.38,
+            "p10": 2914.44,
+            "p90": 2951.62
+          },
+          "B06": {
+            "mean": 3747.28,
+            "median": 3745.62,
+            "p10": 3549.69,
+            "p90": 3931.12
+          },
+          "B07": {
+            "mean": 3923.17,
+            "median": 3908.69,
+            "p10": 3723.12,
+            "p90": 4135.56
+          },
+          "B08": {
+            "mean": 4167.35,
+            "median": 4240.0,
+            "p10": 3730.0,
+            "p90": 4444.0
+          },
+          "B8A": {
+            "mean": 4062.31,
+            "median": 4043.94,
+            "p10": 3832.94,
+            "p90": 4316.31
+          },
+          "B11": {
+            "mean": 2977.38,
+            "median": 2983.12,
+            "p10": 2849.06,
+            "p90": 3081.31
+          },
+          "B12": {
+            "mean": 2256.81,
+            "median": 2268.19,
+            "p10": 2046.75,
+            "p90": 2434.81
+          }
+        },
+        "indices": {
+          "NDVI": 0.2517,
+          "NDMI": 0.1656,
+          "NDRE": 0.1606
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2B_MSIL2A_20260106T045109_R076_T45RUJ_20260106T083404",
+      "acquired_at": "2026-01-06T04:51:09.024000+00:00",
+      "cloud_cover_pct": 0.156612,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1482.9,
+            "median": 1455.0,
+            "p10": 1352.0,
+            "p90": 1710.0
+          },
+          "B03": {
+            "mean": 1781.42,
+            "median": 1750.0,
+            "p10": 1670.0,
+            "p90": 1942.0
+          },
+          "B04": {
+            "mean": 1700.06,
+            "median": 1644.0,
+            "p10": 1558.0,
+            "p90": 1929.0
+          },
+          "B05": {
+            "mean": 2270.53,
+            "median": 2283.81,
+            "p10": 2160.19,
+            "p90": 2361.44
+          },
+          "B06": {
+            "mean": 3652.93,
+            "median": 3629.56,
+            "p10": 3210.88,
+            "p90": 4157.81
+          },
+          "B07": {
+            "mean": 4032.64,
+            "median": 4040.81,
+            "p10": 3521.06,
+            "p90": 4587.75
+          },
+          "B08": {
+            "mean": 4317.0,
+            "median": 4472.0,
+            "p10": 3322.0,
+            "p90": 4904.0
+          },
+          "B8A": {
+            "mean": 4176.94,
+            "median": 4140.75,
+            "p10": 3723.88,
+            "p90": 4710.31
+          },
+          "B11": {
+            "mean": 2900.31,
+            "median": 2909.12,
+            "p10": 2731.12,
+            "p90": 3055.38
+          },
+          "B12": {
+            "mean": 2184.59,
+            "median": 2209.12,
+            "p10": 1930.94,
+            "p90": 2435.25
+          }
+        },
+        "indices": {
+          "NDVI": 0.4291,
+          "NDMI": 0.1911,
+          "NDRE": 0.2935
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2C_MSIL2A_20260111T045151_R076_T45RUJ_20260111T081312",
+      "acquired_at": "2026-01-11T04:51:51.024000+00:00",
+      "cloud_cover_pct": 12.632775,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1748.06,
+            "median": 1746.0,
+            "p10": 1648.0,
+            "p90": 1872.0
+          },
+          "B03": {
+            "mean": 1995.45,
+            "median": 1977.0,
+            "p10": 1846.0,
+            "p90": 2108.0
+          },
+          "B04": {
+            "mean": 1835.58,
+            "median": 1769.0,
+            "p10": 1678.0,
+            "p90": 2100.0
+          },
+          "B05": {
+            "mean": 2496.87,
+            "median": 2520.94,
+            "p10": 2347.12,
+            "p90": 2589.0
+          },
+          "B06": {
+            "mean": 3803.94,
+            "median": 3827.31,
+            "p10": 3308.94,
+            "p90": 4222.62
+          },
+          "B07": {
+            "mean": 4072.95,
+            "median": 4114.31,
+            "p10": 3472.06,
+            "p90": 4629.44
+          },
+          "B08": {
+            "mean": 4445.13,
+            "median": 4672.0,
+            "p10": 3342.0,
+            "p90": 5184.0
+          },
+          "B8A": {
+            "mean": 4264.02,
+            "median": 4273.25,
+            "p10": 3656.19,
+            "p90": 4819.19
+          },
+          "B11": {
+            "mean": 2947.85,
+            "median": 2928.94,
+            "p10": 2762.0,
+            "p90": 3147.69
+          },
+          "B12": {
+            "mean": 2120.07,
+            "median": 2093.94,
+            "p10": 1846.0,
+            "p90": 2374.88
+          }
+        },
+        "indices": {
+          "NDVI": 0.4076,
+          "NDMI": 0.1957,
+          "NDRE": 0.2587
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2B_MSIL2A_20260116T045039_R076_T45RUJ_20260116T074038",
+      "acquired_at": "2026-01-16T04:50:39.024000+00:00",
+      "cloud_cover_pct": 0.026174,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 2108.71,
+            "median": 2088.0,
+            "p10": 2052.0,
+            "p90": 2212.0
+          },
+          "B03": {
+            "mean": 2176.0,
+            "median": 2158.0,
+            "p10": 2102.0,
+            "p90": 2278.0
+          },
+          "B04": {
+            "mean": 1985.61,
+            "median": 1932.0,
+            "p10": 1886.0,
+            "p90": 2164.0
+          },
+          "B05": {
+            "mean": 2398.38,
+            "median": 2399.94,
+            "p10": 2315.06,
+            "p90": 2478.56
+          },
+          "B06": {
+            "mean": 3532.2,
+            "median": 3574.94,
+            "p10": 3196.75,
+            "p90": 3838.56
+          },
+          "B07": {
+            "mean": 3890.07,
+            "median": 3885.56,
+            "p10": 3445.19,
+            "p90": 4300.5
+          },
+          "B08": {
+            "mean": 4143.65,
+            "median": 4240.0,
+            "p10": 3274.0,
+            "p90": 4692.0
+          },
+          "B8A": {
+            "mean": 3999.36,
+            "median": 4026.12,
+            "p10": 3534.81,
+            "p90": 4406.38
+          },
+          "B11": {
+            "mean": 2813.55,
+            "median": 2802.19,
+            "p10": 2636.44,
+            "p90": 2996.75
+          },
+          "B12": {
+            "mean": 2155.96,
+            "median": 2149.56,
+            "p10": 1884.75,
+            "p90": 2415.0
+          }
+        },
+        "indices": {
+          "NDVI": 0.3469,
+          "NDMI": 0.1867,
+          "NDRE": 0.2485
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2C_MSIL2A_20260121T045121_R076_T45RUJ_20260121T083909",
+      "acquired_at": "2026-01-21T04:51:21.025000+00:00",
+      "cloud_cover_pct": 0.021168,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 2109.61,
+            "median": 2102.0,
+            "p10": 2042.0,
+            "p90": 2192.0
+          },
+          "B03": {
+            "mean": 2228.06,
+            "median": 2212.0,
+            "p10": 2150.0,
+            "p90": 2338.0
+          },
+          "B04": {
+            "mean": 2020.77,
+            "median": 1970.0,
+            "p10": 1932.0,
+            "p90": 2224.0
+          },
+          "B05": {
+            "mean": 2545.29,
+            "median": 2542.56,
+            "p10": 2451.31,
+            "p90": 2637.38
+          },
+          "B06": {
+            "mean": 3676.77,
+            "median": 3697.75,
+            "p10": 3380.12,
+            "p90": 3958.44
+          },
+          "B07": {
+            "mean": 3930.81,
+            "median": 3974.94,
+            "p10": 3539.31,
+            "p90": 4247.0
+          },
+          "B08": {
+            "mean": 4258.29,
+            "median": 4436.0,
+            "p10": 3464.0,
+            "p90": 4720.0
+          },
+          "B8A": {
+            "mean": 4122.87,
+            "median": 4133.5,
+            "p10": 3722.88,
+            "p90": 4487.19
+          },
+          "B11": {
+            "mean": 2884.7,
+            "median": 2865.25,
+            "p10": 2669.69,
+            "p90": 3063.62
+          },
+          "B12": {
+            "mean": 2136.92,
+            "median": 2085.62,
+            "p10": 1881.12,
+            "p90": 2412.25
+          }
+        },
+        "indices": {
+          "NDVI": 0.3524,
+          "NDMI": 0.1891,
+          "NDRE": 0.2352
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2B_MSIL2A_20260126T044959_R076_T45RUJ_20260126T083358",
+      "acquired_at": "2026-01-26T04:49:59.024000+00:00",
+      "cloud_cover_pct": 0.226851,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 2330.13,
+            "median": 2316.0,
+            "p10": 2282.0,
+            "p90": 2386.0
+          },
+          "B03": {
+            "mean": 2358.0,
+            "median": 2346.0,
+            "p10": 2320.0,
+            "p90": 2406.0
+          },
+          "B04": {
+            "mean": 2139.61,
+            "median": 2108.0,
+            "p10": 2066.0,
+            "p90": 2266.0
+          },
+          "B05": {
+            "mean": 2548.91,
+            "median": 2543.06,
+            "p10": 2491.19,
+            "p90": 2608.5
+          },
+          "B06": {
+            "mean": 3660.96,
+            "median": 3690.69,
+            "p10": 3438.31,
+            "p90": 3842.06
+          },
+          "B07": {
+            "mean": 4047.74,
+            "median": 4074.44,
+            "p10": 3724.81,
+            "p90": 4319.62
+          },
+          "B08": {
+            "mean": 4217.87,
+            "median": 4344.0,
+            "p10": 3604.0,
+            "p90": 4616.0
+          },
+          "B8A": {
+            "mean": 4161.91,
+            "median": 4209.94,
+            "p10": 3871.19,
+            "p90": 4440.31
+          },
+          "B11": {
+            "mean": 2850.51,
+            "median": 2838.69,
+            "p10": 2661.5,
+            "p90": 3014.5
+          },
+          "B12": {
+            "mean": 2192.63,
+            "median": 2202.69,
+            "p10": 1906.25,
+            "p90": 2491.12
+          }
+        },
+        "indices": {
+          "NDVI": 0.3241,
+          "NDMI": 0.1912,
+          "NDRE": 0.2395
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2B_MSIL2A_20260205T044859_R076_T45RUJ_20260205T100340",
+      "acquired_at": "2026-02-05T04:48:59.024000+00:00",
+      "cloud_cover_pct": 0.219422,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1750.87,
+            "median": 1748.0,
+            "p10": 1643.0,
+            "p90": 1848.0
+          },
+          "B03": {
+            "mean": 1969.03,
+            "median": 1973.0,
+            "p10": 1880.0,
+            "p90": 2047.0
+          },
+          "B04": {
+            "mean": 1915.0,
+            "median": 1935.0,
+            "p10": 1731.0,
+            "p90": 2046.0
+          },
+          "B05": {
+            "mean": 2337.82,
+            "median": 2353.19,
+            "p10": 2253.19,
+            "p90": 2415.56
+          },
+          "B06": {
+            "mean": 3209.76,
+            "median": 3221.06,
+            "p10": 2780.62,
+            "p90": 3717.69
+          },
+          "B07": {
+            "mean": 3516.06,
+            "median": 3397.44,
+            "p10": 2926.75,
+            "p90": 4222.94
+          },
+          "B08": {
+            "mean": 3613.19,
+            "median": 3391.0,
+            "p10": 2903.0,
+            "p90": 4820.0
+          },
+          "B8A": {
+            "mean": 3617.03,
+            "median": 3551.88,
+            "p10": 3055.69,
+            "p90": 4198.88
+          },
+          "B11": {
+            "mean": 3005.9,
+            "median": 3025.19,
+            "p10": 2778.0,
+            "p90": 3183.19
+          },
+          "B12": {
+            "mean": 2474.12,
+            "median": 2492.44,
+            "p10": 2302.94,
+            "p90": 2634.88
+          }
+        },
+        "indices": {
+          "NDVI": 0.296,
+          "NDMI": 0.0825,
+          "NDRE": 0.2112
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2A_MSIL2A_20260205T045901_R076_T45RUJ_20260205T093809",
+      "acquired_at": "2026-02-05T04:59:01.024000+00:00",
+      "cloud_cover_pct": 0.21909,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1727.84,
+            "median": 1734.0,
+            "p10": 1610.0,
+            "p90": 1812.0
+          },
+          "B03": {
+            "mean": 2012.87,
+            "median": 2021.0,
+            "p10": 1917.0,
+            "p90": 2100.0
+          },
+          "B04": {
+            "mean": 1948.68,
+            "median": 1969.0,
+            "p10": 1761.0,
+            "p90": 2079.0
+          },
+          "B05": {
+            "mean": 2410.04,
+            "median": 2434.62,
+            "p10": 2317.56,
+            "p90": 2483.5
+          },
+          "B06": {
+            "mean": 3309.44,
+            "median": 3217.75,
+            "p10": 2821.88,
+            "p90": 3865.75
+          },
+          "B07": {
+            "mean": 3566.68,
+            "median": 3503.19,
+            "p10": 3001.19,
+            "p90": 4225.0
+          },
+          "B08": {
+            "mean": 3661.32,
+            "median": 3476.0,
+            "p10": 2985.0,
+            "p90": 4753.0
+          },
+          "B8A": {
+            "mean": 3711.32,
+            "median": 3634.25,
+            "p10": 3113.12,
+            "p90": 4361.25
+          },
+          "B11": {
+            "mean": 3051.84,
+            "median": 3058.94,
+            "p10": 2857.31,
+            "p90": 3251.88
+          },
+          "B12": {
+            "mean": 2442.32,
+            "median": 2463.25,
+            "p10": 2290.62,
+            "p90": 2569.06
+          }
+        },
+        "indices": {
+          "NDVI": 0.2951,
+          "NDMI": 0.0824,
+          "NDRE": 0.2087
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2C_MSIL2A_20260210T044931_R076_T45RUJ_20260210T075109",
+      "acquired_at": "2026-02-10T04:49:31.024000+00:00",
+      "cloud_cover_pct": 0.002044,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1652.32,
+            "median": 1650.0,
+            "p10": 1529.0,
+            "p90": 1748.0
+          },
+          "B03": {
+            "mean": 1905.55,
+            "median": 1903.0,
+            "p10": 1790.0,
+            "p90": 2020.0
+          },
+          "B04": {
+            "mean": 1874.06,
+            "median": 1904.0,
+            "p10": 1620.0,
+            "p90": 2065.0
+          },
+          "B05": {
+            "mean": 2340.51,
+            "median": 2348.44,
+            "p10": 2214.38,
+            "p90": 2475.19
+          },
+          "B06": {
+            "mean": 3223.73,
+            "median": 3159.56,
+            "p10": 2692.94,
+            "p90": 3785.38
+          },
+          "B07": {
+            "mean": 3446.5,
+            "median": 3377.81,
+            "p10": 2846.56,
+            "p90": 4129.88
+          },
+          "B08": {
+            "mean": 3628.42,
+            "median": 3491.0,
+            "p10": 2809.0,
+            "p90": 4606.0
+          },
+          "B8A": {
+            "mean": 3606.97,
+            "median": 3538.94,
+            "p10": 3007.0,
+            "p90": 4229.88
+          },
+          "B11": {
+            "mean": 3084.69,
+            "median": 3084.5,
+            "p10": 2921.94,
+            "p90": 3292.5
+          },
+          "B12": {
+            "mean": 2486.47,
+            "median": 2487.0,
+            "p10": 2343.88,
+            "p90": 2638.44
+          }
+        },
+        "indices": {
+          "NDVI": 0.3069,
+          "NDMI": 0.0713,
+          "NDRE": 0.2091
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2B_MSIL2A_20260215T044759_R076_T45RUJ_20260215T100159",
+      "acquired_at": "2026-02-15T04:47:59.024000+00:00",
+      "cloud_cover_pct": 0.004635,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1581.55,
+            "median": 1578.0,
+            "p10": 1430.0,
+            "p90": 1713.0
+          },
+          "B03": {
+            "mean": 1790.32,
+            "median": 1752.0,
+            "p10": 1662.0,
+            "p90": 1934.0
+          },
+          "B04": {
+            "mean": 1798.61,
+            "median": 1842.0,
+            "p10": 1516.0,
+            "p90": 2065.0
+          },
+          "B05": {
+            "mean": 2201.02,
+            "median": 2184.38,
+            "p10": 2112.31,
+            "p90": 2307.06
+          },
+          "B06": {
+            "mean": 3081.54,
+            "median": 3088.81,
+            "p10": 2505.44,
+            "p90": 3611.5
+          },
+          "B07": {
+            "mean": 3382.44,
+            "median": 3329.19,
+            "p10": 2652.44,
+            "p90": 4153.19
+          },
+          "B08": {
+            "mean": 3485.68,
+            "median": 3322.0,
+            "p10": 2482.0,
+            "p90": 4628.0
+          },
+          "B8A": {
+            "mean": 3500.42,
+            "median": 3534.56,
+            "p10": 2811.19,
+            "p90": 4151.56
+          },
+          "B11": {
+            "mean": 2944.76,
+            "median": 2871.5,
+            "p10": 2757.81,
+            "p90": 3228.69
+          },
+          "B12": {
+            "mean": 2406.04,
+            "median": 2360.31,
+            "p10": 2220.44,
+            "p90": 2628.81
+          }
+        },
+        "indices": {
+          "NDVI": 0.3028,
+          "NDMI": 0.0705,
+          "NDRE": 0.2228
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2A_MSIL2A_20260215T045901_R076_T45RUJ_20260215T091908",
+      "acquired_at": "2026-02-15T04:59:01.024000+00:00",
+      "cloud_cover_pct": 0.00984,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1498.55,
+            "median": 1486.0,
+            "p10": 1364.0,
+            "p90": 1640.0
+          },
+          "B03": {
+            "mean": 1775.42,
+            "median": 1745.0,
+            "p10": 1657.0,
+            "p90": 1897.0
+          },
+          "B04": {
+            "mean": 1787.19,
+            "median": 1815.0,
+            "p10": 1500.0,
+            "p90": 2052.0
+          },
+          "B05": {
+            "mean": 2220.77,
+            "median": 2212.38,
+            "p10": 2104.62,
+            "p90": 2369.31
+          },
+          "B06": {
+            "mean": 3070.56,
+            "median": 3029.25,
+            "p10": 2480.38,
+            "p90": 3671.75
+          },
+          "B07": {
+            "mean": 3345.33,
+            "median": 3305.44,
+            "p10": 2712.75,
+            "p90": 4001.44
+          },
+          "B08": {
+            "mean": 3438.1,
+            "median": 3295.0,
+            "p10": 2471.0,
+            "p90": 4611.0
+          },
+          "B8A": {
+            "mean": 3499.59,
+            "median": 3418.25,
+            "p10": 2797.5,
+            "p90": 4238.69
+          },
+          "B11": {
+            "mean": 2953.34,
+            "median": 2892.88,
+            "p10": 2750.31,
+            "p90": 3241.19
+          },
+          "B12": {
+            "mean": 2371.54,
+            "median": 2322.56,
+            "p10": 2185.69,
+            "p90": 2591.0
+          }
+        },
+        "indices": {
+          "NDVI": 0.299,
+          "NDMI": 0.062,
+          "NDRE": 0.2178
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2C_MSIL2A_20260220T044831_R076_T45RUJ_20260220T080413",
+      "acquired_at": "2026-02-20T04:48:31.025000+00:00",
+      "cloud_cover_pct": 4.234923,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1494.52,
+            "median": 1505.0,
+            "p10": 1376.0,
+            "p90": 1608.0
+          },
+          "B03": {
+            "mean": 1813.19,
+            "median": 1793.0,
+            "p10": 1717.0,
+            "p90": 1935.0
+          },
+          "B04": {
+            "mean": 1788.35,
+            "median": 1819.0,
+            "p10": 1551.0,
+            "p90": 2016.0
+          },
+          "B05": {
+            "mean": 2289.46,
+            "median": 2290.94,
+            "p10": 2160.81,
+            "p90": 2387.62
+          },
+          "B06": {
+            "mean": 3242.23,
+            "median": 3234.62,
+            "p10": 2685.25,
+            "p90": 3773.94
+          },
+          "B07": {
+            "mean": 3498.31,
+            "median": 3521.12,
+            "p10": 2813.31,
+            "p90": 4167.38
+          },
+          "B08": {
+            "mean": 3640.19,
+            "median": 3362.0,
+            "p10": 2707.0,
+            "p90": 4789.0
+          },
+          "B8A": {
+            "mean": 3667.06,
+            "median": 3679.44,
+            "p10": 2964.0,
+            "p90": 4290.19
+          },
+          "B11": {
+            "mean": 3221.85,
+            "median": 3179.0,
+            "p10": 3058.81,
+            "p90": 3454.81
+          },
+          "B12": {
+            "mean": 2550.71,
+            "median": 2531.69,
+            "p10": 2412.25,
+            "p90": 2690.31
+          }
+        },
+        "indices": {
+          "NDVI": 0.3252,
+          "NDMI": 0.0482,
+          "NDRE": 0.2268
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2B_MSIL2A_20260225T044659_R076_T45RUJ_20260225T100251",
+      "acquired_at": "2026-02-25T04:46:59.024000+00:00",
+      "cloud_cover_pct": 0.013606,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1683.32,
+            "median": 1676.0,
+            "p10": 1604.0,
+            "p90": 1786.0
+          },
+          "B03": {
+            "mean": 1898.71,
+            "median": 1868.0,
+            "p10": 1831.0,
+            "p90": 1975.0
+          },
+          "B04": {
+            "mean": 1835.65,
+            "median": 1833.0,
+            "p10": 1651.0,
+            "p90": 1975.0
+          },
+          "B05": {
+            "mean": 2299.44,
+            "median": 2301.12,
+            "p10": 2171.69,
+            "p90": 2438.44
+          },
+          "B06": {
+            "mean": 3263.6,
+            "median": 3189.0,
+            "p10": 2725.12,
+            "p90": 3793.5
+          },
+          "B07": {
+            "mean": 3635.72,
+            "median": 3545.19,
+            "p10": 3001.94,
+            "p90": 4313.56
+          },
+          "B08": {
+            "mean": 3692.42,
+            "median": 3286.0,
+            "p10": 2850.0,
+            "p90": 5085.0
+          },
+          "B8A": {
+            "mean": 3748.65,
+            "median": 3673.88,
+            "p10": 3039.62,
+            "p90": 4466.88
+          },
+          "B11": {
+            "mean": 3169.76,
+            "median": 3145.88,
+            "p10": 2934.31,
+            "p90": 3422.94
+          },
+          "B12": {
+            "mean": 2555.79,
+            "median": 2530.44,
+            "p10": 2377.12,
+            "p90": 2769.62
+          }
+        },
+        "indices": {
+          "NDVI": 0.3207,
+          "NDMI": 0.0641,
+          "NDRE": 0.2345
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2A_MSIL2A_20260225T045951_R076_T45RUJ_20260225T074119",
+      "acquired_at": "2026-02-25T04:59:51.024000+00:00",
+      "cloud_cover_pct": 0.014363,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1552.32,
+            "median": 1533.0,
+            "p10": 1439.0,
+            "p90": 1685.0
+          },
+          "B03": {
+            "mean": 1807.06,
+            "median": 1787.0,
+            "p10": 1717.0,
+            "p90": 1925.0
+          },
+          "B04": {
+            "mean": 1792.1,
+            "median": 1777.0,
+            "p10": 1567.0,
+            "p90": 2008.0
+          },
+          "B05": {
+            "mean": 2254.34,
+            "median": 2263.31,
+            "p10": 2131.56,
+            "p90": 2383.19
+          },
+          "B06": {
+            "mean": 3201.69,
+            "median": 3180.12,
+            "p10": 2634.62,
+            "p90": 3762.62
+          },
+          "B07": {
+            "mean": 3521.16,
+            "median": 3450.75,
+            "p10": 2837.69,
+            "p90": 4230.75
+          },
+          "B08": {
+            "mean": 3617.0,
+            "median": 3166.0,
+            "p10": 2818.0,
+            "p90": 4940.0
+          },
+          "B8A": {
+            "mean": 3669.69,
+            "median": 3659.69,
+            "p10": 2985.44,
+            "p90": 4488.19
+          },
+          "B11": {
+            "mean": 3117.42,
+            "median": 3127.75,
+            "p10": 2889.25,
+            "p90": 3353.38
+          },
+          "B12": {
+            "mean": 2469.72,
+            "median": 2451.12,
+            "p10": 2316.81,
+            "p90": 2661.69
+          }
+        },
+        "indices": {
+          "NDVI": 0.3193,
+          "NDMI": 0.0595,
+          "NDRE": 0.233
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2C_MSIL2A_20260302T044721_R076_T45RUJ_20260302T094009",
+      "acquired_at": "2026-03-02T04:47:21.025000+00:00",
+      "cloud_cover_pct": 0.00149,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1530.84,
+            "median": 1516.0,
+            "p10": 1350.0,
+            "p90": 1684.0
+          },
+          "B03": {
+            "mean": 1867.97,
+            "median": 1834.0,
+            "p10": 1732.0,
+            "p90": 2024.0
+          },
+          "B04": {
+            "mean": 1854.06,
+            "median": 1889.0,
+            "p10": 1500.0,
+            "p90": 2144.0
+          },
+          "B05": {
+            "mean": 2384.01,
+            "median": 2370.62,
+            "p10": 2319.31,
+            "p90": 2460.81
+          },
+          "B06": {
+            "mean": 3497.6,
+            "median": 3457.38,
+            "p10": 2940.56,
+            "p90": 4128.69
+          },
+          "B07": {
+            "mean": 3773.03,
+            "median": 3764.88,
+            "p10": 3172.06,
+            "p90": 4388.38
+          },
+          "B08": {
+            "mean": 4024.81,
+            "median": 3589.0,
+            "p10": 3080.0,
+            "p90": 5348.0
+          },
+          "B8A": {
+            "mean": 3924.72,
+            "median": 3881.75,
+            "p10": 3281.5,
+            "p90": 4613.56
+          },
+          "B11": {
+            "mean": 3338.51,
+            "median": 3325.44,
+            "p10": 3287.5,
+            "p90": 3444.94
+          },
+          "B12": {
+            "mean": 2669.53,
+            "median": 2663.56,
+            "p10": 2572.38,
+            "p90": 2800.5
+          }
+        },
+        "indices": {
+          "NDVI": 0.3546,
+          "NDMI": 0.0811,
+          "NDRE": 0.24
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2B_MSIL2A_20260307T044659_R076_T45RUJ_20260307T084534",
+      "acquired_at": "2026-03-07T04:46:59.024000+00:00",
+      "cloud_cover_pct": 21.671288,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 2301.45,
+            "median": 2294.0,
+            "p10": 2261.0,
+            "p90": 2338.0
+          },
+          "B03": {
+            "mean": 2355.71,
+            "median": 2356.0,
+            "p10": 2324.0,
+            "p90": 2394.0
+          },
+          "B04": {
+            "mean": 2244.77,
+            "median": 2260.0,
+            "p10": 2141.0,
+            "p90": 2328.0
+          },
+          "B05": {
+            "mean": 2542.55,
+            "median": 2544.31,
+            "p10": 2500.0,
+            "p90": 2580.5
+          },
+          "B06": {
+            "mean": 3267.03,
+            "median": 3253.56,
+            "p10": 3116.62,
+            "p90": 3433.0
+          },
+          "B07": {
+            "mean": 3620.84,
+            "median": 3592.94,
+            "p10": 3409.06,
+            "p90": 3869.94
+          },
+          "B08": {
+            "mean": 3628.9,
+            "median": 3500.0,
+            "p10": 3302.0,
+            "p90": 4120.0
+          },
+          "B8A": {
+            "mean": 3735.44,
+            "median": 3712.69,
+            "p10": 3474.06,
+            "p90": 4020.62
+          },
+          "B11": {
+            "mean": 3259.6,
+            "median": 3259.56,
+            "p10": 3212.5,
+            "p90": 3303.06
+          },
+          "B12": {
+            "mean": 2734.73,
+            "median": 2725.88,
+            "p10": 2598.0,
+            "p90": 2846.5
+          }
+        },
+        "indices": {
+          "NDVI": 0.2334,
+          "NDMI": 0.0517,
+          "NDRE": 0.1892
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2C_MSIL2A_20260312T044701_R076_T45RUJ_20260312T101713",
+      "acquired_at": "2026-03-12T04:47:01.025000+00:00",
+      "cloud_cover_pct": 48.303711,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 3448.94,
+            "median": 3448.0,
+            "p10": 3426.0,
+            "p90": 3463.0
+          },
+          "B03": {
+            "mean": 3357.61,
+            "median": 3358.0,
+            "p10": 3335.0,
+            "p90": 3378.0
+          },
+          "B04": {
+            "mean": 3153.68,
+            "median": 3151.0,
+            "p10": 3137.0,
+            "p90": 3179.0
+          },
+          "B05": {
+            "mean": 3371.55,
+            "median": 3378.06,
+            "p10": 3342.56,
+            "p90": 3386.25
+          },
+          "B06": {
+            "mean": 3741.9,
+            "median": 3741.12,
+            "p10": 3724.69,
+            "p90": 3762.62
+          },
+          "B07": {
+            "mean": 3852.11,
+            "median": 3847.88,
+            "p10": 3814.81,
+            "p90": 3896.88
+          },
+          "B08": {
+            "mean": 3796.23,
+            "median": 3778.0,
+            "p10": 3732.0,
+            "p90": 3881.0
+          },
+          "B8A": {
+            "mean": 3963.91,
+            "median": 3954.19,
+            "p10": 3917.5,
+            "p90": 4025.88
+          },
+          "B11": {
+            "mean": 3438.53,
+            "median": 3424.88,
+            "p10": 3351.38,
+            "p90": 3536.0
+          },
+          "B12": {
+            "mean": 2789.57,
+            "median": 2764.12,
+            "p10": 2686.19,
+            "p90": 2912.25
+          }
+        },
+        "indices": {
+          "NDVI": 0.0924,
+          "NDMI": 0.0495,
+          "NDRE": 0.0807
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2B_MSIL2A_20260317T044659_R076_T45RUJ_20260317T083114",
+      "acquired_at": "2026-03-17T04:46:59.024000+00:00",
+      "cloud_cover_pct": 0.110288,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1784.97,
+            "median": 1768.0,
+            "p10": 1695.0,
+            "p90": 1911.0
+          },
+          "B03": {
+            "mean": 2050.65,
+            "median": 2025.0,
+            "p10": 1962.0,
+            "p90": 2161.0
+          },
+          "B04": {
+            "mean": 1980.87,
+            "median": 2004.0,
+            "p10": 1829.0,
+            "p90": 2154.0
+          },
+          "B05": {
+            "mean": 2485.33,
+            "median": 2472.81,
+            "p10": 2393.94,
+            "p90": 2590.38
+          },
+          "B06": {
+            "mean": 3538.18,
+            "median": 3528.44,
+            "p10": 3345.12,
+            "p90": 3771.12
+          },
+          "B07": {
+            "mean": 3940.95,
+            "median": 3921.38,
+            "p10": 3711.31,
+            "p90": 4194.06
+          },
+          "B08": {
+            "mean": 4024.26,
+            "median": 3988.0,
+            "p10": 3583.0,
+            "p90": 4516.0
+          },
+          "B8A": {
+            "mean": 4068.17,
+            "median": 4060.06,
+            "p10": 3793.12,
+            "p90": 4418.12
+          },
+          "B11": {
+            "mean": 3467.16,
+            "median": 3469.38,
+            "p10": 3416.31,
+            "p90": 3542.94
+          },
+          "B12": {
+            "mean": 2798.59,
+            "median": 2819.19,
+            "p10": 2692.69,
+            "p90": 2923.12
+          }
+        },
+        "indices": {
+          "NDVI": 0.3378,
+          "NDMI": 0.0721,
+          "NDRE": 0.2407
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2C_MSIL2A_20260322T044701_R076_T45RUJ_20260322T101313",
+      "acquired_at": "2026-03-22T04:47:01.025000+00:00",
+      "cloud_cover_pct": 82.20278,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1253.13,
+            "median": 1195.0,
+            "p10": 1024.0,
+            "p90": 1495.0
+          },
+          "B03": {
+            "mean": 1637.1,
+            "median": 1583.0,
+            "p10": 1474.0,
+            "p90": 1784.0
+          },
+          "B04": {
+            "mean": 1493.35,
+            "median": 1453.0,
+            "p10": 1241.0,
+            "p90": 1678.0
+          },
+          "B05": {
+            "mean": 2304.43,
+            "median": 2277.88,
+            "p10": 2137.0,
+            "p90": 2478.56
+          },
+          "B06": {
+            "mean": 3712.8,
+            "median": 3708.56,
+            "p10": 3370.06,
+            "p90": 3987.5
+          },
+          "B07": {
+            "mean": 3999.69,
+            "median": 4041.5,
+            "p10": 3685.19,
+            "p90": 4247.5
+          },
+          "B08": {
+            "mean": 4160.74,
+            "median": 4171.0,
+            "p10": 3473.0,
+            "p90": 4696.0
+          },
+          "B8A": {
+            "mean": 4256.14,
+            "median": 4257.0,
+            "p10": 3847.38,
+            "p90": 4558.62
+          },
+          "B11": {
+            "mean": 3271.23,
+            "median": 3281.5,
+            "p10": 3224.5,
+            "p90": 3338.38
+          },
+          "B12": {
+            "mean": 2443.55,
+            "median": 2443.25,
+            "p10": 2316.62,
+            "p90": 2583.25
+          }
+        },
+        "indices": {
+          "NDVI": 0.4673,
+          "NDMI": 0.1153,
+          "NDRE": 0.2968
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2C_MSIL2A_20260401T044701_R076_T45RUJ_20260401T100256",
+      "acquired_at": "2026-04-01T04:47:01.025000+00:00",
+      "cloud_cover_pct": 41.071939,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1506.45,
+            "median": 1472.0,
+            "p10": 1346.0,
+            "p90": 1739.0
+          },
+          "B03": {
+            "mean": 1835.1,
+            "median": 1828.0,
+            "p10": 1686.0,
+            "p90": 1977.0
+          },
+          "B04": {
+            "mean": 1713.35,
+            "median": 1658.0,
+            "p10": 1450.0,
+            "p90": 2010.0
+          },
+          "B05": {
+            "mean": 2408.47,
+            "median": 2403.62,
+            "p10": 2313.5,
+            "p90": 2519.88
+          },
+          "B06": {
+            "mean": 3799.84,
+            "median": 3840.88,
+            "p10": 3447.12,
+            "p90": 4127.62
+          },
+          "B07": {
+            "mean": 4170.55,
+            "median": 4249.38,
+            "p10": 3714.94,
+            "p90": 4545.69
+          },
+          "B08": {
+            "mean": 4277.87,
+            "median": 4506.0,
+            "p10": 3498.0,
+            "p90": 4853.0
+          },
+          "B8A": {
+            "mean": 4352.22,
+            "median": 4370.56,
+            "p10": 3889.81,
+            "p90": 4724.06
+          },
+          "B11": {
+            "mean": 3603.61,
+            "median": 3603.44,
+            "p10": 3519.94,
+            "p90": 3696.56
+          },
+          "B12": {
+            "mean": 2752.94,
+            "median": 2739.0,
+            "p10": 2596.94,
+            "p90": 2920.75
+          }
+        },
+        "indices": {
+          "NDVI": 0.423,
+          "NDMI": 0.0815,
+          "NDRE": 0.2858
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2C_MSIL2A_20260411T044701_R076_T45RUJ_20260411T093709",
+      "acquired_at": "2026-04-11T04:47:01.025000+00:00",
+      "cloud_cover_pct": 0.001855,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1651.68,
+            "median": 1599.0,
+            "p10": 1505.0,
+            "p90": 1859.0
+          },
+          "B03": {
+            "mean": 1948.48,
+            "median": 1886.0,
+            "p10": 1790.0,
+            "p90": 2183.0
+          },
+          "B04": {
+            "mean": 1903.55,
+            "median": 1837.0,
+            "p10": 1632.0,
+            "p90": 2290.0
+          },
+          "B05": {
+            "mean": 2505.16,
+            "median": 2473.44,
+            "p10": 2370.25,
+            "p90": 2673.44
+          },
+          "B06": {
+            "mean": 3717.34,
+            "median": 3669.75,
+            "p10": 3475.69,
+            "p90": 4003.81
+          },
+          "B07": {
+            "mean": 4057.29,
+            "median": 4009.62,
+            "p10": 3694.69,
+            "p90": 4427.38
+          },
+          "B08": {
+            "mean": 4272.23,
+            "median": 4276.0,
+            "p10": 3714.0,
+            "p90": 4839.0
+          },
+          "B8A": {
+            "mean": 4235.98,
+            "median": 4200.25,
+            "p10": 3899.12,
+            "p90": 4575.0
+          },
+          "B11": {
+            "mean": 3690.54,
+            "median": 3665.19,
+            "p10": 3589.0,
+            "p90": 3894.69
+          },
+          "B12": {
+            "mean": 2895.14,
+            "median": 2865.94,
+            "p10": 2677.81,
+            "p90": 3161.5
+          }
+        },
+        "indices": {
+          "NDVI": 0.3811,
+          "NDMI": 0.0702,
+          "NDRE": 0.2557
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2A_MSIL2A_20260413T045241_R076_T45RUJ_20260413T100009",
+      "acquired_at": "2026-04-13T04:52:41.024000+00:00",
+      "cloud_cover_pct": 0.004897,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1607.29,
+            "median": 1534.0,
+            "p10": 1443.0,
+            "p90": 1835.0
+          },
+          "B03": {
+            "mean": 1938.39,
+            "median": 1867.0,
+            "p10": 1784.0,
+            "p90": 2176.0
+          },
+          "B04": {
+            "mean": 1925.61,
+            "median": 1824.0,
+            "p10": 1630.0,
+            "p90": 2263.0
+          },
+          "B05": {
+            "mean": 2514.66,
+            "median": 2479.25,
+            "p10": 2330.31,
+            "p90": 2746.0
+          },
+          "B06": {
+            "mean": 3742.49,
+            "median": 3698.81,
+            "p10": 3452.06,
+            "p90": 4070.19
+          },
+          "B07": {
+            "mean": 4123.6,
+            "median": 4064.06,
+            "p10": 3766.06,
+            "p90": 4518.56
+          },
+          "B08": {
+            "mean": 4307.68,
+            "median": 4308.0,
+            "p10": 3683.0,
+            "p90": 4931.0
+          },
+          "B8A": {
+            "mean": 4333.28,
+            "median": 4256.88,
+            "p10": 3993.0,
+            "p90": 4731.06
+          },
+          "B11": {
+            "mean": 3754.05,
+            "median": 3728.25,
+            "p10": 3649.44,
+            "p90": 3931.44
+          },
+          "B12": {
+            "mean": 2932.56,
+            "median": 2935.19,
+            "p10": 2720.31,
+            "p90": 3185.06
+          }
+        },
+        "indices": {
+          "NDVI": 0.3799,
+          "NDMI": 0.0656,
+          "NDRE": 0.2644
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2C_MSIL2A_20260421T044701_R076_T45RUJ_20260421T093553",
+      "acquired_at": "2026-04-21T04:47:01.025000+00:00",
+      "cloud_cover_pct": 0.001676,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1614.48,
+            "median": 1566.0,
+            "p10": 1497.0,
+            "p90": 1814.0
+          },
+          "B03": {
+            "mean": 1915.68,
+            "median": 1875.0,
+            "p10": 1785.0,
+            "p90": 2156.0
+          },
+          "B04": {
+            "mean": 1906.32,
+            "median": 1844.0,
+            "p10": 1649.0,
+            "p90": 2285.0
+          },
+          "B05": {
+            "mean": 2480.27,
+            "median": 2465.38,
+            "p10": 2353.19,
+            "p90": 2660.94
+          },
+          "B06": {
+            "mean": 3581.4,
+            "median": 3535.88,
+            "p10": 3330.81,
+            "p90": 3937.12
+          },
+          "B07": {
+            "mean": 3894.02,
+            "median": 3842.5,
+            "p10": 3578.19,
+            "p90": 4314.31
+          },
+          "B08": {
+            "mean": 4111.13,
+            "median": 4000.0,
+            "p10": 3625.0,
+            "p90": 4734.0
+          },
+          "B8A": {
+            "mean": 4147.56,
+            "median": 4129.75,
+            "p10": 3833.44,
+            "p90": 4608.62
+          },
+          "B11": {
+            "mean": 3727.8,
+            "median": 3713.69,
+            "p10": 3593.44,
+            "p90": 3900.44
+          },
+          "B12": {
+            "mean": 2926.64,
+            "median": 2943.69,
+            "p10": 2654.19,
+            "p90": 3209.94
+          }
+        },
+        "indices": {
+          "NDVI": 0.3638,
+          "NDMI": 0.0462,
+          "NDRE": 0.2502
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2B_MSIL2A_20260506T044659_R076_T45RUJ_20260506T083603",
+      "acquired_at": "2026-05-06T04:46:59.024000+00:00",
+      "cloud_cover_pct": 47.857025,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 2081.48,
+            "median": 2038.0,
+            "p10": 2003.0,
+            "p90": 2217.0
+          },
+          "B03": {
+            "mean": 2236.81,
+            "median": 2208.0,
+            "p10": 2152.0,
+            "p90": 2351.0
+          },
+          "B04": {
+            "mean": 2118.45,
+            "median": 2088.0,
+            "p10": 1978.0,
+            "p90": 2331.0
+          },
+          "B05": {
+            "mean": 2666.96,
+            "median": 2664.5,
+            "p10": 2593.31,
+            "p90": 2757.62
+          },
+          "B06": {
+            "mean": 3701.9,
+            "median": 3702.5,
+            "p10": 3611.12,
+            "p90": 3788.56
+          },
+          "B07": {
+            "mean": 4126.23,
+            "median": 4123.62,
+            "p10": 3996.19,
+            "p90": 4270.56
+          },
+          "B08": {
+            "mean": 4150.32,
+            "median": 4105.0,
+            "p10": 3898.0,
+            "p90": 4450.0
+          },
+          "B8A": {
+            "mean": 4370.24,
+            "median": 4385.5,
+            "p10": 4219.5,
+            "p90": 4483.94
+          },
+          "B11": {
+            "mean": 3828.34,
+            "median": 3806.19,
+            "p10": 3741.62,
+            "p90": 3950.94
+          },
+          "B12": {
+            "mean": 3102.65,
+            "median": 3101.25,
+            "p10": 2934.25,
+            "p90": 3294.75
+          }
+        },
+        "indices": {
+          "NDVI": 0.3237,
+          "NDMI": 0.0398,
+          "NDRE": 0.2419
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2C_MSIL2A_20260511T044701_R076_T45RUJ_20260511T094815",
+      "acquired_at": "2026-05-11T04:47:01.025000+00:00",
+      "cloud_cover_pct": 0.155418,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 2171.52,
+            "median": 2202.0,
+            "p10": 2079.0,
+            "p90": 2266.0
+          },
+          "B03": {
+            "mean": 2421.84,
+            "median": 2432.0,
+            "p10": 2261.0,
+            "p90": 2543.0
+          },
+          "B04": {
+            "mean": 2563.81,
+            "median": 2607.0,
+            "p10": 2301.0,
+            "p90": 2775.0
+          },
+          "B05": {
+            "mean": 2958.48,
+            "median": 2972.38,
+            "p10": 2780.69,
+            "p90": 3105.0
+          },
+          "B06": {
+            "mean": 3471.36,
+            "median": 3460.25,
+            "p10": 3348.12,
+            "p90": 3580.12
+          },
+          "B07": {
+            "mean": 3668.43,
+            "median": 3668.81,
+            "p10": 3561.25,
+            "p90": 3763.56
+          },
+          "B08": {
+            "mean": 3665.03,
+            "median": 3642.0,
+            "p10": 3571.0,
+            "p90": 3825.0
+          },
+          "B8A": {
+            "mean": 3906.01,
+            "median": 3883.88,
+            "p10": 3799.12,
+            "p90": 4021.75
+          },
+          "B11": {
+            "mean": 4312.37,
+            "median": 4324.5,
+            "p10": 4054.75,
+            "p90": 4501.88
+          },
+          "B12": {
+            "mean": 3830.65,
+            "median": 3883.06,
+            "p10": 3495.81,
+            "p90": 4115.69
+          }
+        },
+        "indices": {
+          "NDVI": 0.1776,
+          "NDMI": -0.081,
+          "NDRE": 0.1381
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2B_MSIL2A_20260516T044659_R076_T45RUJ_20260516T083425",
+      "acquired_at": "2026-05-16T04:46:59.024000+00:00",
+      "cloud_cover_pct": 0.004625,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 2228.42,
+            "median": 2252.0,
+            "p10": 2079.0,
+            "p90": 2327.0
+          },
+          "B03": {
+            "mean": 2479.74,
+            "median": 2533.0,
+            "p10": 2268.0,
+            "p90": 2610.0
+          },
+          "B04": {
+            "mean": 2726.65,
+            "median": 2793.0,
+            "p10": 2448.0,
+            "p90": 2953.0
+          },
+          "B05": {
+            "mean": 3043.41,
+            "median": 3068.81,
+            "p10": 2873.25,
+            "p90": 3204.38
+          },
+          "B06": {
+            "mean": 3492.27,
+            "median": 3518.81,
+            "p10": 3357.12,
+            "p90": 3566.31
+          },
+          "B07": {
+            "mean": 3807.89,
+            "median": 3816.81,
+            "p10": 3638.62,
+            "p90": 3929.69
+          },
+          "B08": {
+            "mean": 3732.84,
+            "median": 3701.0,
+            "p10": 3603.0,
+            "p90": 3926.0
+          },
+          "B8A": {
+            "mean": 4012.82,
+            "median": 4012.81,
+            "p10": 3833.5,
+            "p90": 4162.0
+          },
+          "B11": {
+            "mean": 4338.62,
+            "median": 4344.06,
+            "p10": 4082.31,
+            "p90": 4547.94
+          },
+          "B12": {
+            "mean": 3947.71,
+            "median": 4001.81,
+            "p10": 3547.44,
+            "p90": 4239.75
+          }
+        },
+        "indices": {
+          "NDVI": 0.1565,
+          "NDMI": -0.0749,
+          "NDRE": 0.1375
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2C_MSIL2A_20260521T044701_R076_T45RUJ_20260521T093011",
+      "acquired_at": "2026-05-21T04:47:01.025000+00:00",
+      "cloud_cover_pct": 22.030023,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 2383.23,
+            "median": 2394.0,
+            "p10": 2335.0,
+            "p90": 2422.0
+          },
+          "B03": {
+            "mean": 2552.35,
+            "median": 2561.0,
+            "p10": 2488.0,
+            "p90": 2603.0
+          },
+          "B04": {
+            "mean": 2615.84,
+            "median": 2630.0,
+            "p10": 2484.0,
+            "p90": 2705.0
+          },
+          "B05": {
+            "mean": 2910.71,
+            "median": 2914.88,
+            "p10": 2857.25,
+            "p90": 2961.62
+          },
+          "B06": {
+            "mean": 3393.33,
+            "median": 3380.69,
+            "p10": 3332.31,
+            "p90": 3490.25
+          },
+          "B07": {
+            "mean": 3571.83,
+            "median": 3558.19,
+            "p10": 3485.12,
+            "p90": 3692.56
+          },
+          "B08": {
+            "mean": 3492.26,
+            "median": 3450.0,
+            "p10": 3402.0,
+            "p90": 3632.0
+          },
+          "B8A": {
+            "mean": 3774.08,
+            "median": 3744.56,
+            "p10": 3677.44,
+            "p90": 3945.12
+          },
+          "B11": {
+            "mean": 3954.78,
+            "median": 3966.69,
+            "p10": 3818.94,
+            "p90": 4061.56
+          },
+          "B12": {
+            "mean": 3530.58,
+            "median": 3566.31,
+            "p10": 3296.5,
+            "p90": 3719.81
+          }
+        },
+        "indices": {
+          "NDVI": 0.1434,
+          "NDMI": -0.0622,
+          "NDRE": 0.129
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2A_MSIL2A_20260523T045241_R076_T45RUJ_20260523T111608",
+      "acquired_at": "2026-05-23T04:52:41.024000+00:00",
+      "cloud_cover_pct": 13.738385,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 2169.68,
+            "median": 2231.0,
+            "p10": 1988.0,
+            "p90": 2274.0
+          },
+          "B03": {
+            "mean": 2494.29,
+            "median": 2531.0,
+            "p10": 2334.0,
+            "p90": 2605.0
+          },
+          "B04": {
+            "mean": 2701.06,
+            "median": 2755.0,
+            "p10": 2423.0,
+            "p90": 2918.0
+          },
+          "B05": {
+            "mean": 3019.91,
+            "median": 3040.31,
+            "p10": 2907.06,
+            "p90": 3118.56
+          },
+          "B06": {
+            "mean": 3406.61,
+            "median": 3381.12,
+            "p10": 3293.06,
+            "p90": 3538.88
+          },
+          "B07": {
+            "mean": 3629.96,
+            "median": 3618.25,
+            "p10": 3458.81,
+            "p90": 3815.25
+          },
+          "B08": {
+            "mean": 3567.32,
+            "median": 3487.0,
+            "p10": 3394.0,
+            "p90": 3822.0
+          },
+          "B8A": {
+            "mean": 3832.16,
+            "median": 3786.81,
+            "p10": 3680.0,
+            "p90": 4088.5
+          },
+          "B11": {
+            "mean": 4054.92,
+            "median": 4058.62,
+            "p10": 3919.62,
+            "p90": 4177.62
+          },
+          "B12": {
+            "mean": 3629.94,
+            "median": 3665.25,
+            "p10": 3383.5,
+            "p90": 3852.75
+          }
+        },
+        "indices": {
+          "NDVI": 0.1383,
+          "NDMI": -0.0645,
+          "NDRE": 0.1183
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2B_MSIL2A_20260605T044659_R076_T45RUJ_20260605T083347",
+      "acquired_at": "2026-06-05T04:46:59.024000+00:00",
+      "cloud_cover_pct": 23.537712,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 2857.1,
+            "median": 2804.0,
+            "p10": 2634.0,
+            "p90": 3098.0
+          },
+          "B03": {
+            "mean": 3017.9,
+            "median": 2974.0,
+            "p10": 2729.0,
+            "p90": 3234.0
+          },
+          "B04": {
+            "mean": 3112.0,
+            "median": 3112.0,
+            "p10": 2738.0,
+            "p90": 3438.0
+          },
+          "B05": {
+            "mean": 3349.29,
+            "median": 3323.75,
+            "p10": 3110.44,
+            "p90": 3588.69
+          },
+          "B06": {
+            "mean": 3782.97,
+            "median": 3735.25,
+            "p10": 3621.06,
+            "p90": 4032.81
+          },
+          "B07": {
+            "mean": 4112.96,
+            "median": 4064.62,
+            "p10": 3939.19,
+            "p90": 4356.69
+          },
+          "B08": {
+            "mean": 4085.32,
+            "median": 4049.0,
+            "p10": 3871.0,
+            "p90": 4362.0
+          },
+          "B8A": {
+            "mean": 4634.88,
+            "median": 4574.56,
+            "p10": 4446.06,
+            "p90": 4920.56
+          },
+          "B11": {
+            "mean": 4512.56,
+            "median": 4514.31,
+            "p10": 4260.44,
+            "p90": 4776.44
+          },
+          "B12": {
+            "mean": 4064.06,
+            "median": 4004.12,
+            "p10": 3730.38,
+            "p90": 4576.31
+          }
+        },
+        "indices": {
+          "NDVI": 0.1363,
+          "NDMI": -0.0496,
+          "NDRE": 0.1612
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2C_MSIL2A_20260610T044701_R076_T45RUJ_20260610T092313",
+      "acquired_at": "2026-06-10T04:47:01.025000+00:00",
+      "cloud_cover_pct": 2.226898,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 2322.48,
+            "median": 2425.0,
+            "p10": 1789.0,
+            "p90": 2700.0
+          },
+          "B03": {
+            "mean": 2799.74,
+            "median": 2917.0,
+            "p10": 2274.0,
+            "p90": 3255.0
+          },
+          "B04": {
+            "mean": 3204.52,
+            "median": 3357.0,
+            "p10": 2415.0,
+            "p90": 3781.0
+          },
+          "B05": {
+            "mean": 3459.6,
+            "median": 3424.12,
+            "p10": 3066.56,
+            "p90": 3862.5
+          },
+          "B06": {
+            "mean": 3776.89,
+            "median": 3795.25,
+            "p10": 3575.75,
+            "p90": 3951.31
+          },
+          "B07": {
+            "mean": 3973.35,
+            "median": 3981.38,
+            "p10": 3722.44,
+            "p90": 4197.88
+          },
+          "B08": {
+            "mean": 3995.65,
+            "median": 3964.0,
+            "p10": 3849.0,
+            "p90": 4267.0
+          },
+          "B8A": {
+            "mean": 4278.54,
+            "median": 4274.19,
+            "p10": 4008.44,
+            "p90": 4488.69
+          },
+          "B11": {
+            "mean": 4730.97,
+            "median": 4691.94,
+            "p10": 4351.94,
+            "p90": 5133.69
+          },
+          "B12": {
+            "mean": 4226.28,
+            "median": 4193.38,
+            "p10": 3659.19,
+            "p90": 4751.31
+          }
+        },
+        "indices": {
+          "NDVI": 0.1162,
+          "NDMI": -0.0837,
+          "NDRE": 0.1067
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2A_MSIL2A_20260612T045231_R076_T45RUJ_20260612T095610",
+      "acquired_at": "2026-06-12T04:52:31.024000+00:00",
+      "cloud_cover_pct": 17.661259,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 2253.81,
+            "median": 2261.0,
+            "p10": 2194.0,
+            "p90": 2304.0
+          },
+          "B03": {
+            "mean": 2431.68,
+            "median": 2427.0,
+            "p10": 2353.0,
+            "p90": 2489.0
+          },
+          "B04": {
+            "mean": 2464.0,
+            "median": 2483.0,
+            "p10": 2340.0,
+            "p90": 2575.0
+          },
+          "B05": {
+            "mean": 2802.89,
+            "median": 2806.31,
+            "p10": 2763.88,
+            "p90": 2867.06
+          },
+          "B06": {
+            "mean": 3293.79,
+            "median": 3245.44,
+            "p10": 3137.0,
+            "p90": 3553.06
+          },
+          "B07": {
+            "mean": 3518.4,
+            "median": 3475.25,
+            "p10": 3332.94,
+            "p90": 3840.56
+          },
+          "B08": {
+            "mean": 3361.42,
+            "median": 3254.0,
+            "p10": 3156.0,
+            "p90": 3756.0
+          },
+          "B8A": {
+            "mean": 3690.79,
+            "median": 3637.56,
+            "p10": 3422.06,
+            "p90": 4050.0
+          },
+          "B11": {
+            "mean": 3625.51,
+            "median": 3609.38,
+            "p10": 3541.38,
+            "p90": 3706.25
+          },
+          "B12": {
+            "mean": 3087.64,
+            "median": 3055.5,
+            "p10": 2953.0,
+            "p90": 3252.75
+          }
+        },
+        "indices": {
+          "NDVI": 0.1527,
+          "NDMI": -0.0389,
+          "NDRE": 0.1358
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2B_MSIL2A_20260615T044659_R076_T45RUJ_20260615T083228",
+      "acquired_at": "2026-06-15T04:46:59.024000+00:00",
+      "cloud_cover_pct": 11.883083,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 2414.58,
+            "median": 2497.0,
+            "p10": 1861.0,
+            "p90": 2817.0
+          },
+          "B03": {
+            "mean": 2851.1,
+            "median": 2933.0,
+            "p10": 2306.0,
+            "p90": 3314.0
+          },
+          "B04": {
+            "mean": 3173.03,
+            "median": 3281.0,
+            "p10": 2289.0,
+            "p90": 3840.0
+          },
+          "B05": {
+            "mean": 3468.96,
+            "median": 3451.12,
+            "p10": 3067.25,
+            "p90": 3868.88
+          },
+          "B06": {
+            "mean": 3808.49,
+            "median": 3824.56,
+            "p10": 3628.62,
+            "p90": 3972.94
+          },
+          "B07": {
+            "mean": 4127.53,
+            "median": 4118.25,
+            "p10": 4015.19,
+            "p90": 4261.56
+          },
+          "B08": {
+            "mean": 4183.77,
+            "median": 4185.0,
+            "p10": 3926.0,
+            "p90": 4395.0
+          },
+          "B8A": {
+            "mean": 4540.03,
+            "median": 4528.06,
+            "p10": 4347.06,
+            "p90": 4747.19
+          },
+          "B11": {
+            "mean": 4870.61,
+            "median": 4872.38,
+            "p10": 4402.81,
+            "p90": 5258.0
+          },
+          "B12": {
+            "mean": 4510.24,
+            "median": 4591.38,
+            "p10": 3865.88,
+            "p90": 5039.38
+          }
+        },
+        "indices": {
+          "NDVI": 0.1437,
+          "NDMI": -0.0753,
+          "NDRE": 0.1351
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2C_MSIL2A_20260620T044701_R076_T45RUJ_20260620T095614",
+      "acquired_at": "2026-06-20T04:47:01.025000+00:00",
+      "cloud_cover_pct": 44.195861,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 2219.1,
+            "median": 2216.0,
+            "p10": 2146.0,
+            "p90": 2282.0
+          },
+          "B03": {
+            "mean": 2408.42,
+            "median": 2415.0,
+            "p10": 2331.0,
+            "p90": 2466.0
+          },
+          "B04": {
+            "mean": 2446.65,
+            "median": 2448.0,
+            "p10": 2307.0,
+            "p90": 2559.0
+          },
+          "B05": {
+            "mean": 2810.16,
+            "median": 2798.5,
+            "p10": 2739.25,
+            "p90": 2896.5
+          },
+          "B06": {
+            "mean": 3389.17,
+            "median": 3320.81,
+            "p10": 3123.81,
+            "p90": 3785.0
+          },
+          "B07": {
+            "mean": 3583.6,
+            "median": 3515.75,
+            "p10": 3292.88,
+            "p90": 4082.56
+          },
+          "B08": {
+            "mean": 3491.65,
+            "median": 3394.0,
+            "p10": 3147.0,
+            "p90": 4103.0
+          },
+          "B8A": {
+            "mean": 3826.66,
+            "median": 3801.38,
+            "p10": 3481.12,
+            "p90": 4263.69
+          },
+          "B11": {
+            "mean": 3716.12,
+            "median": 3677.75,
+            "p10": 3568.0,
+            "p90": 3878.38
+          },
+          "B12": {
+            "mean": 3137.66,
+            "median": 3081.81,
+            "p10": 3016.5,
+            "p90": 3260.94
+          }
+        },
+        "indices": {
+          "NDVI": 0.1731,
+          "NDMI": -0.0333,
+          "NDRE": 0.1515
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2B_MSIL2A_20260625T044659_R076_T45RUJ_20260625T083525",
+      "acquired_at": "2026-06-25T04:46:59.024000+00:00",
+      "cloud_cover_pct": 12.556405,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 2356.94,
+            "median": 2313.0,
+            "p10": 2109.0,
+            "p90": 2554.0
+          },
+          "B03": {
+            "mean": 2673.52,
+            "median": 2630.0,
+            "p10": 2476.0,
+            "p90": 2923.0
+          },
+          "B04": {
+            "mean": 2745.29,
+            "median": 2676.0,
+            "p10": 2382.0,
+            "p90": 3225.0
+          },
+          "B05": {
+            "mean": 3198.4,
+            "median": 3204.19,
+            "p10": 2938.88,
+            "p90": 3469.25
+          },
+          "B06": {
+            "mean": 3985.02,
+            "median": 4007.12,
+            "p10": 3795.44,
+            "p90": 4124.25
+          },
+          "B07": {
+            "mean": 4400.31,
+            "median": 4425.5,
+            "p10": 4133.06,
+            "p90": 4608.12
+          },
+          "B08": {
+            "mean": 4312.65,
+            "median": 4325.0,
+            "p10": 4066.0,
+            "p90": 4606.0
+          },
+          "B8A": {
+            "mean": 4609.97,
+            "median": 4646.19,
+            "p10": 4356.94,
+            "p90": 4793.31
+          },
+          "B11": {
+            "mean": 4478.06,
+            "median": 4516.44,
+            "p10": 4169.25,
+            "p90": 4759.5
+          },
+          "B12": {
+            "mean": 3980.55,
+            "median": 4048.06,
+            "p10": 3471.69,
+            "p90": 4368.56
+          }
+        },
+        "indices": {
+          "NDVI": 0.2236,
+          "NDMI": -0.0188,
+          "NDRE": 0.181
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2A_MSIL2A_20260811T045241_R076_T45RUJ_20260811T100012",
+      "acquired_at": "2026-08-11T04:52:41.024000+00:00",
+      "cloud_cover_pct": 27.377948,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1680.71,
+            "median": 1634.0,
+            "p10": 1536.0,
+            "p90": 1891.0
+          },
+          "B03": {
+            "mean": 1921.58,
+            "median": 1886.0,
+            "p10": 1783.0,
+            "p90": 2129.0
+          },
+          "B04": {
+            "mean": 1753.74,
+            "median": 1690.0,
+            "p10": 1546.0,
+            "p90": 2106.0
+          },
+          "B05": {
+            "mean": 2314.27,
+            "median": 2303.19,
+            "p10": 2095.81,
+            "p90": 2545.62
+          },
+          "B06": {
+            "mean": 3641.49,
+            "median": 3592.38,
+            "p10": 3298.5,
+            "p90": 4075.12
+          },
+          "B07": {
+            "mean": 4114.65,
+            "median": 4059.12,
+            "p10": 3606.19,
+            "p90": 4686.44
+          },
+          "B08": {
+            "mean": 4166.1,
+            "median": 3938.0,
+            "p10": 3425.0,
+            "p90": 5279.0
+          },
+          "B8A": {
+            "mean": 4400.67,
+            "median": 4385.12,
+            "p10": 3822.0,
+            "p90": 5034.56
+          },
+          "B11": {
+            "mean": 3360.15,
+            "median": 3360.12,
+            "p10": 3005.19,
+            "p90": 3726.69
+          },
+          "B12": {
+            "mean": 2532.82,
+            "median": 2554.25,
+            "p10": 2143.69,
+            "p90": 2958.38
+          }
+        },
+        "indices": {
+          "NDVI": 0.3991,
+          "NDMI": 0.101,
+          "NDRE": 0.3091
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2C_MSIL2A_20260908T044701_R076_T45RUJ_20260908T094920",
+      "acquired_at": "2026-09-08T04:47:01.025000+00:00",
+      "cloud_cover_pct": 34.345645,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1649.87,
+            "median": 1633.0,
+            "p10": 1533.0,
+            "p90": 1762.0
+          },
+          "B03": {
+            "mean": 1971.23,
+            "median": 1972.0,
+            "p10": 1872.0,
+            "p90": 2095.0
+          },
+          "B04": {
+            "mean": 1727.97,
+            "median": 1705.0,
+            "p10": 1584.0,
+            "p90": 1918.0
+          },
+          "B05": {
+            "mean": 2452.97,
+            "median": 2446.12,
+            "p10": 2348.19,
+            "p90": 2571.38
+          },
+          "B06": {
+            "mean": 3914.67,
+            "median": 3952.75,
+            "p10": 3461.5,
+            "p90": 4193.88
+          },
+          "B07": {
+            "mean": 4321.11,
+            "median": 4425.56,
+            "p10": 3771.38,
+            "p90": 4725.38
+          },
+          "B08": {
+            "mean": 4239.26,
+            "median": 4065.0,
+            "p10": 3676.0,
+            "p90": 4936.0
+          },
+          "B8A": {
+            "mean": 4632.86,
+            "median": 4716.06,
+            "p10": 3983.88,
+            "p90": 5111.31
+          },
+          "B11": {
+            "mean": 3409.68,
+            "median": 3415.12,
+            "p10": 3303.25,
+            "p90": 3500.19
+          },
+          "B12": {
+            "mean": 2508.09,
+            "median": 2500.94,
+            "p10": 2336.12,
+            "p90": 2682.62
+          }
+        },
+        "indices": {
+          "NDVI": 0.4165,
+          "NDMI": 0.1045,
+          "NDRE": 0.3054
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2C_MSIL2A_20260918T044701_R076_T45RUJ_20260918T074909",
+      "acquired_at": "2026-09-18T04:47:01.025000+00:00",
+      "cloud_cover_pct": 40.701705,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1889.45,
+            "median": 1875.0,
+            "p10": 1796.0,
+            "p90": 1997.0
+          },
+          "B03": {
+            "mean": 2145.55,
+            "median": 2138.0,
+            "p10": 2074.0,
+            "p90": 2226.0
+          },
+          "B04": {
+            "mean": 1885.81,
+            "median": 1899.0,
+            "p10": 1703.0,
+            "p90": 2046.0
+          },
+          "B05": {
+            "mean": 2589.23,
+            "median": 2588.56,
+            "p10": 2515.75,
+            "p90": 2663.19
+          },
+          "B06": {
+            "mean": 4069.83,
+            "median": 4059.19,
+            "p10": 3828.69,
+            "p90": 4354.5
+          },
+          "B07": {
+            "mean": 4476.95,
+            "median": 4449.44,
+            "p10": 4201.44,
+            "p90": 4865.25
+          },
+          "B08": {
+            "mean": 4525.35,
+            "median": 4482.0,
+            "p10": 3964.0,
+            "p90": 5175.0
+          },
+          "B8A": {
+            "mean": 4803.53,
+            "median": 4790.56,
+            "p10": 4455.38,
+            "p90": 5204.75
+          },
+          "B11": {
+            "mean": 3522.64,
+            "median": 3573.0,
+            "p10": 3357.94,
+            "p90": 3654.19
+          },
+          "B12": {
+            "mean": 2586.64,
+            "median": 2666.19,
+            "p10": 2254.25,
+            "p90": 2793.88
+          }
+        },
+        "indices": {
+          "NDVI": 0.4086,
+          "NDMI": 0.1222,
+          "NDRE": 0.2986
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2C_MSIL2A_20260928T044701_R076_T45RUJ_20260928T075011",
+      "acquired_at": "2026-09-28T04:47:01.025000+00:00",
+      "cloud_cover_pct": 14.390095,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1536.42,
+            "median": 1524.0,
+            "p10": 1399.0,
+            "p90": 1770.0
+          },
+          "B03": {
+            "mean": 1840.65,
+            "median": 1797.0,
+            "p10": 1753.0,
+            "p90": 1990.0
+          },
+          "B04": {
+            "mean": 1650.39,
+            "median": 1658.0,
+            "p10": 1430.0,
+            "p90": 1870.0
+          },
+          "B05": {
+            "mean": 2326.55,
+            "median": 2329.75,
+            "p10": 2172.44,
+            "p90": 2443.75
+          },
+          "B06": {
+            "mean": 3735.81,
+            "median": 3682.38,
+            "p10": 3551.12,
+            "p90": 3981.0
+          },
+          "B07": {
+            "mean": 4086.3,
+            "median": 4082.44,
+            "p10": 3817.75,
+            "p90": 4376.44
+          },
+          "B08": {
+            "mean": 4099.06,
+            "median": 4170.0,
+            "p10": 3572.0,
+            "p90": 4540.0
+          },
+          "B8A": {
+            "mean": 4295.67,
+            "median": 4267.94,
+            "p10": 4058.12,
+            "p90": 4601.31
+          },
+          "B11": {
+            "mean": 3269.33,
+            "median": 3295.94,
+            "p10": 3118.12,
+            "p90": 3410.69
+          },
+          "B12": {
+            "mean": 2397.85,
+            "median": 2444.5,
+            "p10": 2148.81,
+            "p90": 2604.94
+          }
+        },
+        "indices": {
+          "NDVI": 0.4235,
+          "NDMI": 0.1105,
+          "NDRE": 0.2967
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2B_MSIL2A_20261003T044659_R076_T45RUJ_20261003T085523",
+      "acquired_at": "2026-10-03T04:46:59.024000+00:00",
+      "cloud_cover_pct": 38.785803,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 2048.03,
+            "median": 2060.0,
+            "p10": 1950.0,
+            "p90": 2169.0
+          },
+          "B03": {
+            "mean": 2179.65,
+            "median": 2169.0,
+            "p10": 2110.0,
+            "p90": 2321.0
+          },
+          "B04": {
+            "mean": 1952.19,
+            "median": 1958.0,
+            "p10": 1789.0,
+            "p90": 2178.0
+          },
+          "B05": {
+            "mean": 2434.74,
+            "median": 2440.75,
+            "p10": 2286.31,
+            "p90": 2560.56
+          },
+          "B06": {
+            "mean": 3595.54,
+            "median": 3605.5,
+            "p10": 3493.75,
+            "p90": 3703.88
+          },
+          "B07": {
+            "mean": 4091.05,
+            "median": 4087.81,
+            "p10": 3874.88,
+            "p90": 4327.25
+          },
+          "B08": {
+            "mean": 4033.52,
+            "median": 4120.0,
+            "p10": 3627.0,
+            "p90": 4384.0
+          },
+          "B8A": {
+            "mean": 4296.05,
+            "median": 4259.06,
+            "p10": 4108.88,
+            "p90": 4551.69
+          },
+          "B11": {
+            "mean": 3367.23,
+            "median": 3382.0,
+            "p10": 3175.38,
+            "p90": 3520.62
+          },
+          "B12": {
+            "mean": 2580.89,
+            "median": 2660.62,
+            "p10": 2253.56,
+            "p90": 2828.12
+          }
+        },
+        "indices": {
+          "NDVI": 0.3463,
+          "NDMI": 0.0889,
+          "NDRE": 0.2762
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 31,
+        "field_pixels": 31,
+        "coverage_pct": 100.0,
+        "quality": "good"
+      }
+    },
+    {
+      "item_id": "S2A_MSIL2A_20261010T045231_R076_T45RUJ_20261010T095406",
+      "acquired_at": "2026-10-10T04:52:31.024000+00:00",
+      "cloud_cover_pct": 52.747953,
+      "collection": "sentinel-2-l2a",
+      "band_statistics": {
+        "bands": {
+          "B02": {
+            "mean": 1545.0,
+            "median": 1504.5,
+            "p10": 1438.6,
+            "p90": 1666.7
+          },
+          "B03": {
+            "mean": 1767.71,
+            "median": 1761.5,
+            "p10": 1663.3,
+            "p90": 1874.8
+          },
+          "B04": {
+            "mean": 1570.29,
+            "median": 1516.0,
+            "p10": 1471.4,
+            "p90": 1721.9
+          },
+          "B05": {
+            "mean": 2137.18,
+            "median": 2157.12,
+            "p10": 2005.71,
+            "p90": 2234.54
+          },
+          "B06": {
+            "mean": 3337.62,
+            "median": 3392.84,
+            "p10": 3062.62,
+            "p90": 3492.54
+          },
+          "B07": {
+            "mean": 3732.14,
+            "median": 3781.28,
+            "p10": 3491.13,
+            "p90": 3914.68
+          },
+          "B08": {
+            "mean": 3697.36,
+            "median": 3807.5,
+            "p10": 3172.8,
+            "p90": 4119.4
+          },
+          "B8A": {
+            "mean": 3890.16,
+            "median": 3958.16,
+            "p10": 3681.1,
+            "p90": 4050.46
+          },
+          "B11": {
+            "mean": 2521.11,
+            "median": 2535.16,
+            "p10": 2440.51,
+            "p90": 2576.15
+          },
+          "B12": {
+            "mean": 1826.99,
+            "median": 1821.78,
+            "p10": 1770.16,
+            "p90": 1892.6
+          }
+        },
+        "indices": {
+          "NDVI": 0.4007,
+          "NDMI": 0.1863,
+          "NDRE": 0.2908
+        },
+        "reflectance_scale": "scaled integer reflectance; divide by 10000 for 0-1 reflectance",
+        "cloud_mask": "Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)",
+        "valid_pixels": 14,
+        "field_pixels": 31,
+        "coverage_pct": 45.2,
+        "quality": "partial"
+      }
+    }
+  ],
+  "collection_status": "complete",
+  "candidate_count": 120,
+  "scenes_processed": 120,
+  "scenes_saved": 84,
+  "scenes_skipped": 36
+}
