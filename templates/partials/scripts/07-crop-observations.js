@@ -202,7 +202,11 @@
           window.pidhauliSetSelectedField(selectedWeatherMismatchCellId);
           selectedCropObservationBoundary = null;
           document.querySelector('#weatherMismatchPanel').hidden = true;
-          document.querySelector('#cropDetectionSaver').hidden = true;
+          document.querySelector('#cropDetectionSaver').hidden = false;
+          recordCustomField.hidden = true;
+          document.querySelector('#cropDetectionSaverTitle').textContent = 'Saved field for crop detection';
+          document.querySelector('.crop-detection-saver-copy > p').textContent = 'This saved boundary is linked to its own satellite data and can be used for crop analysis.';
+          document.querySelector('#cropDetectionSaveStatus').textContent = `Selected field ${selectedWeatherMismatchCellId}.`;
           document.querySelector('#fieldResearchDetails').hidden = false;
           document.querySelector('#fieldResearchDetails').open = true;
           document.querySelector('#cropObservationSection').hidden = false;
@@ -235,6 +239,8 @@
             recordCustomField.hidden = true;
             document.querySelector('#weatherMismatchPanel').hidden = true;
             document.querySelector('#cropDetectionSaver').hidden = false;
+            document.querySelector('#cropDetectionSaverTitle').textContent = 'Field saved for crop detection';
+            document.querySelector('.crop-detection-saver-copy > p').textContent = 'Your boundary is saved. We can fetch its satellite dates now; crop details can be added later.';
             document.querySelector('#cropDetectionSaveStatus').textContent = `Saved as ${data.sample_id}. Linked ${data.linked_grid_count} research grid(s) and ${data.linked_observation_count.toLocaleString('en-IN')} existing satellite observations.`;
             document.querySelector('#fieldResearchDetails').hidden = false;
             document.querySelector('#fieldResearchDetails').open = false;

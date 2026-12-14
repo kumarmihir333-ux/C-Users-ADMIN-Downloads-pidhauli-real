@@ -77,6 +77,14 @@
             </div>
             <button id="recordCustomField" class="primary-action" type="button" disabled hidden>Save field for crop detection</button>
             <div id="cropDetectionSaveStatus" role="status" aria-live="polite"></div>
+            <div id="fieldCropDataFetcher" class="field-crop-data-fetcher" hidden>
+              <div>
+                <strong>Fetch satellite data for this field</strong>
+                <p>Selecting a saved field starts this automatically: it fetches up to two years of cloud-masked Sentinel-2 Level-2A bands for the boundary. Farmer crop details can still be added later.</p>
+              </div>
+              <button id="fetchFieldCropData" type="button">Fetch or refresh imagery</button>
+              <div id="fieldCropDataStatus" role="status" aria-live="polite"></div>
+            </div>
           </section>
           <details id="fieldResearchDetails" class="field-research-details" hidden>
             <summary>Later (optional): add crop and farm details</summary>

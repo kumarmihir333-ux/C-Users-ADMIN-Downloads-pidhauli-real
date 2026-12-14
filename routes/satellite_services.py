@@ -114,6 +114,22 @@ def find_sentinel_items(geometry, limit):
     return list(search.items())
 
 
+def find_field_l2a_items(geometry, start_date, end_date, limit=120):
+    """Find recent and historical L2A scenes that intersect one saved field."""
+    catalog = Client.open(PLANETARY_COMPUTER_STAC_URL, timeout=20)
+    search = catalog.search(
+        collections=['sentinel-2-l2a'],
+        intersects=geometry,
+        datetime=f'{start_date}/{end_date}',
+        # Tile cloud cover is only a coarse prefilter. The field-pixel SCL mask
+        # below makes the actual decision for this small boundary.
+        query={'eo:cloud_cover': {'lt': 90}},
+        sortby=[{'field': 'properties.datetime', 'direction': 'asc'}],
+        max_items=limit,
+    )
+    return list(search.items())
+
+
 def build_season_windows(now=None):
     current = now or datetime.now(timezone.utc)
     today = current.date()
@@ -288,6 +304,122 @@ def compute_ndvi_statistics(item, geometry, include_pixels=False):
                     for index, offset in enumerate(range(0, len(geographic_x), 5))
                 ]
         return statistics
+
+
+def compute_field_l2a_band_statistics(item, geometry):
+    """Extract cloud-masked Sentinel-2 L2A spectral summaries inside a field.
+
+    Values remain in Sentinel-2 scaled integer reflectance (typically
+    reflectance * 10,000); a training pipeline must harmonize this scale with
+    whichever labeled dataset it uses.
+    """
+    import numpy as np
+    import rasterio
+    from rasterio.features import geometry_mask, geometry_window
+    from rasterio.warp import Resampling, reproject, transform_geom
+    from rasterio.windows import Window
+
+    # B01/B09 are 60 m and add little for distinguishing crops in a small
+    # field. This aligned set covers visible, red-edge, NIR, and SWIR signals.
+    bands = ('B02', 'B03', 'B04', 'B05', 'B06', 'B07', 'B08', 'B8A', 'B11', 'B12')
+    required = (*bands, 'SCL')
+    signed_item = planetary_computer.sign(item)
+    missing = [name for name in required if name not in signed_item.assets]
+    if missing:
+        raise ValueError('Sentinel-2 scene is missing required crop-analysis bands')
+
+    with rasterio.open(signed_item.assets['B02'].href) as reference:
+        projected_geometry = transform_geom('EPSG:4326', reference.crs, geometry)
+        try:
+            window = geometry_window(reference, [projected_geometry]).round_offsets().round_lengths()
+            window = window.intersection(Window(0, 0, reference.width, reference.height))
+        except Exception as error:
+            raise ValueError('The field does not overlap this Sentinel-2 tile') from error
+        if window.width <= 0 or window.height <= 0:
+            raise ValueError('The field does not overlap this Sentinel-2 tile')
+
+        destination_transform = reference.window_transform(window)
+        shape = (int(window.height), int(window.width))
+        field_mask = geometry_mask(
+            [projected_geometry], out_shape=shape, transform=destination_transform, invert=True
+        )
+        field_pixels = int(np.count_nonzero(field_mask))
+        if not field_pixels:
+            raise ValueError('No Sentinel-2 pixels fall inside the field boundary')
+
+        reflectance = {}
+        for band_name in bands:
+            with rasterio.open(signed_item.assets[band_name].href) as source:
+                destination = np.zeros(shape, dtype=np.float32)
+                reproject(
+                    source=rasterio.band(source, 1),
+                    destination=destination,
+                    src_transform=source.transform,
+                    src_crs=source.crs,
+                    src_nodata=source.nodata,
+                    dst_transform=destination_transform,
+                    dst_crs=reference.crs,
+                    dst_nodata=0,
+                    resampling=Resampling.bilinear,
+                )
+                reflectance[band_name] = destination
+
+        with rasterio.open(signed_item.assets['SCL'].href) as scl_source:
+            scene_class = np.zeros(shape, dtype=np.uint8)
+            reproject(
+                source=rasterio.band(scl_source, 1),
+                destination=scene_class,
+                src_transform=scl_source.transform,
+                src_crs=scl_source.crs,
+                src_nodata=scl_source.nodata,
+                dst_transform=destination_transform,
+                dst_crs=reference.crs,
+                dst_nodata=0,
+                resampling=Resampling.nearest,
+            )
+
+    all_bands_valid = np.ones(shape, dtype=bool)
+    for values in reflectance.values():
+        all_bands_valid &= np.isfinite(values) & (values > 0) & (values <= 20000)
+    clear_land = field_mask & np.isin(scene_class, (4, 5)) & all_bands_valid
+    valid_pixels = int(np.count_nonzero(clear_land))
+    if valid_pixels < 4:
+        raise ValueError('Fewer than four clear land pixels were available in this scene')
+
+    per_band = {}
+    for band_name, values in reflectance.items():
+        selected = values[clear_land]
+        per_band[band_name] = {
+            'mean': round(float(np.mean(selected)), 2),
+            'median': round(float(np.median(selected)), 2),
+            'p10': round(float(np.percentile(selected, 10)), 2),
+            'p90': round(float(np.percentile(selected, 90)), 2),
+        }
+
+    def index(numerator_band, denominator_band):
+        a = reflectance[numerator_band][clear_land]
+        b = reflectance[denominator_band][clear_land]
+        denominator = a + b
+        valid = np.abs(denominator) > 1e-6
+        if not np.any(valid):
+            return None
+        return round(float(np.mean((a[valid] - b[valid]) / denominator[valid])), 4)
+
+    ndvi = index('B08', 'B04')
+    ndmi = index('B08', 'B11')
+    ndre = index('B8A', 'B05')
+    field_coverage_pct = round(valid_pixels / field_pixels * 100, 1)
+    quality = 'good' if field_coverage_pct >= 70 else ('partial' if field_coverage_pct >= 40 else 'low')
+    return {
+        'bands': per_band,
+        'indices': {'NDVI': ndvi, 'NDMI': ndmi, 'NDRE': ndre},
+        'reflectance_scale': 'scaled integer reflectance; divide by 10000 for 0-1 reflectance',
+        'cloud_mask': 'Sentinel-2 SCL classes 4 (vegetation) and 5 (bare soil)',
+        'valid_pixels': valid_pixels,
+        'field_pixels': field_pixels,
+        'coverage_pct': field_coverage_pct,
+        'quality': quality,
+    }
 
 
 def add_weather_context(observations, geometry):

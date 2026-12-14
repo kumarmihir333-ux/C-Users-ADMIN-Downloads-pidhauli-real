@@ -72,6 +72,8 @@
           recordCustomField.hidden = true;
           recordCustomField.textContent = 'Save field for crop detection';
           document.querySelector('#cropDetectionSaver').hidden = true;
+          document.querySelector('#cropDetectionSaverTitle').textContent = 'Save this field for crop detection';
+          document.querySelector('.crop-detection-saver-copy > p').textContent = 'Save the boundary now. Crop, sowing, and harvest details can be added later.';
           document.querySelector('#cropDetectionSaveStatus').textContent = '';
           document.querySelector('#fieldResearchDetails').hidden = true;
           document.querySelector('#cropObservationSection').hidden = true;
@@ -213,6 +215,8 @@
           recordCustomField.hidden = false;
           recordCustomField.textContent = 'Save field for crop detection';
           document.querySelector('#cropDetectionSaver').hidden = false;
+          document.querySelector('#cropDetectionSaverTitle').textContent = 'Save this field for crop detection';
+          document.querySelector('.crop-detection-saver-copy > p').textContent = 'Save the boundary now. Crop, sowing, and harvest details can be added later.';
           document.querySelector('#cropDetectionSaveStatus').textContent = '';
           selectedWeatherMismatchCellId = null;
           window.pidhauliSetSelectedField(null);

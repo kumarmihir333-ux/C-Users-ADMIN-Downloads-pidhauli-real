@@ -21,6 +21,7 @@ SATELLITE_SAMPLE_SCHEMA_PATH = os.path.join(BASE_DIR, 'database', 'satellite_sam
 CROP_OBSERVATIONS_SCHEMA_PATH = os.path.join(BASE_DIR, 'database', 'crop_observations.sql')
 FARMER_SALE_REPORTS_SCHEMA_PATH = os.path.join(BASE_DIR, 'database', 'farmer_sale_reports.sql')
 SATELLITE_ANALYSIS_JOBS_SCHEMA_PATH = os.path.join(BASE_DIR, 'database', 'satellite_analysis_jobs.sql')
+SATELLITE_CROP_DATA_SCHEMA_PATH = os.path.join(BASE_DIR, 'database', 'satellite_crop_data.sql')
 PLANETARY_COMPUTER_STAC_URL = 'https://planetarycomputer.microsoft.com/api/stac/v1'
 
 app = Flask(__name__)
@@ -93,6 +94,8 @@ def init_db():
         conn.executescript(fh.read())
     with open(SATELLITE_ANALYSIS_JOBS_SCHEMA_PATH, 'r', encoding='utf-8') as fh:
         conn.executescript(fh.read())
+    with open(SATELLITE_CROP_DATA_SCHEMA_PATH, 'r', encoding='utf-8') as fh:
+        conn.executescript(fh.read())
     crop_columns = {
         row['name'] for row in conn.execute('PRAGMA table_info(crop_observations)').fetchall()
     }
@@ -138,6 +141,7 @@ import routes.satellite
 import routes.environmental_anomalies
 import routes.crop_observations
 import routes.field_crop_screen
+import routes.field_crop_data
 import routes.satellite_jobs
 
 # WSGI servers import this module without executing the __main__ block.

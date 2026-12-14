@@ -1174,8 +1174,26 @@ body {
 .crop-detection-saver #recordCustomField { min-height: 46px; padding: 10px 16px; border: 0; border-radius: 8px; background: #4f754a; color: #fff; font-weight: 700; cursor: pointer; }
 .crop-detection-saver #recordCustomField:disabled { opacity: .6; cursor: wait; }
 #cropDetectionSaveStatus { grid-column: 1 / -1; color: #40583d; font-size: 12px; line-height: 1.5; }
+.field-crop-data-fetcher {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 16px;
+  align-items: center;
+  grid-column: 1 / -1;
+  padding-top: 12px;
+  border-top: 1px solid rgba(79, 117, 74, .18);
+}
+.field-crop-data-fetcher[hidden] { display: none; }
+.field-crop-data-fetcher > div:first-child { display: grid; gap: 4px; }
+.field-crop-data-fetcher strong { color: #344536; font-size: 14px; }
+.field-crop-data-fetcher p { margin: 0; color: #625d57; font-size: 11px; line-height: 1.5; }
+.field-crop-data-fetcher #fetchFieldCropData { min-height: 42px; padding: 9px 14px; border: 0; border-radius: 8px; background: #a44232; color: #fff; font-weight: 700; cursor: pointer; }
+.field-crop-data-fetcher #fetchFieldCropData:disabled { opacity: .6; cursor: wait; }
+#fieldCropDataStatus { grid-column: 1 / -1; color: #40583d; font-size: 12px; line-height: 1.5; }
 .field-research-details > summary { cursor: pointer; }
 @media (max-width: 640px) {
   .crop-detection-saver { grid-template-columns: 1fr; padding: 15px; }
   .crop-detection-saver #recordCustomField { width: 100%; }
+  .field-crop-data-fetcher { grid-template-columns: 1fr; }
+  .field-crop-data-fetcher #fetchFieldCropData { width: 100%; }
 }
