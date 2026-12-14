@@ -334,7 +334,7 @@ def api_crop_observations():
                 "SELECT COUNT(*) FROM crop_observations WHERE sample_id = ?", (sample_id,)
             ).fetchone()[0]
             rows = connection.execute(
-                "SELECT crop_type, crop_season, crop_year, sowing_month, harvest_month, "
+                "SELECT crop_type, crop_season, crop_year, sowing_month, harvest_month, sowing_date, harvest_date, "
                 "yield_quintal_per_hectare, irrigation, evidence_type, note, submitted_at "
                 "FROM crop_observations WHERE sample_id = ? "
                 "ORDER BY submitted_at DESC, id DESC LIMIT 20",
@@ -381,6 +381,31 @@ def api_crop_observations():
         harvest_month = optional_month("harvest_month")
     except ValueError as error:
         return jsonify({"error": str(error)}), 400
+
+    def optional_date(key):
+        raw = payload.get(key)
+        if raw in (None, ""):
+            return None
+        try:
+            parsed = datetime.strptime(raw, "%Y-%m-%d").date()
+        except (TypeError, ValueError):
+            raise ValueError(f"{key.replace('_', ' ').capitalize()} must be a valid date.") from None
+        today_in_bihar = datetime.now(ZoneInfo("Asia/Kolkata")).date()
+        if not date(2000, 1, 1) <= parsed <= today_in_bihar:
+            raise ValueError(f"{key.replace('_', ' ').capitalize()} must be between 2000 and today.")
+        return parsed.isoformat()
+
+    try:
+        sowing_date = optional_date("sowing_date")
+        harvest_date = optional_date("harvest_date")
+    except ValueError as error:
+        return jsonify({"error": str(error)}), 400
+    if sowing_date and harvest_date and harvest_date < sowing_date:
+        return jsonify({"error": "Harvest date cannot be before sowing date."}), 400
+    if sowing_date:
+        sowing_month = int(sowing_date[5:7])
+    if harvest_date:
+        harvest_month = int(harvest_date[5:7])
 
     yield_value = payload.get("yield_quintal_per_hectare")
     if yield_value in (None, ""):
@@ -481,12 +506,13 @@ def api_crop_observations():
                 "INSERT INTO custom_research_fields (sample_id, boundary_json) VALUES (?, ?)",
                 (sample_id, json.dumps(geometry, separators=(",", ":"), sort_keys=True)),
             )
+            _link_field_to_existing_grids(connection, sample_id, geometry)
         cursor = connection.execute(
             "INSERT INTO crop_observations "
-            "(sample_id, crop_type, crop_season, crop_year, sowing_month, harvest_month, "
+            "(sample_id, crop_type, crop_season, crop_year, sowing_month, harvest_month, sowing_date, harvest_date, "
             "yield_quintal_per_hectare, irrigation, evidence_type, note, contact_phone) "
-            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-            (sample_id, crop_type, crop_season, year, sowing_month, harvest_month, yield_value,
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (sample_id, crop_type, crop_season, year, sowing_month, harvest_month, sowing_date, harvest_date, yield_value,
              irrigation, evidence_type, note.strip(), contact_phone or None),
         )
         if sale_report:

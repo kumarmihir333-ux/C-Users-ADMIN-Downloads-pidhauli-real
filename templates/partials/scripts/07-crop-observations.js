@@ -16,13 +16,9 @@
           option.textContent = String(year);
           cropYearSelect.append(option);
         }
-        document.querySelectorAll('.crop-month').forEach((select) => {
-          cropMonths.forEach((month, index) => {
-            const option = document.createElement('option');
-            option.value = String(index + 1);
-            option.textContent = month;
-            select.append(option);
-          });
+        const todayIso = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+        cropObservationForm.querySelectorAll('[name="sowing_date"], [name="harvest_date"]').forEach((input) => {
+          input.max = todayIso;
         });
 
         async function loadCropObservations(sampleId) {
@@ -42,8 +38,8 @@
               };
               title.textContent = `${report.crop_type[0].toUpperCase()}${report.crop_type.slice(1)} · ${seasonLabels[report.crop_season] || seasonLabels.unknown} · ${report.crop_year}`;
               const timings = [
-                report.sowing_month ? `sown ${cropMonths[report.sowing_month - 1]}` : null,
-                report.harvest_month ? `harvested ${cropMonths[report.harvest_month - 1]}` : null,
+                report.sowing_date ? `sown ${new Date(`${report.sowing_date}T00:00:00`).toLocaleDateString('en-IN')}` : (report.sowing_month ? `sown ${cropMonths[report.sowing_month - 1]}` : null),
+                report.harvest_date ? `harvested ${new Date(`${report.harvest_date}T00:00:00`).toLocaleDateString('en-IN')}` : (report.harvest_month ? `harvested ${cropMonths[report.harvest_month - 1]}` : null),
                 report.yield_quintal_per_hectare !== null ? `${report.yield_quintal_per_hectare} q/ha` : null,
                 report.irrigation === 'unknown' ? null : (report.irrigation === 'yes' ? 'irrigated' : 'rain-fed')
               ].filter(Boolean);
@@ -210,7 +206,7 @@
           document.querySelector('#fieldResearchDetails').open = true;
           document.querySelector('#cropObservationSection').hidden = false;
           document.querySelector('#cropObservationContext').textContent =
-            `Saved field ${selectedWeatherMismatchCellId}. Add the season and actual sowing/harvest months if known. Begusarai maize is our first focused study; reports on other crops are welcome.`;
+            `Saved field ${selectedWeatherMismatchCellId}. Add the crop and dates you know. Leave uncertain dates blank; exact dates help compare the report with satellite and weather history.`;
           cropObservationStatus.textContent = '';
           loadCropObservations(selectedWeatherMismatchCellId);
           loadFieldAnalysisHistory(selectedWeatherMismatchCellId);
@@ -241,7 +237,7 @@
             document.querySelector('#fieldResearchDetails').open = true;
             document.querySelector('#cropObservationSection').hidden = false;
             document.querySelector('#cropObservationContext').textContent =
-              `Field saved. It links to ${data.linked_grid_count} research grid(s) and ${data.linked_observation_count.toLocaleString('en-IN')} existing satellite observations without duplicating them. Add the actual crop season and sowing/harvest months if known.`;
+              `Field saved. It links to ${data.linked_grid_count} research grid(s) and ${data.linked_observation_count.toLocaleString('en-IN')} existing satellite observations without duplicating them. Add the crop and dates you know.`;
             cropObservationReports.replaceChildren();
             document.querySelector('#fieldAnalysisHistory').replaceChildren();
             document.querySelector('#fieldAnalysisHistoryStatus').textContent = 'No saved analysis yet for this new boundary.';
@@ -267,7 +263,6 @@
           }
           const submitButton = cropObservationForm.querySelector('button[type="submit"]');
           const formData = new FormData(cropObservationForm);
-          const monthValue = (name) => formData.get(name) ? Number(formData.get(name)) : null;
           const optionalNumber = (name) => formData.get(name) ? Number(formData.get(name)) : null;
           const yieldInput = formData.get('yield_quintal_per_hectare');
           const contactPhone = String(formData.get('contact_phone') || '').trim();
@@ -281,8 +276,8 @@
             crop_type: formData.get('crop_type'),
             crop_season: formData.get('crop_season') || 'unknown',
             crop_year: Number(formData.get('crop_year')),
-            sowing_month: monthValue('sowing_month'),
-            harvest_month: monthValue('harvest_month'),
+            sowing_date: formData.get('sowing_date') || null,
+            harvest_date: formData.get('harvest_date') || null,
             yield_quintal_per_hectare: yieldInput ? Number(yieldInput) : null,
             irrigation: formData.get('irrigation'),
             evidence_type: formData.get('evidence_type'),

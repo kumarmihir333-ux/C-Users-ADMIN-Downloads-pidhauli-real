@@ -25,6 +25,9 @@
         const mapStatus = document.querySelector('#mapStatus');
         let deviceMarker = null;
         let accuracyCircle = null;
+        let locationWatchId = null;
+        let locationWatchTimer = null;
+        let bestLocationAccuracy = Infinity;
 
         const formatAccuracy = (accuracy) => accuracy >= 1000
           ? `about ${(accuracy / 1000).toFixed(1)} km`
@@ -33,16 +36,31 @@
         const showLocationError = (error) => {
           const messages = {
             1: 'Location permission was denied. You can still move the map and draw your field.',
-            2: 'Your phone could not find its location. Check location settings and try again.',
-            3: 'Location lookup timed out. Try again or move the map yourself.'
+            2: 'Still looking for GPS. Turn on precise location and keep this page open for a few seconds.',
+            3: 'GPS search timed out. Try again outdoors, or move the map yourself.'
           };
+          if (error.code === 2) {
+            mapStatus.textContent = messages[2];
+            return;
+          }
+          if (error.code === 3 && Number.isFinite(bestLocationAccuracy)) {
+            finishLocationSearch();
+            mapStatus.textContent = `GPS stopped improving. Using the best fix found (${formatAccuracy(bestLocationAccuracy)}); adjust the map to your field edge.`;
+            return;
+          }
+          if (locationWatchId !== null) navigator.geolocation.clearWatch(locationWatchId);
+          if (locationWatchTimer !== null) window.clearTimeout(locationWatchTimer);
+          locationWatchId = null;
+          locationWatchTimer = null;
           locateButton.disabled = false;
           locateButton.textContent = 'Find my location';
           mapStatus.textContent = messages[error.code] || 'Could not find your location.';
         };
 
-        const showDeviceLocation = (position) => {
+        const showDeviceLocation = (position, recenter = true) => {
           const { latitude, longitude, accuracy } = position.coords;
+          if (!Number.isFinite(accuracy) || accuracy >= bestLocationAccuracy) return;
+          bestLocationAccuracy = accuracy;
           const here = [latitude, longitude];
           if (!deviceMarker) {
             deviceMarker = L.marker(here, {
@@ -61,12 +79,22 @@
             accuracyCircle.setLatLng(here);
             accuracyCircle.setRadius(accuracy);
           }
-          map.setView(here, 17);
+          if (recenter) map.setView(here, 18);
+          mapStatus.textContent = `Best phone location: ${formatAccuracy(accuracy)} accuracy. ${locationWatchId !== null ? 'Improving GPS for a few seconds…' : 'If needed, zoom in and adjust the map before marking field corners.'}`;
+          document.querySelector('#measureInstructions').textContent =
+            `Phone location is approximate (${formatAccuracy(accuracy)}). Zoom in and place each point on the field edge; the drawn boundary is what gets saved.`;
+        };
+
+        const finishLocationSearch = () => {
+          if (locationWatchId !== null) navigator.geolocation.clearWatch(locationWatchId);
+          if (locationWatchTimer !== null) window.clearTimeout(locationWatchTimer);
+          locationWatchId = null;
+          locationWatchTimer = null;
           locateButton.disabled = false;
           locateButton.textContent = 'Find my location again';
-          mapStatus.textContent = `Location found (${formatAccuracy(accuracy)}). Tap Draw field boundary to mark your land.`;
-          document.querySelector('#measureInstructions').textContent =
-            'Your location is only used to move the map. Draw your field boundary to measure and save it.';
+          if (Number.isFinite(bestLocationAccuracy)) {
+            mapStatus.textContent = `Best phone location: ${formatAccuracy(bestLocationAccuracy)} accuracy. Adjust the map to your field edge before drawing; phone GPS is an estimate.`;
+          }
         };
 
         const findDeviceLocation = () => {
@@ -76,17 +104,23 @@
           }
           locateButton.disabled = true;
           locateButton.textContent = 'Finding your location...';
-          mapStatus.textContent = 'Allow location access to move the map to your field.';
-          navigator.geolocation.getCurrentPosition(showDeviceLocation, showLocationError, {
-            enableHighAccuracy: true,
-            maximumAge: 0,
-            timeout: 20000
-          });
+          mapStatus.textContent = 'Finding your location, then refining it for up to 20 seconds… For best results, allow precise location and stand outdoors.';
+          bestLocationAccuracy = Infinity;
+          if (locationWatchId !== null) navigator.geolocation.clearWatch(locationWatchId);
+          locationWatchId = navigator.geolocation.watchPosition(
+            (position) => {
+              showDeviceLocation(position);
+              if (bestLocationAccuracy <= 10) finishLocationSearch();
+            },
+            showLocationError,
+            { enableHighAccuracy: true, maximumAge: 0, timeout: 25000 }
+          );
+          locationWatchTimer = window.setTimeout(finishLocationSearch, 20000);
         };
 
         locateButton.addEventListener('click', findDeviceLocation);
 
-        // Ask once on page open; do not continue tracking the phone afterward.
+        // Ask on page open, then stop the short high-accuracy GPS refinement window.
         if (navigator.geolocation) findDeviceLocation();
 
   

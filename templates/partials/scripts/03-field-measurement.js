@@ -194,6 +194,7 @@
             }).addTo(map);
             handle.on('drag', (event) => {
               boundaryPoints[index] = event.target.getLatLng();
+              selectedCropObservationBoundary = boundaryPoints.map((point) => [point.lng, point.lat]);
               measuredBoundary.setLatLngs(boundaryPoints);
               calculateBoundaryArea();
               clearNdviMap();
@@ -214,13 +215,13 @@
           document.querySelector('#fieldResearchDetails').open = true;
           document.querySelector('#cropObservationSection').hidden = false;
           document.querySelector('#cropObservationContext').textContent =
-            'Your field boundary is ready. Our first focused study is Begusarai maize; other crops are welcome too. Add the actual season and sowing/harvest months if you know them. Phone is optional.';
+            'Your boundary is ready. Add the crop and dates you know; exact sowing and harvest dates help us align reports with satellite and weather records. Leave anything uncertain blank.';
           document.querySelector('#selectionStep').textContent = '2 · \u092e\u094c\u0938\u092e \u0914\u0930 \u0939\u0930\u093f\u092f\u093e\u0932\u0940 \u0926\u0947\u0916\u0947\u0902 · Check field';
           startMeasure.textContent = '＋ Measure again';
           undoMeasure.disabled = true;
           finishMeasure.disabled = true;
           map.getContainer().style.cursor = '';
-          measureInstructions.textContent = 'मेड़ ठीक करने के लिए हरे कोनों को खींचें। · Drag the green corners to adjust your field boundary.';
+          measureInstructions.textContent = 'मेड़ ठीक करने के लिए हरे कोनों को खींचें। · Drag the green corners to adjust the boundary. Check every corner before saving; map area is an estimate.';
           measureResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
         };
 

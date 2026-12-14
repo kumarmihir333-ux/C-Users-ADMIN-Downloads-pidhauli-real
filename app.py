@@ -103,6 +103,10 @@ def init_db():
             "ALTER TABLE crop_observations ADD COLUMN crop_season TEXT NOT NULL DEFAULT 'unknown' "
             "CHECK (crop_season IN ('rabi', 'kharif', 'summer', 'unknown'))"
         )
+    if 'sowing_date' not in crop_columns:
+        conn.execute('ALTER TABLE crop_observations ADD COLUMN sowing_date TEXT')
+    if 'harvest_date' not in crop_columns:
+        conn.execute('ALTER TABLE crop_observations ADD COLUMN harvest_date TEXT')
     sale_columns = {
         row['name'] for row in conn.execute('PRAGMA table_info(farmer_sale_reports)').fetchall()
     }
