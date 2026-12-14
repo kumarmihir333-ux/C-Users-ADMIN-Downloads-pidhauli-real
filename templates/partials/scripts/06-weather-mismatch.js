@@ -25,7 +25,7 @@
           document.querySelector('#cropObservationSection').hidden = false;
           document.querySelector('#fieldResearchDetails').hidden = false;
           document.querySelector('#fieldResearchDetails').open = true;
-          document.querySelector('#cropObservationContext').textContent = 'Pidhauli is starting with Begusarai maize; reports of other crops are welcome. Choose the season and actual sowing/harvest months if known. Records are farmer-reported until checked; do not enter names or contact details.';
+          document.querySelector('#cropObservationContext').textContent = 'Add the crop and dates you know. Leave uncertain dates blank. Reports are farmer-reported until checked; do not enter names or contact details.';
           document.querySelector('#cropObservationStatus').textContent = '';
           loadCropObservations(selectedWeatherMismatchCellId);
           loadFieldAnalysisHistory(selectedWeatherMismatchCellId);
