@@ -68,12 +68,27 @@
             <button id="analyzeSelectedGrid" class="primary-action" type="button">Analyze and save this grid</button>
             <span id="gridAnalysisStatus" role="status" aria-live="polite"></span>
           </section>
+          <section id="cropDetectionSaver" class="crop-detection-saver" hidden aria-labelledby="cropDetectionSaverTitle">
+            <div class="crop-detection-saver-copy">
+              <span class="section-kicker">FIELD CROP DETECTION | STEP 1</span>
+              <h3 id="cropDetectionSaverTitle">Save this field for crop detection</h3>
+              <p>Save the boundary now. Crop, sowing, and harvest details can be added later.</p>
+              <small>Saving links available satellite history. The upcoming Sentinel-2 L2A crop model will use this boundary; this step does not identify or confirm a crop.</small>
+            </div>
+            <button id="recordCustomField" class="primary-action" type="button" disabled hidden>Save field for crop detection</button>
+            <div id="cropDetectionSaveStatus" role="status" aria-live="polite"></div>
+          </section>
           <details id="fieldResearchDetails" class="field-research-details" hidden>
-            <summary>Your field and crop details</summary>
-            <button id="recordCustomField" type="button" disabled hidden>Save field &amp; link history</button>
+            <summary>Later (optional): add crop and farm details</summary>
             <section id="cropObservationSection" class="crop-observation-section" hidden aria-labelledby="cropObservationTitle">
               <h4 id="cropObservationTitle">अपनी फसल की कहानी दर्ज करें · Add to your field’s story</h4>
               <p id="cropObservationContext">फसल और बुआई-कटाई की तारीख़ें बताने से इस खेत के मौसम और उपग्रह रिकॉर्ड को खेती के समय से जोड़ने में मदद मिलती है। जितना याद हो उतना भरें; तारीख़ पक्की न हो तो खाली छोड़ दें। · Crop and date details help us compare this field’s satellite and weather history with its crop season. Share what you know; leave dates blank if unsure.</p>
+              <div class="field-crop-screen">
+                <div><span class="section-kicker">ONE FIELD · FIELD-SPECIFIC SCREEN</span><strong>Look for a seasonal crop pattern in this field’s history</strong></div>
+                <p>This optional view checks historical greenness from overlapping research grids. It is not the trained crop prediction.</p>
+                <button id="screenSelectedFieldCrop" class="primary-action" type="button">Review seasonal greenness pattern</button>
+                <div id="fieldCropScreenResult" class="field-crop-screen-result" hidden role="status" aria-live="polite"></div>
+              </div>
               <form id="cropObservationForm" class="crop-observation-form">
                 <label>फसल · Crop
                   <select name="crop_type" required>

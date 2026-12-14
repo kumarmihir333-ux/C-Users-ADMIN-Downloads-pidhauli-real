@@ -137,6 +137,7 @@ import routes.public
 import routes.satellite
 import routes.environmental_anomalies
 import routes.crop_observations
+import routes.field_crop_screen
 import routes.satellite_jobs
 
 # WSGI servers import this module without executing the __main__ block.

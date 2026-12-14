@@ -202,6 +202,7 @@
           window.pidhauliSetSelectedField(selectedWeatherMismatchCellId);
           selectedCropObservationBoundary = null;
           document.querySelector('#weatherMismatchPanel').hidden = true;
+          document.querySelector('#cropDetectionSaver').hidden = true;
           document.querySelector('#fieldResearchDetails').hidden = false;
           document.querySelector('#fieldResearchDetails').open = true;
           document.querySelector('#cropObservationSection').hidden = false;
@@ -218,7 +219,7 @@
           if (!boundaryPoints || boundaryPoints.length < 3) return;
           const boundary = boundaryPoints.map((point) => [point.lng, point.lat]);
           recordCustomField.disabled = true;
-          cropObservationStatus.textContent = 'Saving your field and connecting its existing satellite history…';
+          document.querySelector('#cropDetectionSaveStatus').textContent = 'Saving the boundary and linking available satellite history?';
           try {
             const response = await fetch('/api/satellite/research-fields', {
               method: 'POST',
@@ -233,23 +234,25 @@
             selectedCropObservationBoundary = null;
             recordCustomField.hidden = true;
             document.querySelector('#weatherMismatchPanel').hidden = true;
+            document.querySelector('#cropDetectionSaver').hidden = false;
+            document.querySelector('#cropDetectionSaveStatus').textContent = `Saved as ${data.sample_id}. Linked ${data.linked_grid_count} research grid(s) and ${data.linked_observation_count.toLocaleString('en-IN')} existing satellite observations.`;
             document.querySelector('#fieldResearchDetails').hidden = false;
-            document.querySelector('#fieldResearchDetails').open = true;
+            document.querySelector('#fieldResearchDetails').open = false;
             document.querySelector('#cropObservationSection').hidden = false;
             document.querySelector('#cropObservationContext').textContent =
               `Field saved. It links to ${data.linked_grid_count} research grid(s) and ${data.linked_observation_count.toLocaleString('en-IN')} existing satellite observations without duplicating them. Add the crop and dates you know.`;
             cropObservationReports.replaceChildren();
             document.querySelector('#fieldAnalysisHistory').replaceChildren();
             document.querySelector('#fieldAnalysisHistoryStatus').textContent = 'No saved analysis yet for this new boundary.';
-            cropObservationStatus.textContent = `Your field is saved as ${data.sample_id}. You can add crop-season details now or later.`;
+            cropObservationStatus.textContent = `Field ${data.sample_id} is ready. Add crop-season details here when you have time.`;
             await loadCropObservations(data.sample_id);
             await loadFieldAnalysisHistory(data.sample_id);
             await loadFieldGridHistory(data.sample_id);
             await loadFieldDiary(data.sample_id);
             loadCustomResearchFields();
-            document.querySelector('#cropObservationSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.querySelector('#cropDetectionSaver').scrollIntoView({ behavior: 'smooth', block: 'center' });
           } catch (error) {
-            cropObservationStatus.textContent = error.message;
+            document.querySelector('#cropDetectionSaveStatus').textContent = error.message;
           } finally {
             recordCustomField.disabled = false;
           }
